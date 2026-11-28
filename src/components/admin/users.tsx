@@ -5,6 +5,7 @@ import { Search, ChevronLeft, ChevronRight, ShieldCheck, ShieldOff, LogOut } fro
 import { getJson, sendJson } from './fetch'
 import { Card, RoleBadge } from './bits'
 import { fmt } from './charts'
+import { t } from "@/lib/i18n";
 
 interface AdminUserRow {
   id: string
@@ -88,7 +89,7 @@ export function AdminUsers() {
         <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>
       )}
       <Card
-        title={data ? `${fmt(data.total)} account${data.total === 1 ? '' : 's'}` : 'Accounts'}
+        title={data ? `${fmt(data.total)} account${data.total === 1 ? '' : 's'}` : t("users.accounts")}
         right={
           <div className="relative">
             <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -98,8 +99,8 @@ export function AdminUsers() {
                 setQ(e.target.value)
                 setPage(0)
               }}
-              placeholder="Search username…"
-              aria-label="Search users by username"
+              placeholder={t("users.search_username")}
+              aria-label={t("users.search_users_by_username")}
               className="h-8 w-44 rounded-lg border bg-background pl-8 pr-2 text-sm outline-none focus:ring-2 focus:ring-ring sm:w-56"
             />
           </div>
@@ -109,20 +110,20 @@ export function AdminUsers() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                <th className="py-2 pr-3 font-medium">Username</th>
-                <th className="py-2 pr-3 font-medium">Role</th>
-                <th className="py-2 pr-3 text-right font-medium">Designs</th>
-                <th className="py-2 pr-3 text-right font-medium">Sessions</th>
-                <th className="py-2 pr-3 font-medium">Last active</th>
-                <th className="py-2 pr-3 font-medium">Joined</th>
-                <th className="py-2 text-right font-medium">Actions</th>
+                <th className="py-2 pr-3 font-medium">{t("users.username")}</th>
+                <th className="py-2 pr-3 font-medium">{t("users.role")}</th>
+                <th className="py-2 pr-3 text-right font-medium">{t("settings.designs")}</th>
+                <th className="py-2 pr-3 text-right font-medium">{t("users.sessions")}</th>
+                <th className="py-2 pr-3 font-medium">{t("users.last_active")}</th>
+                <th className="py-2 pr-3 font-medium">{t("users.joined")}</th>
+                <th className="py-2 text-right font-medium">{t("users.actions")}</th>
               </tr>
             </thead>
             <tbody>
               {!data && (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-muted-foreground">
-                    loading…
+                    {t("users.loading")}
                   </td>
                 </tr>
               )}
@@ -172,7 +173,7 @@ export function AdminUsers() {
                             <button
                               onClick={() => setPending({ kind: 'role', row, next: row.admin ? 'user' : 'admin' })}
                               disabled={busy}
-                              title={row.admin ? 'Remove admin rights' : 'Grant admin rights'}
+                              title={row.admin ? t("users.remove_admin_rights") : t("users.grant_admin_rights")}
                               className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-50"
                             >
                               {row.admin ? <ShieldOff size={13} /> : <ShieldCheck size={13} />}
@@ -181,7 +182,7 @@ export function AdminUsers() {
                             <button
                               onClick={() => setPending({ kind: 'sessions', row })}
                               disabled={busy}
-                              title="Sign this user out everywhere"
+                              title={t("users.sign_this_user_out_everywhere")}
                               className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-50"
                             >
                               <LogOut size={13} /> sign out
@@ -195,7 +196,7 @@ export function AdminUsers() {
                               disabled={busy}
                               className="rounded-lg bg-destructive px-2.5 py-1 text-xs font-medium text-white disabled:opacity-50"
                             >
-                              confirm sign-out
+                              {t("users.confirm_sign_out")}
                             </button>
                             <button
                               onClick={() => setPending(null)}
@@ -240,7 +241,7 @@ export function AdminUsers() {
       </Card>
       <p className="text-xs text-muted-foreground">
         Admin rights come from the <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS</code> environment variable
-        (always wins, shown as <span className="font-medium">· env</span>) or from this table. Role changes refuse
+        (always wins, shown as <span className="font-medium">{t("users.env")}</span>) or from this table. Role changes refuse
         self-modification — a second administrator or the env variable is the recovery path.
       </p>
     </>

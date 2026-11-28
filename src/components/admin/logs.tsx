@@ -20,6 +20,7 @@ import { useEffect, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { getJson } from './fetch'
 import { Card, Chip } from './bits'
+import { t } from "@/lib/i18n";
 
 interface AiLogRow {
   id: string
@@ -54,15 +55,15 @@ interface LogsView {
 const POLL_MS = 5000
 
 const SLOT_LABEL: Record<string, string> = {
-  text: 'Text',
-  vision: 'Vision',
-  image: 'Image generation',
-  imageEdit: 'Image editing',
-  video: 'Video generation',
+  text: t("ai-config.text"),
+  vision: t("ai-config.vision"),
+  image: t("ai-config.image_generation"),
+  imageEdit: t("ai-config.image_editing"),
+  video: t("ai-config.video_generation"),
 }
 const SLOT_FEATURES: Record<string, string> = {
   text: 'Magic Write · Translate · Assistant',
-  vision: 'Magic Layers',
+  vision: t("ai-config.magic_layers"),
   image: 'Photos panel → Generate',
   imageEdit: 'Magic Eraser · Enhance · BG remove',
   video: 'Videos panel → AI video card',
@@ -149,10 +150,10 @@ export function AdminLogs() {
   useEffect(() => {
     aliveRef.current = true
     liveRef.current = live
-    const t = setTimeout(() => void fetchOnce(), 0)
+    const timer = setTimeout(() => void fetchOnce(), 0)
     return () => {
       aliveRef.current = false
-      clearTimeout(t)
+      clearTimeout(timer)
     }
   }, [window, feature, outcome])
 
@@ -209,14 +210,14 @@ export function AdminLogs() {
           <a href="/admin/ai" className="underline underline-offset-2">
             AI &amp; models
           </a>{' '}
-          page.
+          {t("logs.page")}
         </p>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {(data?.slots ?? []).map((s) => (
             <div key={s.slot} className="rounded-xl border p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-medium">{SLOT_LABEL[s.slot] ?? s.slot}</p>
-                {s.configured ? <Chip tone="good">wired</Chip> : <Chip tone="bad">not configured</Chip>}
+                {s.configured ? <Chip tone="good">{t("logs.wired")}</Chip> : <Chip tone="bad">{t("logs.not_configured")}</Chip>}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{SLOT_FEATURES[s.slot] ?? ''}</p>
               {s.configured ? (
@@ -228,7 +229,7 @@ export function AdminLogs() {
                   </span>
                 </p>
               ) : (
-                <p className="mt-2 text-xs text-muted-foreground">feature reports unavailable</p>
+                <p className="mt-2 text-xs text-muted-foreground">{t("logs.feature_reports_unavailable")}</p>
               )}
             </div>
           ))}
@@ -281,7 +282,7 @@ export function AdminLogs() {
       >
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <label className="text-xs">
-            <span className="sr-only">Window</span>
+            <span className="sr-only">{t("logs.window")}</span>
             <select
               value={window}
               onChange={(e) => setWindow(e.target.value as (typeof WINDOWS)[number])}
@@ -295,13 +296,13 @@ export function AdminLogs() {
             </select>
           </label>
           <label className="text-xs">
-            <span className="sr-only">Feature</span>
+            <span className="sr-only">{t("logs.feature")}</span>
             <select
               value={feature}
               onChange={(e) => setFeature(e.target.value)}
               className="h-9 rounded-lg border bg-background px-2 text-sm outline-none focus:ring-2 focus:ring-ring"
             >
-              <option value="">all features</option>
+              <option value="">{t("logs.all_features")}</option>
               {FEATURES.map((f) => (
                 <option key={f} value={f}>
                   {f} {counts && counts.byFeature[f] ? `(${counts.byFeature[f].calls})` : ''}
@@ -310,15 +311,15 @@ export function AdminLogs() {
             </select>
           </label>
           <label className="text-xs">
-            <span className="sr-only">Outcome</span>
+            <span className="sr-only">{t("logs.outcome")}</span>
             <select
               value={outcome}
               onChange={(e) => setOutcome(e.target.value as 'all' | 'errors' | 'ok')}
               className="h-9 rounded-lg border bg-background px-2 text-sm outline-none focus:ring-2 focus:ring-ring"
             >
-              <option value="all">all outcomes</option>
-              <option value="errors">errors only</option>
-              <option value="ok">successes only</option>
+              <option value="all">{t("logs.all_outcomes")}</option>
+              <option value="errors">{t("logs.errors_only")}</option>
+              <option value="ok">{t("logs.successes_only")}</option>
             </select>
           </label>
           <button
@@ -326,7 +327,7 @@ export function AdminLogs() {
             className={`h-9 rounded-lg border px-3 text-sm font-medium transition-colors ${live ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}
             aria-pressed={live}
           >
-            {live ? 'Live · 5s' : 'Live off'}
+            {live ? 'Live · 5s' : t("logs.live_off")}
           </button>
           <button
             onClick={() => void refreshNow()}
@@ -335,8 +336,8 @@ export function AdminLogs() {
           >
             <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> Refresh
           </button>
-          {paused && <Chip>paused — tab hidden</Chip>}
-          {stale && <Chip tone="bad">reconnecting</Chip>}
+          {paused && <Chip>{t("realtime.paused_tab_hidden")}</Chip>}
+          {stale && <Chip tone="bad">{t("realtime.reconnecting")}</Chip>}
         </div>
 
         {error && <p className="mb-3 text-sm text-destructive">{error}</p>}
@@ -345,12 +346,12 @@ export function AdminLogs() {
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
               <tr className="border-b text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-2 pr-3 font-medium">When</th>
-                <th className="py-2 pr-3 font-medium">Feature</th>
-                <th className="py-2 pr-3 font-medium">Provider · model</th>
-                <th className="py-2 pr-3 font-medium">Status</th>
-                <th className="py-2 pr-3 font-medium">Took</th>
-                <th className="py-2 font-medium">Reason</th>
+                <th className="py-2 pr-3 font-medium">{t("logs.when")}</th>
+                <th className="py-2 pr-3 font-medium">{t("logs.feature")}</th>
+                <th className="py-2 pr-3 font-medium">{t("logs.provider_model")}</th>
+                <th className="py-2 pr-3 font-medium">{t("logs.status")}</th>
+                <th className="py-2 pr-3 font-medium">{t("logs.took")}</th>
+                <th className="py-2 font-medium">{t("logs.reason")}</th>
               </tr>
             </thead>
             <tbody>

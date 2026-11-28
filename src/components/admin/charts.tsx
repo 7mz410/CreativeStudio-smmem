@@ -5,6 +5,7 @@
 // tables next to the charts.
 
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 export interface Bar {
   label: string
@@ -86,7 +87,7 @@ export function BarChart({
       })}
       {bars.every((b) => b.value === 0 && !b.alt) && (
         <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.4">
-          no data yet
+          {t("charts.no_data_yet")}
         </text>
       )}
     </svg>
@@ -148,7 +149,7 @@ export function LineChart({
       ))}
       {points.every((p) => p.value === 0) && (
         <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.4">
-          no data yet
+          {t("charts.no_data_yet")}
         </text>
       )}
     </svg>
@@ -166,7 +167,7 @@ export function HBars({
   const max = Math.max(1, ...rows.map((r) => r.value))
   return (
     <div className="space-y-2">
-      {rows.length === 0 && <p className="text-sm text-muted-foreground">no data yet</p>}
+      {rows.length === 0 && <p className="text-sm text-muted-foreground">{t("charts.no_data_yet")}</p>}
       {rows.map((r) => (
         <div key={r.label} className="flex items-center gap-3" title={r.hint}>
           <span className="w-28 shrink-0 truncate text-xs text-muted-foreground" title={r.label}>

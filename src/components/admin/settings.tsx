@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { getJson, sendJson } from './fetch'
 import { Card, Toggle, Chip } from './bits'
 import { fmt, fmtBytes } from './charts'
+import { t } from "@/lib/i18n";
 
 interface ConfigView {
   provider: { configured: boolean; source: string | null }
@@ -58,11 +59,11 @@ export function AdminSettings() {
       {error && <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
       {notice && <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700">{notice}</div>}
 
-      <Card title="Access">
+      <Card title={t("settings.access")}>
         <ul className="divide-y">
           <li className="flex items-center justify-between gap-4 py-4">
             <div className="max-w-lg">
-              <p className="text-sm font-medium">Allow new sign-ups</p>
+              <p className="text-sm font-medium">{t("settings.allow_new_sign_ups")}</p>
               <p className="text-xs text-muted-foreground">
                 When off, <code className="rounded bg-muted px-1">POST /api/auth/register</code> answers 503 with a
                 friendly message — before the rate limiter, so a closed instance burns none of a visitor&apos;s attempt
@@ -78,7 +79,7 @@ export function AdminSettings() {
           </li>
           <li className="flex items-center justify-between gap-4 py-4">
             <div className="max-w-lg">
-              <p className="text-sm font-medium">Anonymous editing</p>
+              <p className="text-sm font-medium">{t("settings.anonymous_editing")}</p>
               <p className="text-xs text-muted-foreground">
                 When off, only signed-in accounts can create or save designs. Reading, sharing and exporting existing
                 designs (including the anonymous commons) keeps working — this gates writes, not reads.
@@ -94,21 +95,21 @@ export function AdminSettings() {
         </ul>
       </Card>
 
-      <Card title="Instance">
+      <Card title={t("overview.instance")}>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">Canvix version</dt>
+          <dt className="text-muted-foreground">{t("overview.canvix_version")}</dt>
           <dd className="text-right font-medium tabular-nums">{instance?.version ?? '—'}</dd>
-          <dt className="text-muted-foreground">Database latency</dt>
+          <dt className="text-muted-foreground">{t("overview.database_latency")}</dt>
           <dd className="text-right font-medium tabular-nums">{instance ? `${instance.dbLatencyMs} ms` : '—'}</dd>
-          <dt className="text-muted-foreground">Designs</dt>
+          <dt className="text-muted-foreground">{t("settings.designs")}</dt>
           <dd className="text-right font-medium tabular-nums">{instance ? fmt(instance.totals.designs) : '—'}</dd>
-          <dt className="text-muted-foreground">Media</dt>
+          <dt className="text-muted-foreground">{t("settings.media")}</dt>
           <dd className="text-right font-medium tabular-nums">
             {instance ? `${fmt(instance.totals.mediaCount)} files · ${fmtBytes(instance.totals.mediaBytes)}` : '—'}
           </dd>
           <dt className="text-muted-foreground">AI provider</dt>
           <dd className="text-right">
-            {view.provider.configured ? <Chip tone="good">{view.provider.source}</Chip> : <Chip tone="bad">none</Chip>}
+            {view.provider.configured ? <Chip tone="good">{view.provider.source}</Chip> : <Chip tone="bad">{t("settings.none")}</Chip>}
           </dd>
         </dl>
         <p className="mt-4 text-xs text-muted-foreground">
@@ -118,11 +119,11 @@ export function AdminSettings() {
         </p>
       </Card>
 
-      <Card title="Privacy posture">
+      <Card title={t("settings.privacy_posture")}>
         <ul className="list-disc space-y-1.5 pl-4 text-xs text-muted-foreground">
-          <li>Traffic counters are per-day aggregates: route, method, status, count. No ids, no IPs, no query strings.</li>
-          <li>Daily-active records store a userId or the hashed anonymous cookie key — first-party, admin-visible only.</li>
-          <li>Counters can be switched off entirely with <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>; rows older than 90 days are swept automatically.</li>
+          <li>{t("settings.traffic_counters_are_per_day")}</li>
+          <li>{t("settings.daily_active_records_store_a")}</li>
+          <li>{t("settings.counters_can_be_switched_off")} <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>; rows older than 90 days are swept automatically.</li>
           <li>Provider API keys are write-only: stored once, echoed back only as a mask.</li>
         </ul>
       </Card>

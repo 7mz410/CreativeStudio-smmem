@@ -6,13 +6,14 @@ import type { ReactNode } from 'react'
 import { LayoutDashboard, Users, Sparkles, Settings, ScrollText, ArrowLeft } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Logo } from '@/components/logo'
+import { t } from "@/lib/i18n";
 
 const NAV = [
-  { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
-  { href: '/admin/users', label: 'Users', icon: Users, exact: false },
+  { href: '/admin', label: t("admin-shell.overview"), icon: LayoutDashboard, exact: true },
+  { href: '/admin/users', label: t("admin-shell.users"), icon: Users, exact: false },
   { href: '/admin/ai', label: 'AI & models', icon: Sparkles, exact: false },
-  { href: '/admin/logs', label: 'Logs', icon: ScrollText, exact: false },
-  { href: '/admin/settings', label: 'Settings', icon: Settings, exact: false },
+  { href: '/admin/logs', label: t("admin-shell.logs"), icon: ScrollText, exact: false },
+  { href: '/admin/settings', label: t("admin-shell.settings"), icon: Settings, exact: false },
 ] as const
 
 /**
@@ -37,7 +38,7 @@ export function AdminShell({
           <div className="flex items-center gap-3">
             <Logo size={30} />
             <div>
-              <h1 className="text-lg font-bold leading-tight">Admin console</h1>
+              <h1 className="text-lg font-bold leading-tight">{t("admin-shell.admin_console")}</h1>
               <p className="text-xs text-muted-foreground">
                 signed in as <span className="font-medium text-foreground">{username}</span>
               </p>
@@ -51,7 +52,7 @@ export function AdminShell({
           </Link>
         </header>
 
-        <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border bg-card p-1" aria-label="Admin sections">
+        <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border bg-card p-1" aria-label={t("admin-shell.admin_sections")}>
           {NAV.map((item) => {
             const active = item.exact ? pathname === item.href : pathname.startsWith(item.href)
             return (

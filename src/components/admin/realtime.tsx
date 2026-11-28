@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react'
 import { getJson } from './fetch'
 import { Card, Chip } from './bits'
 import { fmt } from './charts'
+import { t } from "@/lib/i18n";
 
 interface SecondPoint {
   t: number
@@ -142,7 +143,7 @@ export function AdminRealtime() {
     <Card
       title={
         <span className="inline-flex items-center gap-2">
-          Live traffic
+          {t("realtime.live_traffic")}
           <span className="relative flex h-2.5 w-2.5" aria-hidden>
             <span
               className={`absolute inline-flex h-full w-full rounded-full ${paused || stale || error ? 'bg-muted-foreground/40' : 'animate-ping bg-emerald-500/60'}`}
@@ -156,8 +157,8 @@ export function AdminRealtime() {
       right={
         data ? (
           <div className="flex items-center gap-2">
-            {paused && <Chip>paused — tab hidden</Chip>}
-            {stale && <Chip tone="bad">reconnecting</Chip>}
+            {paused && <Chip>{t("realtime.paused_tab_hidden")}</Chip>}
+            {stale && <Chip tone="bad">{t("realtime.reconnecting")}</Chip>}
             <Chip>up {fmtUptime(data.uptimeSec)}</Chip>
           </div>
         ) : undefined
@@ -180,12 +181,12 @@ export function AdminRealtime() {
               <p className={`mt-0.5 text-2xl font-semibold tabular-nums ${errPerMin > 0 ? 'text-destructive' : 'text-card-foreground'}`}>
                 {fmt(errPerMin)}
               </p>
-              <p className="text-xs text-muted-foreground">4xx + 5xx</p>
+              <p className="text-xs text-muted-foreground">{t("realtime.4xx_5xx")}</p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Active visitors</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("realtime.active_visitors")}</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(data.window5m.visitors)}</p>
-              <p className="text-xs text-muted-foreground">last 5 min</p>
+              <p className="text-xs text-muted-foreground">{t("realtime.last_5_min")}</p>
             </div>
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Requests (5 min)</p>
@@ -223,7 +224,7 @@ export function AdminRealtime() {
 
           {data.topRoutes.length > 0 && (
             <div className="mt-4">
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Top routes — last 5 min</p>
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("realtime.top_routes_last_5_min")}</p>
               <ul className="divide-y">
                 {data.topRoutes.map((r) => (
                   <li key={r.route} className="flex items-center justify-between gap-4 py-1.5 text-sm">

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 /** One big number on the overview grid. */
 export function StatCard({
@@ -85,7 +86,7 @@ export function Toggle({
 
 /** Where admin rights come from — shown next to usernames. */
 export function RoleBadge({ admin, source }: { admin: boolean; source: string | null }) {
-  if (!admin) return <span className="text-xs text-muted-foreground">user</span>
+  if (!admin) return <span className="text-xs text-muted-foreground">{t("bits.user")}</span>
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--cv-teal)]/15 px-2 py-0.5 text-xs font-medium text-[var(--cv-teal)]">
       admin{source === 'env' ? ' · env' : source === 'both' ? ' · env+db' : ''}

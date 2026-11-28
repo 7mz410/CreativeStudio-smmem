@@ -22,6 +22,7 @@ import { useEffect, useState } from 'react'
 import { Zap, Plus, Trash2, Import } from 'lucide-react'
 import { getJson, sendJson } from './fetch'
 import { Card, Toggle, Chip } from './bits'
+import { t } from "@/lib/i18n";
 
 interface ProviderEntryView {
   id: string
@@ -80,29 +81,29 @@ function newProviderId(): string {
 }
 
 const SLOT_INFO: { key: string; label: string; hint: string; placeholder: string }[] = [
-  { key: 'text', label: 'Text', hint: 'Magic Write · Translate · Assistant', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
-  { key: 'vision', label: 'Vision', hint: 'Magic Layers — image understanding', placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
-  { key: 'image', label: 'Image generation', hint: 'Text-to-image in the Photos panel', placeholder: 'provider default' },
-  { key: 'imageEdit', label: 'Image editing', hint: 'Magic Eraser / Enhance', placeholder: 'provider default' },
+  { key: 'text', label: t("ai-config.text"), hint: 'Magic Write · Translate · Assistant', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
+  { key: 'vision', label: t("ai-config.vision"), hint: 'Magic Layers — image understanding', placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
+  { key: 'image', label: t("ai-config.image_generation"), hint: 'Text-to-image in the Photos panel', placeholder: t("ai-config.provider_default") },
+  { key: 'imageEdit', label: t("ai-config.image_editing"), hint: 'Magic Eraser / Enhance', placeholder: t("ai-config.provider_default") },
   // v0.19 (Wave 4): the video slot — Sora-style async generation
-  { key: 'video', label: 'Video generation', hint: 'AI video card in the Videos panel', placeholder: 'provider default' },
+  { key: 'video', label: t("ai-config.video_generation"), hint: 'AI video card in the Videos panel', placeholder: t("ai-config.provider_default") },
 ]
 
 const FEATURE_INFO: { key: string; label: string; hint: string }[] = [
-  { key: 'magicWrite', label: 'Magic Write', hint: 'AI copy suggestions in the text toolbar' },
-  { key: 'imageGeneration', label: 'Image generation', hint: 'Text-to-image in the Photos panel' },
-  { key: 'imageEditing', label: 'Image editing', hint: 'Magic Eraser / Enhance on selected images' },
-  { key: 'vision', label: 'Magic Layers', hint: 'Image understanding that rebuilds layered designs' },
-  { key: 'translation', label: 'Translate', hint: 'Text translation in the text toolbar' },
-  { key: 'assistant', label: 'Assistant', hint: 'The chat assistant that edits designs' },
-  { key: 'photoSearch', label: 'Photo search', hint: 'Stock photo search in the Photos panel — Pexels/Pixabay keys, not an AI provider' },
-  { key: 'soundSearch', label: 'Sound search', hint: 'Stock sound search in the Audio panel — Freesound key (CC0 by default), not an AI provider' },
+  { key: 'magicWrite', label: t("ai-config.magic_write"), hint: 'AI copy suggestions in the text toolbar' },
+  { key: 'imageGeneration', label: t("ai-config.image_generation"), hint: 'Text-to-image in the Photos panel' },
+  { key: 'imageEditing', label: t("ai-config.image_editing"), hint: 'Magic Eraser / Enhance on selected images' },
+  { key: 'vision', label: t("ai-config.magic_layers"), hint: t("ai-config.image_understanding_that_rebuilds_layered") },
+  { key: 'translation', label: t("ai-config.translate"), hint: t("ai-config.text_translation_in_the_text") },
+  { key: 'assistant', label: t("ai-config.assistant"), hint: t("ai-config.the_chat_assistant_that_edits") },
+  { key: 'photoSearch', label: t("ai-config.photo_search"), hint: 'Stock photo search in the Photos panel — Pexels/Pixabay keys, not an AI provider' },
+  { key: 'soundSearch', label: t("ai-config.sound_search"), hint: 'Stock sound search in the Audio panel — Freesound key (CC0 by default), not an AI provider' },
   // v0.19 (Wave 4 — AI Power-Up):
   { key: 'agenticPlanning', label: 'AI design plan', hint: 'Describe → review the plan → apply editable pages' },
-  { key: 'notesGeneration', label: 'Speaker notes', hint: 'AI drafts presenter notes (reviewed before saving)' },
+  { key: 'notesGeneration', label: t("ai-config.speaker_notes"), hint: 'AI drafts presenter notes (reviewed before saving)' },
   { key: 'themeGeneration', label: 'AI theme', hint: 'Palette + font pairing applied design-wide' },
-  { key: 'altText', label: 'Alt text', hint: 'AI alt-text suggestions for images (vision slot)' },
-  { key: 'videoGeneration', label: 'Video generation', hint: 'Text-to-video in the Videos panel (video slot)' },
+  { key: 'altText', label: t("ai-config.alt_text"), hint: 'AI alt-text suggestions for images (vision slot)' },
+  { key: 'videoGeneration', label: t("ai-config.video_generation"), hint: 'Text-to-video in the Videos panel (video slot)' },
 ]
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -150,24 +151,24 @@ const SLOT_ENDPOINT: Record<string, string> = {
 const STOCK_PROVIDERS = [
   {
     key: 'pexels',
-    label: 'Pexels',
+    label: t("ai-config.pexels"),
     hint: 'Photos + Videos search · free key at pexels.com/api',
     env: 'PEXELS_API_KEY',
-    placeholder: 'free Pexels key',
+    placeholder: t("ai-config.free_pexels_key"),
   },
   {
     key: 'pixabay',
-    label: 'Pixabay',
+    label: t("ai-config.pixabay"),
     hint: 'Photos + Videos search · free key at pixabay.com/api/docs',
     env: 'PIXABAY_API_KEY',
-    placeholder: 'free Pixabay key',
+    placeholder: t("ai-config.free_pixabay_key"),
   },
   {
     key: 'freesound',
-    label: 'Freesound',
+    label: t("ai-config.freesound"),
     hint: 'Audio search (CC0 by default) · free key at freesound.org/apiv2/apply',
     env: 'FREESOUND_API_KEY',
-    placeholder: 'free Freesound key',
+    placeholder: t("ai-config.free_freesound_key"),
   },
 ] as const
 
@@ -261,7 +262,7 @@ export function AdminAiConfig() {
       setTest({
         providerId: providerId ?? 'default',
         ok: true,
-        message: `${res.data.providerLabel ?? 'Provider'} answered (model ${res.data.model}): “${res.data.reply}”`,
+        message: `${res.data.providerLabel ?? t("ai-config.provider")} answered (model ${res.data.model}): “${res.data.reply}”`,
       })
     } else {
       setTest({ providerId: providerId ?? 'default', ok: false, message: (res.data.error as string) ?? `Test failed (${res.status})` })
@@ -277,7 +278,7 @@ export function AdminAiConfig() {
   /** Probe the ENDPOINT the slot actually uses (A3) — a chat-only
    * provider passes the text test but cannot generate images. */
   async function testSlot(slot: string) {
-    setSlotTest({ slot, ok: true, busy: true, message: 'probing…' })
+    setSlotTest({ slot, ok: true, busy: true, message: t("ai-config.probing") })
     const res = await sendJson<{ ok: boolean; endpoint?: string; providerLabel?: string; message?: string; reply?: string; error?: string }>(
       '/api/admin/config/ai-test',
       'POST',
@@ -287,7 +288,7 @@ export function AdminAiConfig() {
       setSlotTest({
         slot,
         ok: true,
-        message: `${res.data.providerLabel ?? 'Provider'} · ${res.data.message}${res.data.reply ? ` “${res.data.reply.slice(0, 60)}”` : ''}`,
+        message: `${res.data.providerLabel ?? t("ai-config.provider")} · ${res.data.message}${res.data.reply ? ` “${res.data.reply.slice(0, 60)}”` : ''}`,
       })
     } else {
       setSlotTest({ slot, ok: false, message: res.data.message ?? res.data.error ?? `Test failed (${res.status})` })
@@ -312,14 +313,14 @@ export function AdminAiConfig() {
 
   /** Probe the provider's real search endpoint with the effective key. */
   async function testStockKey(name: 'pexels' | 'pixabay' | 'freesound') {
-    setStockTest({ provider: name, ok: true, busy: true, message: 'probing…' })
+    setStockTest({ provider: name, ok: true, busy: true, message: t("ai-config.probing") })
     const res = await sendJson<{ ok: boolean; message?: string; error?: string }>(
       '/api/admin/config/stock-test',
       'POST',
       { provider: name }
     )
     if (res.ok && res.data.ok) {
-      setStockTest({ provider: name, ok: true, message: res.data.message ?? 'Key valid.' })
+      setStockTest({ provider: name, ok: true, message: res.data.message ?? t("ai-config.key_valid") })
     } else {
       setStockTest({
         provider: name,
@@ -367,7 +368,7 @@ export function AdminAiConfig() {
           view.providers.set && rows.length > 0 ? (
             <Chip tone="good">{rows.length} stored</Chip>
           ) : (
-            <Chip tone={tableEmpty && !legacyStored && !view.provider.configured ? 'bad' : 'neutral'}>empty</Chip>
+            <Chip tone={tableEmpty && !legacyStored && !view.provider.configured ? 'bad' : 'neutral'}>{t("ai-config.empty")}</Chip>
           )
         }
       >
@@ -408,7 +409,7 @@ export function AdminAiConfig() {
               <div key={row.id ?? `new-${i}`} className="rounded-xl border p-3">
                 <div className="grid gap-2 sm:grid-cols-[1fr_2fr_1fr_auto]">
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">Label</span>
+                    <span className="mb-1 block font-medium">{t("ai-config.label")}</span>
                     <input
                       value={row.label}
                       onChange={(e) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, label: e.target.value } : r)))}
@@ -440,7 +441,7 @@ export function AdminAiConfig() {
                     <button
                       onClick={() => void testProvider(row.id)}
                       disabled={busy || !saved}
-                      title={saved ? 'Send a minimal chat completion through this provider' : 'Save first, then test'}
+                      title={saved ? t("ai-config.send_a_minimal_chat_completion") : t("ai-config.save_first_then_test")}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                     >
                       <Zap size={14} /> Test
@@ -481,7 +482,7 @@ export function AdminAiConfig() {
             disabled={busy || rows.length === 0}
             className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            Save providers & slots
+            {t("ai-config.save_providers_slots")}
           </button>
         </div>
         {test && test.providerId === 'default' && (
@@ -490,7 +491,7 @@ export function AdminAiConfig() {
       </Card>
 
       <Card
-        title="Model slots"
+        title={t("ai-config.model_slots")}
         right={
           <Chip tone={Object.values(view.providers.resolved).some((r) => r !== null) ? 'good' : 'neutral'}>
             {/* SLOT_INFO, not a literal — the v0.19 video slot made this
@@ -501,7 +502,7 @@ export function AdminAiConfig() {
       >
         <p className="mb-4 text-sm text-muted-foreground">
           Pin each capability to a provider and model. A slot with no provider falls back to the legacy chain below —
-          every feature can run on a different vendor.
+          {t("ai-config.every_feature_can_run_on")}
         </p>
         {/* v0.16.4 (A4): photo search LEFT the AI table — it runs on the
             free stock-media keys (same keys as the Videos rail), not on a
@@ -511,7 +512,7 @@ export function AdminAiConfig() {
         <div className="mb-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-sm">
           <p>
             Photo search is not a model slot — it runs on the free stock-media keys (Pexels / Pixabay) managed in the{' '}
-            <strong>Stock media</strong> card below, shared with the Videos rail (docs/STOCK-PHOTO.md).
+            <strong>{t("ai-config.stock_media")}</strong> card below, shared with the Videos rail (docs/STOCK-PHOTO.md).
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {view.stock.available
@@ -534,13 +535,13 @@ export function AdminAiConfig() {
                   <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">uses {SLOT_ENDPOINT[s.key]}</p>
                 </div>
                 <label className="text-xs">
-                  <span className="mb-1 block font-medium">Provider</span>
+                  <span className="mb-1 block font-medium">{t("ai-config.provider")}</span>
                   <select
                     value={current.providerId}
                     onChange={(e) => setSlots((sl) => ({ ...sl, [s.key]: { ...current, providerId: e.target.value } }))}
                     className="h-9 w-full rounded-lg border bg-background px-2 text-sm outline-none focus:ring-2 focus:ring-ring"
                   >
-                    <option value="">— fall back —</option>
+                    <option value="">{t("ai-config.fall_back")}</option>
                     {rows.map((r) => (
                       <option key={r.id ?? r.label} value={r.id ?? ''} disabled={!r.id}>
                         {r.label || r.baseUrl || 'unsaved provider'}
@@ -549,7 +550,7 @@ export function AdminAiConfig() {
                   </select>
                 </label>
                 <label className="text-xs">
-                  <span className="mb-1 block font-medium">Model id</span>
+                  <span className="mb-1 block font-medium">{t("ai-config.model_id")}</span>
                   <input
                     value={current.model}
                     onChange={(e) => setSlots((sl) => ({ ...sl, [s.key]: { ...current, model: e.target.value } }))}
@@ -586,7 +587,7 @@ export function AdminAiConfig() {
           disabled={busy || rows.length === 0}
           className="mt-4 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
         >
-          Save providers & slots
+          {t("ai-config.save_providers_slots")}
         </button>
       </Card>
 
@@ -597,7 +598,7 @@ export function AdminAiConfig() {
           one-result search through the effective key) and Clear (env
           fallback restored). NOT model slots — the A4 decision. */}
       <Card
-        title="Stock media — Pexels, Pixabay & Freesound"
+        title={t("ai-config.stock_media_pexels_pixabay_freesound")}
         right={<Chip tone={stockKeyedCount > 0 ? 'good' : 'neutral'}>{stockKeyedCount > 0 ? `${stockKeyedCount} keyed` : 'no keys'}</Chip>}
       >
         <p className="mb-4 text-sm text-muted-foreground">
@@ -618,7 +619,7 @@ export function AdminAiConfig() {
           key wins over the matching environment variable (<code className="rounded bg-muted px-1">PEXELS_API_KEY</code> /{' '}
           <code className="rounded bg-muted px-1">PIXABAY_API_KEY</code> /{' '}
           <code className="rounded bg-muted px-1">FREESOUND_API_KEY</code>); clearing a stored key falls back to the
-          env key when one is set.
+          {t("ai-config.env_key_when_one_is")}
         </p>
         <div className="space-y-3">
           {STOCK_PROVIDERS.map((s) => {
@@ -656,7 +657,7 @@ export function AdminAiConfig() {
                     <button
                       onClick={() => void testStockKey(s.key)}
                       disabled={busy || stockTest?.busy === true || !state?.set}
-                      title={state?.set ? `One minimal real search through ${s.label}` : 'Save a key first, then test'}
+                      title={state?.set ? `One minimal real search through ${s.label}` : t("ai-config.save_a_key_first_then")}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                     >
                       <Zap size={14} /> Test
@@ -686,7 +687,7 @@ export function AdminAiConfig() {
             disabled={busy || !STOCK_PROVIDERS.some((p) => (stockKeys[p.key] ?? '').trim())}
             className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            Save stock keys
+            {t("ai-config.save_stock_keys")}
           </button>
           <span className="text-xs text-muted-foreground">
             {view.stock.available
@@ -697,14 +698,14 @@ export function AdminAiConfig() {
       </Card>
 
       <Card
-        title="Fallback — single provider & default models"
+        title={t("ai-config.fallback_single_provider_default_models")}
         right={
           view.provider.configured ? (
             <Chip tone={view.provider.source === 'db' ? 'good' : 'neutral'}>
               fallback active · {SOURCE_LABEL[view.provider.source ?? ''] ?? view.provider.source}
             </Chip>
           ) : (
-            <Chip tone="bad">no fallback</Chip>
+            <Chip tone="bad">{t("ai-config.no_fallback")}</Chip>
           )
         }
       >
@@ -765,14 +766,14 @@ export function AdminAiConfig() {
             disabled={busy || !providerSectionReady}
             className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
           >
-            {baseUrl.trim() && apiKey.trim() ? 'Save fallback override' : 'Clear fallback override'}
+            {baseUrl.trim() && apiKey.trim() ? t("ai-config.save_fallback_override") : t("ai-config.clear_fallback_override")}
           </button>
           <button
             onClick={() => void put({ models }, 'Fallback models saved.')}
             disabled={busy}
             className="rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            Save fallback models
+            {t("ai-config.save_fallback_models")}
           </button>
           <button
             onClick={() => void testProvider(null)}
@@ -809,7 +810,7 @@ export function AdminAiConfig() {
           disabled={busy}
           className="mt-4 rounded-lg bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
         >
-          Save features
+          {t("ai-config.save_features")}
         </button>
       </Card>
     </>

@@ -5,6 +5,7 @@ import { getJson } from './fetch'
 import { StatCard, Card, Chip } from './bits'
 import { BarChart, LineChart, HBars, fmt, fmtBytes } from './charts'
 import { AdminRealtime } from './realtime'
+import { t } from "@/lib/i18n";
 
 interface DayPoint {
   day: string
@@ -66,7 +67,7 @@ export function AdminOverview() {
 
   if (error) {
     return (
-      <Card title="Overview">
+      <Card title={t("admin-shell.overview")}>
         <p className="text-sm text-destructive">{error}</p>
       </Card>
     )
@@ -152,7 +153,7 @@ export function AdminOverview() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="Top routes — last 7 days">
+        <Card title={t("overview.top_routes_last_7_days")}>
           <HBars
             rows={data.topRoutes.map((r) => ({
               label: `${r.method} ${r.route.replace('/api/', '')}`,
@@ -174,25 +175,25 @@ export function AdminOverview() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="Newest accounts">
+        <Card title={t("overview.newest_accounts")}>
           <ul className="divide-y">
-            {data.recentUsers.length === 0 && <li className="py-2 text-sm text-muted-foreground">no accounts yet</li>}
+            {data.recentUsers.length === 0 && <li className="py-2 text-sm text-muted-foreground">{t("overview.no_accounts_yet")}</li>}
             {data.recentUsers.map((u) => (
               <li key={u.id} className="flex items-center justify-between py-2 text-sm">
                 <span className="font-medium">{u.username}</span>
                 <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                  {u.admin && <Chip tone="good">admin</Chip>}
+                  {u.admin && <Chip tone="good">{t("overview.admin")}</Chip>}
                   {new Date(u.createdAt).toLocaleDateString()}
                 </span>
               </li>
             ))}
           </ul>
         </Card>
-        <Card title="Instance">
+        <Card title={t("overview.instance")}>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-            <dt className="text-muted-foreground">Canvix version</dt>
+            <dt className="text-muted-foreground">{t("overview.canvix_version")}</dt>
             <dd className="text-right font-medium tabular-nums">{data.version}{data.build ? <span className="text-muted-foreground"> · {data.build}</span> : null}</dd>
-            <dt className="text-muted-foreground">Database latency</dt>
+            <dt className="text-muted-foreground">{t("overview.database_latency")}</dt>
             <dd className="text-right font-medium tabular-nums">{data.dbLatencyMs} ms</dd>
             <dt className="text-muted-foreground">AI providers</dt>
             <dd className="text-right font-medium">
