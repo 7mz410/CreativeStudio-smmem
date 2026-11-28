@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DesignRecord, PageData } from '@/lib/types'
+import { t } from "@/lib/i18n";
 
 export interface DesignMeta {
   id: string
@@ -43,7 +44,7 @@ function toRecord(row: Record<string, unknown>): DesignRecord {
 async function readApiError(res: Response): Promise<{ message: string; code?: string; fix?: string }> {
   try {
     const body = (await res.json()) as { error?: string; code?: string; fix?: string }
-    return { message: body.error ?? 'Request failed', code: body.code, fix: body.fix }
+    return { message: body.error ?? t("hooks.request_failed"), code: body.code, fix: body.fix }
   } catch {
     return { message: `Request failed (${res.status})` }
   }

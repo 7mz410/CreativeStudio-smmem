@@ -69,9 +69,9 @@ interface ApiKeyRow {
 }
 
 const API_SCOPE_OPTIONS = [
-  { id: 'designs:read', label: 'designs:read', hint: 'List and read your designs over the REST API' },
-  { id: 'designs:write', label: 'designs:write', hint: 'Create and update your designs (reserved — not enforced by any endpoint yet)' },
-  { id: 'mcp', label: 'mcp', hint: 'Connect AI agents (Claude, Cursor…) to YOUR designs via the MCP endpoint — tools are scoped to your account' },
+  { id: 'designs:read', label: 'designs:read', hint: t("profile-panel.list_and_read_your_designs_over_the_rest") },
+  { id: 'designs:write', label: 'designs:write', hint: t("profile-panel.create_and_update_your_designs_reserved_") },
+  { id: 'mcp', label: 'mcp', hint: t("profile-panel.connect_ai_agents_claude_cursor_to_your_") },
 ] as const
 
 const SLOT_OPTIONS = [
@@ -305,7 +305,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#16181D] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle>{t("profile-panel.your_profile")}</DialogTitle>
-          <DialogDescription>Your account and your own AI provider keys (used before this instance&apos;s providers).</DialogDescription>
+          <DialogDescription>{t("profile-panel.account_keys_help")}</DialogDescription>
         </DialogHeader>
 
         {/* ── account card ── */}
@@ -322,7 +322,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 </span>
               )}
             </div>
-            <div className="text-[12px] text-white/45">Member since {memberSince} · designs stay private to your account</div>
+            <div className="text-[12px] text-white/45">{t("profile-panel.member_since", { date: memberSince })}</div>
           </div>
         </div>
 
@@ -330,15 +330,15 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 font-semibold text-[14px]">
-              <KeyRound size={15} className="text-[#00C4CC]" /> Your AI providers
+              <KeyRound size={15} className="text-[#00C4CC]" /> {t("profile-panel.your_ai_providers")}
             </div>
             <Button size="sm" className="btn-cv rounded-full px-3 h-8 gap-1.5" onClick={openAdd}>
               <Plus size={14} /> {t("ai-config.add_provider")}
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
-            Bring your own key: providers you save here answer the AI features <span className="text-white/75 font-medium">{t("profile-panel.before")}</span> the
-            instance-wide ones — your work never spends the operator&apos;s quota. Keys stay on the server and are never shown back.
+            {t("profile-panel.byok_before")} <span className="text-white/75 font-medium">{t("profile-panel.before")}</span>
+            {t("profile-panel.byok_after")}
           </p>
 
           {providers === null ? (
@@ -351,7 +351,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             </div>
           ) : providers.length === 0 && !formOpen ? (
             <div className="text-center py-8 text-white/45 text-[13px]">
-              No providers yet — add one to power the AI features with your own key.
+              {t("profile-panel.no_providers_yet_add_one_to_power_the_ai")}
             </div>
           ) : (
             <div className="space-y-2">
@@ -414,18 +414,18 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">API key</label>
+                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("ai-config.api_key")}</label>
                   <Input
                     className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px] font-mono"
                     type="password"
-                    placeholder={editing ? 'unchanged — leave blank to keep' : 'sk-…'}
+                    placeholder={editing ? t("profile-panel.unchanged_leave_blank_to_keep") : 'sk-…'}
                     value={form.apiKey}
                     onChange={(e) => setForm((f) => ({ ...f, apiKey: e.target.value }))}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Base URL (OpenAI-compatible)</label>
+                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("profile-panel.base_url_openai_compatible")}</label>
                 <Input
                   className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
                   placeholder="https://api.openai.com/v1"
@@ -463,7 +463,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                   {form.slots.map((slot) => (
                     <div key={slot}>
                       <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">
-                        {SLOT_OPTIONS.find((o) => o.id === slot)?.label ?? slot} model <span className="text-white/30 normal-case">(optional)</span>
+                        {SLOT_OPTIONS.find((o) => o.id === slot)?.label ?? slot} model <span className="text-white/30 normal-case">{t("profile-panel.optional")}</span>
                       </label>
                       <Input
                         className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px] font-mono"
@@ -491,7 +491,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4" data-testid="api-keys-card">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 font-semibold text-[14px]">
-              <Braces size={15} className="text-[#00C4CC]" /> API keys
+              <Braces size={15} className="text-[#00C4CC]" /> {t("profile-panel.api_keys_title")}
             </div>
             <Button
               size="sm"
@@ -505,9 +505,9 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
-            Script against Smmem over REST: send <span className="font-mono text-white/75">Authorization: Bearer &lt;key&gt;</span> to{' '}
-            <span className="font-mono text-white/75">/api/v1/designs</span>. Keys are shown once at creation and can be revoked any
-            time — see docs/API.md for the full surface.
+            {t("profile-panel.script_rest_before")} <span className="font-mono text-white/75">Authorization: Bearer key</span> {t("profile-panel.script_rest_to")}{' '}
+            <span className="font-mono text-white/75">/api/v1/designs</span>{t("profile-panel.script_rest_after")}
+            {t("profile-panel.script_rest_end")}
           </p>
 
           {/* the raw key, shown exactly once */}
@@ -530,7 +530,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 <Input
                   id="api-key-label"
                   className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
-                  placeholder="CI export script"
+                  placeholder={t("profile-panel.ci_export_script")}
                   value={keyLabel}
                   maxLength={40}
                   onChange={(e) => setKeyLabel(e.target.value)}
@@ -565,7 +565,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                   {t("profile-panel.cancel")}
                 </Button>
                 <Button size="sm" className="btn-cv h-8 gap-1.5" disabled={keySaving || !keyLabel.trim() || keyScopes.length === 0} onClick={() => void createKey()}>
-                  {keySaving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Create key
+                  {keySaving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {t("profile-panel.create_key")}
                 </Button>
               </div>
             </div>
@@ -576,7 +576,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               <Loader2 size={15} className="animate-spin" /> {t("profile-panel.loading")}
             </div>
           ) : apiKeys.length === 0 ? (
-            <div className="text-center py-6 text-white/45 text-[13px]">No API keys yet.</div>
+            <div className="text-center py-6 text-white/45 text-[13px]">{t("profile-panel.no_api_keys_yet")}</div>
           ) : (
             <div className="space-y-2">
               {apiKeys.map((k) => {
@@ -594,7 +594,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                           )}
                         </div>
                         <div className="text-[11px] text-white/45">
-                          created {fmtKeyDate(k.createdAt)} · last used {fmtKeyDate(k.lastUsedAt)}
+                          {t("profile-panel.key_dates", { created: fmtKeyDate(k.createdAt), used: fmtKeyDate(k.lastUsedAt) })}
                         </div>
                       </div>
                       {!revoked && (

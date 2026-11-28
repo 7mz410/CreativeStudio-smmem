@@ -109,14 +109,14 @@ export function McpCard() {
 
   return (
     <section id="cv-agents" className="pt-12 scroll-mt-20">
-      <h2 className="text-xl font-bold">AI agents (MCP)</h2>
+      <h2 className="text-xl font-bold">{t("mcp-card.ai_agents_mcp")}</h2>
       <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
         <div className="h-12 w-12 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA] shrink-0">
           <Bot size={24} />
         </div>
         <div className="flex-1 text-center sm: text-start">
           <div className="text-sm font-semibold flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-            Let AI assistants design with Smmem
+            {t("mcp-card.let_ai_assistants")}
             <span
               className={cn(
                 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide',
@@ -140,7 +140,7 @@ export function McpCard() {
             </span>
           </div>
           <div className="text-xs text-white/40 mt-1">
-            Claude, Cursor, ChatGPT &amp; any MCP client can create and edit real designs — connect with a personal token (your designs only) or the server token.
+            {t("mcp-card.claude_cursor_chatgpt_any_mcp_client_can")}
           </div>
         </div>
         <Dialog>
@@ -152,7 +152,7 @@ export function McpCard() {
           <DialogContent className="max-w-lg bg-[#16171D] border-white/10 text-white">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Bot size={16} className="text-[#A78BFA]" /> Connect an AI agent to Smmem
+                <Bot size={16} className="text-[#A78BFA]" /> {t("mcp-card.connect_agent")}
               </DialogTitle>
             </DialogHeader>
 
@@ -160,12 +160,12 @@ export function McpCard() {
               {/* ── personal token rail (BYO-MCP) ── */}
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
                 <div className="flex items-center gap-2 text-[13px] font-medium">
-                  <User size={14} className="text-[#00C4CC]" /> Personal token{' '}
+                  <User size={14} className="text-[#00C4CC]" /> {t("mcp-card.personal_token")}{' '}
                   <span className="text-[10px] font-bold uppercase tracking-wide rounded-full bg-sky-500/15 text-sky-300 px-2 py-0.5">{t("mcp-card.recommended")}</span>
                 </div>
                 <p className="text-[12px] text-white/50 mt-1">
-                  Works for any signed-in account — no server setup. The agent sees <span className="text-white/70">{t("mcp-card.your_designs_only")}</span>, and AI generation
-                  uses <span className="text-white/70">your saved AI providers</span> first (bring your own key).
+                  {t("mcp-card.personal_token_help_1")}<span className="text-white/70">{t("mcp-card.your_designs_only")}</span>{t("mcp-card.personal_token_help_2")}
+                  <span className="text-white/70">{t("mcp-card.your_saved_providers")}</span>{t("mcp-card.personal_token_help_3")}
                 </p>
 
                 {!token ? (
@@ -178,7 +178,7 @@ export function McpCard() {
                       data-testid="mcp-create-token"
                     >
                       {creating ? <Loader2 size={13} className="animate-spin" /> : <KeyRound size={13} />}
-                      {creating ? 'Creating…' : 'Create my MCP token'}
+                      {creating ? 'Creating…' : t("mcp-card.create_my_mcp_token")}
                     </Button>
                     {signedIn === false && (
                       <p className="text-[11px] text-amber-300/80 mt-1.5">{t("mcp-card.sign_in_first_personal_tokens")}</p>
@@ -189,13 +189,13 @@ export function McpCard() {
                   <div className="mt-2.5 space-y-2" data-testid="mcp-token-ready">
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Your token (shown once)</span>
+                        <span className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("mcp-card.your_token_shown_once")}</span>
                         <button
                           className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white"
                           onClick={() => void copy('token', token)}
                           aria-label={t("mcp-card.copy_token")}
                         >
-                          {copied === 'token' ? <Check size={12} /> : <Copy size={12} />} Copy
+                          {copied === 'token' ? <Check size={12} /> : <Copy size={12} />} {t("mcp-card.copy")}
                         </button>
                       </div>
                       <code className="block rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[12px] text-[#02C0CC] break-all" data-testid="mcp-token">
@@ -204,13 +204,13 @@ export function McpCard() {
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[12px] font-medium text-white">Client config (Claude Desktop, Cursor, …)</span>
+                        <span className="text-[12px] font-medium text-white">{t("mcp-card.client_config_claude_desktop_cursor")}</span>
                         <button
                           className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white"
                           onClick={() => void copy('config', clientConfig)}
                           aria-label={t("mcp-card.copy_client_config")}
                         >
-                          {copied === 'config' ? <Check size={12} /> : <Copy size={12} />} Copy JSON
+                          {copied === 'config' ? <Check size={12} /> : <Copy size={12} />} {t("mcp-card.copy_json")}
                         </button>
                       </div>
                       <pre className="rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[11.5px] leading-relaxed text-white/80 overflow-x-auto cv-scroll-dark">
@@ -218,7 +218,7 @@ export function McpCard() {
                       </pre>
                     </div>
                     <p className="text-[11px] text-white/40">
-                      Manage or revoke this token anytime in <span className="text-white/70">Settings → API keys</span>.
+                      {t("mcp-card.manage_token_before")}<span className="text-white/70">{t("mcp-card.settings_api_keys")}</span>{t("mcp-card.manage_token_after")}
                     </p>
                   </div>
                 )}
@@ -227,12 +227,11 @@ export function McpCard() {
               {/* ── operator rail (unchanged) ── */}
               <div className="rounded-lg border border-white/10 p-3">
                 <div className="flex items-center gap-2 text-[13px] font-medium">
-                  <Server size={14} className="text-[#A78BFA]" /> Server token (self-hosters)
+                  <Server size={14} className="text-[#A78BFA]" /> {t("mcp-card.server_token")}
                 </div>
                 <p className="text-[12px] text-white/50 mt-1">
-                  Set{' '}
-                  <code className="rounded bg-white/10 px-1 py-0.5 text-[11px]">CANVIX_MCP_TOKEN=&lt;secret&gt;</code> in the server environment and restart. This
-                  token is unscoped — the agent can access every design on the instance. Endpoint:
+                  {t("mcp-card.set_env_before")}{' '}
+                  <code className="rounded bg-white/10 px-1 py-0.5 text-[11px]">CANVIX_MCP_TOKEN=&lt;secret&gt;</code>{t("mcp-card.set_env_after")}
                 </p>
                 <div className="flex items-center justify-between mt-1.5">
                   <code className="rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[12px] text-[#02C0CC] break-all flex-1" data-testid="mcp-endpoint">
@@ -241,9 +240,9 @@ export function McpCard() {
                   <button
                     className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white ms-2 shrink-0"
                     onClick={() => void copy('url', endpoint)}
-                    aria-label="Copy endpoint URL"
+                    aria-label={t("mcp-card.copy_endpoint_url")}
                   >
-                    {copied === 'url' ? <Check size={12} /> : <Copy size={12} />} Copy
+                    {copied === 'url' ? <Check size={12} /> : <Copy size={12} />} {t("mcp-card.copy")}
                   </button>
                 </div>
               </div>
@@ -253,7 +252,7 @@ export function McpCard() {
                 <p>
                   20 tools: generate &amp; create designs, add text/shapes/images/tables/embeds, restyle elements, animate, comment and export
                   (SVG/PNG/JSON). Agent edits show up live in open editor sessions. Bearer-token auth; per-IP rate limits apply. Details in the README →{' '}
-                  <span className="text-white/70">AI agents (MCP)</span>.
+                  <span className="text-white/70">{t("mcp-card.ai_agents_mcp")}</span>.
                 </p>
               </div>
             </div>
