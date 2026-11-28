@@ -66,6 +66,10 @@ describe('layoutTextElement', () => {
 })
 
 describe('textElementIsRaster', () => {
+  it('rasterizes Arabic text even without direction rtl', () => {
+    expect(textElementIsRaster(createTextElement({ text: 'صمّم', direction: 'ltr' }))).toBe(true)
+    expect(textElementIsRaster(createTextElement({ text: 'Hello', direction: 'ltr' }))).toBe(false)
+  })
   it('routes curve/gradient/effects to the raster strip', () => {
     expect(textElementIsRaster(createTextElement({ curve: 30 }))).toBe(true)
     expect(textElementIsRaster(createTextElement({ curve: 1 }))).toBe(false)

@@ -169,7 +169,8 @@ export function textElementIsRaster(el: TextElement): boolean {
   // approximation v1: pixel-perfect via the strip, no selectable text
   // for these two styles yet; the canvas/SVG/video exports are exact)
   const listed = !!el.listStyle && el.listStyle !== 'none'
-  const rtl = el.direction === 'rtl'
+  // smmem: any Arabic-script text needs shaping, which the vector path lacks
+  const rtl = el.direction === 'rtl' || /[֐-ࣿיִ-﻿]/.test(el.text ?? '')
   return curved || gradient || effect || listed || rtl
 }
 
