@@ -351,7 +351,7 @@ export function BrandPanel() {
             </label>
             <button
               onClick={() => applyColor(c)}
-              className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#7630D7] text-white items-center justify-center hidden group-hover:flex hover:bg-[#8B5CF6] shadow-lg"
+              className="absolute -top-1.5 -end-1.5 w-6 h-6 rounded-full bg-[#7630D7] text-white items-center justify-center hidden group-hover:flex hover:bg-[#8B5CF6] shadow-lg"
               aria-label={tx("brand-panel.apply_to_selection_2", { v1: c })}
               title={tx("brand-panel.apply_to_selection")}
             >
@@ -425,7 +425,7 @@ export function BrandPanel() {
               <img src={src} alt={tx("brand-panel.brand_logo")} className="max-w-full max-h-full object-contain p-1" />
             </button>
             <button
-              className="absolute top-0.5 right-0.5 opacity-0 group-hover:opacity-100 text-white/60 hover:text-red-400 bg-black/50 rounded p-0.5"
+              className="absolute top-0.5 end-0.5 opacity-0 group-hover:opacity-100 text-white/60 hover:text-red-400 bg-black/50 rounded p-0.5"
               onClick={() => persist({ ...local, logos: local.logos!.filter((_, j) => j !== i) })}
               aria-label={tx("brand-panel.remove_logo")}
             >

@@ -103,7 +103,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 max-h-[52vh] overflow-y-auto cv-scroll pr-1">
+        <div className="space-y-4 max-h-[52vh] overflow-y-auto cv-scroll pe-1">
           {groups.map((g) => (
             <div key={g.label}>
               <h3 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">{g.label}</h3>
@@ -117,7 +117,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       onClick={() => toggle(s.name)}
                       aria-pressed={active}
                       className={cn(
-                        'flex items-center gap-2.5 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-left transition-colors group',
+                        'flex items-center gap-2.5 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5  text-start transition-colors group',
                         active ? 'bg-[#7630D7] border-transparent' : 'hover:bg-white/10'
                       )}
                     >
@@ -182,14 +182,14 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             onClick={() => applyInPlace(selected[0].w, selected[0].h)}
             title={selected.length === 1 ? `Resize this design to ${selected[0].w}×${selected[0].h}` : t("resize-dialog.check_exactly_one_size_to")}
           >
-            <Square size={15} className="mr-1.5" /> {t("resize-dialog.resize_in_place")}
+            <Square size={15} className="me-1.5" /> {t("resize-dialog.resize_in_place")}
           </Button>
           <Button
             className="btn-cv h-11 flex-1 rounded-xl"
             disabled={!selected.length || busy}
             onClick={() => void copyAndResize()}
           >
-            {busy ? <Loader2 size={15} className="mr-1.5 animate-spin" /> : <Copy size={15} className="mr-1.5" />}
+            {busy ? <Loader2 size={15} className="me-1.5 animate-spin" /> : <Copy size={15} className="me-1.5" />}
             Copy & resize {selected.length > 1 ? `(${selected.length})` : ''}
           </Button>
         </div>

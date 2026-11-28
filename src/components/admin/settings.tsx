@@ -98,17 +98,17 @@ export function AdminSettings() {
       <Card title={t("overview.instance")}>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
           <dt className="text-muted-foreground">{t("overview.canvix_version")}</dt>
-          <dd className="text-right font-medium tabular-nums">{instance?.version ?? '—'}</dd>
+          <dd className=" text-end font-medium tabular-nums">{instance?.version ?? '—'}</dd>
           <dt className="text-muted-foreground">{t("overview.database_latency")}</dt>
-          <dd className="text-right font-medium tabular-nums">{instance ? `${instance.dbLatencyMs} ms` : '—'}</dd>
+          <dd className=" text-end font-medium tabular-nums">{instance ? `${instance.dbLatencyMs} ms` : '—'}</dd>
           <dt className="text-muted-foreground">{t("settings.designs")}</dt>
-          <dd className="text-right font-medium tabular-nums">{instance ? fmt(instance.totals.designs) : '—'}</dd>
+          <dd className=" text-end font-medium tabular-nums">{instance ? fmt(instance.totals.designs) : '—'}</dd>
           <dt className="text-muted-foreground">{t("settings.media")}</dt>
-          <dd className="text-right font-medium tabular-nums">
+          <dd className=" text-end font-medium tabular-nums">
             {instance ? `${fmt(instance.totals.mediaCount)} files · ${fmtBytes(instance.totals.mediaBytes)}` : '—'}
           </dd>
           <dt className="text-muted-foreground">AI provider</dt>
-          <dd className="text-right">
+          <dd className=" text-end">
             {view.provider.configured ? <Chip tone="good">{view.provider.source}</Chip> : <Chip tone="bad">{t("settings.none")}</Chip>}
           </dd>
         </dl>
@@ -120,7 +120,7 @@ export function AdminSettings() {
       </Card>
 
       <Card title={t("settings.privacy_posture")}>
-        <ul className="list-disc space-y-1.5 pl-4 text-xs text-muted-foreground">
+        <ul className="list-disc space-y-1.5 ps-4 text-xs text-muted-foreground">
           <li>{t("settings.traffic_counters_are_per_day")}</li>
           <li>{t("settings.daily_active_records_store_a")}</li>
           <li>{t("settings.counters_can_be_switched_off")} <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>; rows older than 90 days are swept automatically.</li>

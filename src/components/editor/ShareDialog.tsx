@@ -72,7 +72,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
       </DialogHeader>
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 pl-3 pr-1.5 py-1.5 h-12">
+        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 ps-3 pe-1.5 py-1.5 h-12">
           <Link2 size={16} className="text-white/50 shrink-0" />
           <input
             readOnly

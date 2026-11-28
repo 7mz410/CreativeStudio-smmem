@@ -80,7 +80,7 @@ export function TextPanel() {
                 y: undefined,
               })
             }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all text-left"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all  text-start"
             aria-label={t("text-panel.add_font_pairing", { v1: style.name })}
           >
             <div
@@ -114,7 +114,7 @@ export function TextPanel() {
           </span>
           <span className="text-white/40 text-[11px]">{t("text-panel.body_font")}</span>
           <button
-            className="ml-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#7630D7] text-[11px] font-semibold text-white transition-colors shrink-0"
+            className="ms-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#7630D7] text-[11px] font-semibold text-white transition-colors shrink-0"
             onClick={() => {
               addTextStyled({ text: t("text-panel.brand_heading_sample"), fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
               addTextStyled({ text: t("text-panel.and_its_matching_brand_body"), fontFamily: brand.bodyFont, fontSize: 26, width: 620 })

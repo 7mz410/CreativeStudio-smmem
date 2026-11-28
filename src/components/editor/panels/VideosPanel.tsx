@@ -170,7 +170,7 @@ export function VideosPanel() {
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
               Stock videos {results ? `(${results.length})` : ''}
             </span>
-            {busy && <Loader2 size={11} className="animate-spin text-white/40 ml-1" />}
+            {busy && <Loader2 size={11} className="animate-spin text-white/40 ms-1" />}
           </div>
 
           {error?.kind === 'no-provider' ? (
@@ -231,11 +231,11 @@ export function VideosPanel() {
                     <span className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
 
                     {/* provider + duration chips */}
-                    <span className="absolute top-1.5 left-1.5 h-5 px-1.5 rounded-md bg-black/60 backdrop-blur-sm text-[9.5px] font-bold text-white/90 flex items-center">
+                    <span className="absolute top-1.5 start-1.5 h-5 px-1.5 rounded-md bg-black/60 backdrop-blur-sm text-[9.5px] font-bold text-white/90 flex items-center">
                       {t.credit.provider}
                     </span>
                     {t.duration > 0 ? (
-                      <span className="absolute top-1.5 right-1.5 h-5 px-1.5 rounded-md bg-black/60 backdrop-blur-sm text-[9.5px] font-semibold text-white/90 flex items-center tabular-nums">
+                      <span className="absolute top-1.5 end-1.5 h-5 px-1.5 rounded-md bg-black/60 backdrop-blur-sm text-[9.5px] font-semibold text-white/90 flex items-center tabular-nums">
                         {formatDuration(t.duration)}
                       </span>
                     ) : null}

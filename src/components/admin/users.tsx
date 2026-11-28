@@ -92,7 +92,7 @@ export function AdminUsers() {
         title={data ? `${fmt(data.total)} account${data.total === 1 ? '' : 's'}` : t("users.accounts")}
         right={
           <div className="relative">
-            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Search size={14} className="absolute start-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               value={q}
               onChange={(e) => {
@@ -101,7 +101,7 @@ export function AdminUsers() {
               }}
               placeholder={t("users.search_username")}
               aria-label={t("users.search_users_by_username")}
-              className="h-8 w-44 rounded-lg border bg-background pl-8 pr-2 text-sm outline-none focus:ring-2 focus:ring-ring sm:w-56"
+              className="h-8 w-44 rounded-lg border bg-background ps-8 pe-2 text-sm outline-none focus:ring-2 focus:ring-ring sm:w-56"
             />
           </div>
         }
@@ -109,14 +109,14 @@ export function AdminUsers() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                <th className="py-2 pr-3 font-medium">{t("users.username")}</th>
-                <th className="py-2 pr-3 font-medium">{t("users.role")}</th>
-                <th className="py-2 pr-3 text-right font-medium">{t("settings.designs")}</th>
-                <th className="py-2 pr-3 text-right font-medium">{t("users.sessions")}</th>
-                <th className="py-2 pr-3 font-medium">{t("users.last_active")}</th>
-                <th className="py-2 pr-3 font-medium">{t("users.joined")}</th>
-                <th className="py-2 text-right font-medium">{t("users.actions")}</th>
+              <tr className="border-b  text-start text-[11px] uppercase tracking-wide text-muted-foreground">
+                <th className="py-2 pe-3 font-medium">{t("users.username")}</th>
+                <th className="py-2 pe-3 font-medium">{t("users.role")}</th>
+                <th className="py-2 pe-3  text-end font-medium">{t("settings.designs")}</th>
+                <th className="py-2 pe-3  text-end font-medium">{t("users.sessions")}</th>
+                <th className="py-2 pe-3 font-medium">{t("users.last_active")}</th>
+                <th className="py-2 pe-3 font-medium">{t("users.joined")}</th>
+                <th className="py-2  text-end font-medium">{t("users.actions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -139,17 +139,17 @@ export function AdminUsers() {
                   pending && ((pending.kind === 'role' && pending.row.id === row.id) || (pending.kind === 'sessions' && pending.row.id === row.id))
                 return (
                   <tr key={row.id} className="border-b last:border-0">
-                    <td className="py-2.5 pr-3 font-medium">{row.username}</td>
-                    <td className="py-2.5 pr-3">
+                    <td className="py-2.5 pe-3 font-medium">{row.username}</td>
+                    <td className="py-2.5 pe-3">
                       <RoleBadge admin={row.admin} source={row.adminSource} />
                     </td>
-                    <td className="py-2.5 pr-3 text-right tabular-nums">{fmt(row.designs)}</td>
-                    <td className="py-2.5 pr-3 text-right tabular-nums">{row.activeSessions}</td>
-                    <td className="py-2.5 pr-3 text-xs text-muted-foreground">
+                    <td className="py-2.5 pe-3  text-end tabular-nums">{fmt(row.designs)}</td>
+                    <td className="py-2.5 pe-3  text-end tabular-nums">{row.activeSessions}</td>
+                    <td className="py-2.5 pe-3 text-xs text-muted-foreground">
                       {row.lastActiveAt ? new Date(row.lastActiveAt).toLocaleString() : '—'}
                     </td>
-                    <td className="py-2.5 pr-3 text-xs text-muted-foreground">{new Date(row.createdAt).toLocaleDateString()}</td>
-                    <td className="py-2.5 text-right">
+                    <td className="py-2.5 pe-3 text-xs text-muted-foreground">{new Date(row.createdAt).toLocaleDateString()}</td>
+                    <td className="py-2.5  text-end">
                       <div className="flex justify-end gap-1.5">
                         {isPending && pending?.kind === 'role' ? (
                           <>
@@ -226,14 +226,14 @@ export function AdminUsers() {
                 disabled={data.page === 0}
                 className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-40"
               >
-                <ChevronLeft size={13} /> prev
+                <ChevronLeft size={13} className="rtl:-scale-x-100" /> prev
               </button>
               <button
                 onClick={() => setPage((p) => Math.min(pages - 1, p + 1))}
                 disabled={data.page >= pages - 1}
                 className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium disabled:opacity-40"
               >
-                next <ChevronRight size={13} />
+                next <ChevronRight size={13} className="rtl:-scale-x-100" />
               </button>
             </div>
           </div>

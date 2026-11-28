@@ -205,7 +205,7 @@ export function Rulers({ width, height, zoom, pan, containerW, containerH, onGui
     <div className="absolute inset-0 z-20 pointer-events-none" aria-hidden={false}>
       {/* corner */}
       <div
-        className="absolute top-0 left-0 pointer-events-auto"
+        className="absolute top-0 start-0 pointer-events-auto"
         style={{ width: 22, height: 22, background: RULER_BG, borderRight: `1px solid ${RULER_BORDER}`, borderBottom: `1px solid ${RULER_BORDER}` }}
       />
       {/* top ruler — pulls horizontal guides */}
@@ -220,17 +220,17 @@ export function Rulers({ width, height, zoom, pan, containerW, containerH, onGui
       {/* left ruler — pulls vertical guides */}
       <canvas
         ref={leftRef}
-        className="absolute left-0 pointer-events-auto cursor-col-resize hidden md:block"
+        className="absolute start-0 pointer-events-auto cursor-col-resize hidden md:block"
         style={{ top: 22, width: 22, height: containerH - 22 }}
         onMouseDown={(e) => beginGuide('x', e)}
         aria-label={tx("rulers.vertical_ruler_drag_to_create")}
         role="toolbar"
       />
       {/* pointer markers */}
-      <div ref={topMarkerRef} className="absolute top-[15px] left-[27px] pointer-events-none transition-opacity" style={{ opacity: 0 }}>
+      <div ref={topMarkerRef} className="absolute top-[15px] start-[27px] pointer-events-none transition-opacity" style={{ opacity: 0 }}>
         <div style={{ width: 0, height: 0, borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderTop: `6px solid ${MARKER_COLOR}` }} />
       </div>
-      <div ref={leftMarkerRef} className="absolute top-[27px] left-[15px] pointer-events-none transition-opacity" style={{ opacity: 0 }}>
+      <div ref={leftMarkerRef} className="absolute top-[27px] start-[15px] pointer-events-none transition-opacity" style={{ opacity: 0 }}>
         <div style={{ width: 0, height: 0, borderTop: '5px solid transparent', borderBottom: '5px solid transparent', borderLeft: `6px solid ${MARKER_COLOR}` }} />
       </div>
     </div>

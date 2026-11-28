@@ -93,7 +93,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                 {mode === 'login' ? t("auth-dialog.welcome_back") : t("auth-dialog.create_your_free_account")}
               </DialogTitle>
             </div>
-            <DialogDescription className="text-white/50 text-[13px] leading-relaxed text-left">
+            <DialogDescription className="text-white/50 text-[13px] leading-relaxed  text-start">
               {mode === 'login'
                 ? t("auth-dialog.sign_in_to_keep_your")
                 : 'Free forever — every feature, every template, no subscriptions. Accounts just keep your work yours.'}
@@ -128,12 +128,12 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={mode === 'login' ? t("auth-dialog.your_password") : 'At least 8 characters'}
-                  className="h-10 pr-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
+                  className="h-10 pe-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70"
                   aria-label={showPassword ? t("auth-dialog.hide_password") : t("auth-dialog.show_password")}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}

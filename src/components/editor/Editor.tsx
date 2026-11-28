@@ -538,7 +538,7 @@ export default function Editor() {
             className={
               isMobile
                 ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#16181D] shadow-2xl flex flex-col'
-                : 'w-[340px] bg-[#16181D] border-r border-white/[0.07] flex flex-col shrink-0'
+                : 'w-[340px] bg-[#16181D]  border-e border-white/[0.07] flex flex-col shrink-0'
             }
           >
             <CommentsPanel />
@@ -551,7 +551,7 @@ export default function Editor() {
             className={
               isMobile
                 ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#16181D] shadow-2xl flex flex-col'
-                : 'w-[320px] bg-[#16181D] border-r border-white/[0.07] flex flex-col shrink-0'
+                : 'w-[320px] bg-[#16181D]  border-e border-white/[0.07] flex flex-col shrink-0'
             }
           >
             {isMobile && (
@@ -579,7 +579,7 @@ export default function Editor() {
 
         {/* v0.5: Animate panel — canva-style right side panel */}
         {animateOpen && (
-          <aside className="w-[300px] bg-[#16181D] border-l border-white/[0.07] flex flex-col shrink-0 hidden md:flex">
+          <aside className="w-[300px] bg-[#16181D]  border-s border-white/[0.07] flex flex-col shrink-0 hidden md:flex">
             <AnimatePanel onClose={() => setAnimateOpen(false)} />
           </aside>
         )}
@@ -599,7 +599,7 @@ export default function Editor() {
 
       {/* save indicator (mobile) */}
       {isMobile && saving && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 text-xs bg-[#7630D7] text-white px-3 py-1 rounded-full">
+        <div className="fixed top-16 start-1/2 -translate-x-1/2 z-50 text-xs bg-[#7630D7] text-white px-3 py-1 rounded-full">
           {tx("editor.saving")}
         </div>
       )}

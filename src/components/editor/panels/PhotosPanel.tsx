@@ -251,7 +251,7 @@ export function PhotosPanel() {
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
               Stock photos {results ? `(${results.length})` : ''}
             </span>
-            {busy && <Loader2 size={11} className="animate-spin text-white/40 ml-1" />}
+            {busy && <Loader2 size={11} className="animate-spin text-white/40 ms-1" />}
           </div>
           {providers.length > 1 && (
             <div className="cv-tabscroll -mx-4 mb-2 flex gap-1.5 overflow-x-auto px-4">
@@ -311,7 +311,7 @@ export function PhotosPanel() {
                     <span className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
 
                     {/* provider chip (attribution visibility — the R6 pattern) */}
-                    <span className="absolute top-1.5 left-1.5 h-5 px-1.5 rounded-md bg-black/60 backdrop-blur-sm text-[9.5px] font-bold text-white/90 flex items-center">
+                    <span className="absolute top-1.5 start-1.5 h-5 px-1.5 rounded-md bg-black/60 backdrop-blur-sm text-[9.5px] font-bold text-white/90 flex items-center">
                       {t.credit.provider}
                     </span>
 

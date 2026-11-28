@@ -192,11 +192,11 @@ export function AdminOverview() {
         <Card title={t("overview.instance")}>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
             <dt className="text-muted-foreground">{t("overview.canvix_version")}</dt>
-            <dd className="text-right font-medium tabular-nums">{data.version}{data.build ? <span className="text-muted-foreground"> · {data.build}</span> : null}</dd>
+            <dd className=" text-end font-medium tabular-nums">{data.version}{data.build ? <span className="text-muted-foreground"> · {data.build}</span> : null}</dd>
             <dt className="text-muted-foreground">{t("overview.database_latency")}</dt>
-            <dd className="text-right font-medium tabular-nums">{data.dbLatencyMs} ms</dd>
+            <dd className=" text-end font-medium tabular-nums">{data.dbLatencyMs} ms</dd>
             <dt className="text-muted-foreground">AI providers</dt>
-            <dd className="text-right font-medium">
+            <dd className=" text-end font-medium">
               {data.provider.configured
                 ? data.provider.source === 'multi'
                   ? `${data.provider.providerCount} in table · ${data.provider.slotsSet}/5 slots wired`

@@ -223,7 +223,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                           className="flex-1 accent-[#7630D7] h-1.5"
                           aria-label={t("color-menu.gradient_angle")}
                         />
-                        <span className="text-[10px] text-white/70 w-8 text-right tabular-nums">{gradient.angle}°</span>
+                        <span className="text-[10px] text-white/70 w-8  text-end tabular-nums">{gradient.angle}°</span>
                       </div>
                     )}
 

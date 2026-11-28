@@ -248,7 +248,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <DialogHeader className="text-left w-full">
+      <DialogHeader className=" text-start w-full">
         <DialogTitle className="flex items-center gap-2">
           <Crop size={18} className="text-[#02C0CC]" /> {t("context-menu.crop_image")}
         </DialogTitle>

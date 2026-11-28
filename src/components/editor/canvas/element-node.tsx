@@ -56,6 +56,11 @@ export interface ElementNodeProps {
   nested?: boolean
 }
 
+// Arabic letters join only at zero tracking; any non-zero letterSpacing breaks the shaping.
+function joinSafeLS(text: string, ls: number): number {
+  return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text) ? 0 : ls
+}
+
 function shadowProps(el: AnyElement) {
   if (!el.shadow?.enabled) {
     return {
@@ -234,7 +239,7 @@ function ListTextNode({
   const fontStyle = `${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`
   // rtl mirrors the default alignment (an explicit centre stays centred)
   const align =
-    t.align === 'center' ? 'center' : t.align === 'justify' ? 'left' : rtl ? (t.align === 'left' ? 'right' : 'left') : t.align
+    t.align === 'center' ? 'center' : t.align === 'justify' ? 'left' : rtl && t.align === "left" ? "right" : t.align
   return (
     <Group {...common} height={blockH}>
       {/* declared-box hit rect — mirrors RichTextNode */}
@@ -270,7 +275,7 @@ function ListTextNode({
             align={align}
             width={line.textWidth}
             lineHeight={t.lineHeight}
-            letterSpacing={t.letterSpacing}
+            letterSpacing={joinSafeLS(t.text, t.letterSpacing)}
             wrap="none"
             perfectDrawEnabled={false}
           />
@@ -734,7 +739,7 @@ function ElementNodeImpl({ element: el, interactive, hiding, hideCell, registerN
       // v0.18 (Wave 3): rtl mirrors the default alignment (centre stays)
       const rtl = t.direction === 'rtl'
       const alignAttr =
-        t.align === 'center' ? 'center' : t.align === 'justify' ? 'left' : rtl ? (t.align === 'left' ? 'right' : 'left') : t.align
+        t.align === 'center' ? 'center' : t.align === 'justify' ? 'left' : rtl && t.align === "left" ? "right" : t.align
       // gradient fill (skipped for effects that own the fill, e.g. Hollow)
       const textGrad: GradientFill | null | undefined = t.fillGradient
       const gradProps =
@@ -759,7 +764,7 @@ function ElementNodeImpl({ element: el, interactive, hiding, hideCell, registerN
               align={alignAttr}
               width={t.width}
               lineHeight={t.lineHeight}
-              letterSpacing={t.letterSpacing}
+              letterSpacing={joinSafeLS(t.text, t.letterSpacing)}
               wrap="word"
               perfectDrawEnabled={false}
               ref={() => undefined}
@@ -772,9 +777,9 @@ function ElementNodeImpl({ element: el, interactive, hiding, hideCell, registerN
         // canva "Splice": sliced look — ghost copies above & below
         return (
           <Group {...common}>
-            <Text text={rendered} fontSize={effSize} fontFamily={t.fontFamily} fontStyle={`${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`} fill={withAlpha(t.fill, 0.35)} align={alignAttr} width={t.width} lineHeight={t.lineHeight} letterSpacing={t.letterSpacing} wrap="word" y={-Math.max(3, effSize * 0.09)} perfectDrawEnabled={false} />
-            <Text text={rendered} fontSize={effSize} fontFamily={t.fontFamily} fontStyle={`${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`} fill={withAlpha(t.fill, 0.35)} align={alignAttr} width={t.width} lineHeight={t.lineHeight} letterSpacing={t.letterSpacing} wrap="word" y={Math.max(3, effSize * 0.09)} perfectDrawEnabled={false} />
-            <Text text={rendered} fontSize={effSize} fontFamily={t.fontFamily} fontStyle={`${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`} fill={t.fill} align={alignAttr} width={t.width} lineHeight={t.lineHeight} letterSpacing={t.letterSpacing} wrap="word" perfectDrawEnabled={false} />
+            <Text text={rendered} fontSize={effSize} fontFamily={t.fontFamily} fontStyle={`${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`} fill={withAlpha(t.fill, 0.35)} align={alignAttr} width={t.width} lineHeight={t.lineHeight} letterSpacing={joinSafeLS(t.text, t.letterSpacing)} wrap="word" y={-Math.max(3, effSize * 0.09)} perfectDrawEnabled={false} />
+            <Text text={rendered} fontSize={effSize} fontFamily={t.fontFamily} fontStyle={`${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`} fill={withAlpha(t.fill, 0.35)} align={alignAttr} width={t.width} lineHeight={t.lineHeight} letterSpacing={joinSafeLS(t.text, t.letterSpacing)} wrap="word" y={Math.max(3, effSize * 0.09)} perfectDrawEnabled={false} />
+            <Text text={rendered} fontSize={effSize} fontFamily={t.fontFamily} fontStyle={`${t.italic ? 'italic ' : ''}${t.bold ? 'bold' : 'normal'}`} fill={t.fill} align={alignAttr} width={t.width} lineHeight={t.lineHeight} letterSpacing={joinSafeLS(t.text, t.letterSpacing)} wrap="word" perfectDrawEnabled={false} />
           </Group>
         )
       }
@@ -793,7 +798,7 @@ function ElementNodeImpl({ element: el, interactive, hiding, hideCell, registerN
           align={alignAttr}
           width={t.width}
           lineHeight={t.lineHeight}
-          letterSpacing={t.letterSpacing}
+          letterSpacing={joinSafeLS(t.text, t.letterSpacing)}
           wrap="word"
           perfectDrawEnabled={false}
         />

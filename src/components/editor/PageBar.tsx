@@ -54,7 +54,7 @@ export function PageBar() {
   }
 
   return (
-    <div className="absolute bottom-3 left-3 z-30 flex items-end gap-2 max-w-[calc(100%-130px)]">
+    <div className="absolute bottom-3 start-3 z-30 flex items-end gap-2 max-w-[calc(100%-130px)]">
       <div className="flex items-end gap-1.5 overflow-x-auto cv-scroll pb-1">
         {pages.map((p, i) => {
           // v0.18 (Wave 3): thumbnails honour per-page sizes
@@ -75,19 +75,19 @@ export function PageBar() {
                   <DesignPreview page={p} width={ps.width} height={ps.height} />
                 </div>
               </button>
-              <span className="absolute -top-1.5 -left-1.5 h-4 min-w-4 px-0.5 rounded-full bg-[#7630D7] text-white text-[9px] font-bold flex items-center justify-center shadow">
+              <span className="absolute -top-1.5 -start-1.5 h-4 min-w-4 px-0.5 rounded-full bg-[#7630D7] text-white text-[9px] font-bold flex items-center justify-center shadow">
                 {i + 1}
               </span>
               {i === currentPage && p.notes ? (
                 <span
-                  className="absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full bg-[#02C0CC] text-white flex items-center justify-center shadow"
+                  className="absolute -bottom-1.5 -end-1.5 h-4 w-4 rounded-full bg-[#02C0CC] text-white flex items-center justify-center shadow"
                   title={t("page-bar.this_page_has_speaker_notes")}
                 >
                   <NotebookPen size={9} />
                 </span>
               ) : null}
               {pages.length > 1 && (
-                <div className="absolute top-1 right-1 hidden group-hover:flex gap-0.5">
+                <div className="absolute top-1 end-1 hidden group-hover:flex gap-0.5">
                   <button
                     className="h-5 w-5 rounded bg-black/55 text-white flex items-center justify-center hover:bg-black/80"
                     onClick={() => duplicatePage(i)}
@@ -135,7 +135,7 @@ export function PageBar() {
           <NotebookPen size={15} />
         </button>
         {notesOpen && page && (
-          <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="notes-popover">
+          <div className="absolute bottom-11 start-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="notes-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
               Notes — page {currentPage + 1}
             </div>
@@ -177,7 +177,7 @@ export function PageBar() {
           {page?.width && page?.height ? <span className="w-1.5 h-1.5 rounded-full bg-[#FFB84C]" title={t("page-bar.custom_page_size")} /> : null}
         </button>
         {resizeOpen && sizeDraft && page && (
-          <div className="absolute bottom-11 left-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
+          <div className="absolute bottom-11 start-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
               Page {currentPage + 1} size
             </div>

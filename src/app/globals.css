@@ -622,3 +622,12 @@ input[type="number"] {
 .cv-rich-link-pop input:focus {
   border-color: var(--cv-violet, #9954ff);
 }
+
+/* ── Arabic UI text: no tracking (breaks joining), roomier leading ── */
+:lang(ar) body,
+:lang(ar) body * {
+  letter-spacing: normal;
+}
+:lang(ar) body {
+  line-height: 1.7;
+}

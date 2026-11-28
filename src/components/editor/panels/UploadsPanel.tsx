@@ -329,7 +329,7 @@ export function UploadsPanel() {
                         )}
                       </button>
                     )}
-                    <div className="absolute top-1 right-1 hidden group-hover:flex flex-col gap-1">
+                    <div className="absolute top-1 end-1 hidden group-hover:flex flex-col gap-1">
                       <button
                         onClick={() => setRenaming({ id: item.id, value: item.name ?? '' })}
                         className="h-6 w-6 rounded-lg bg-black/60 backdrop-blur text-white/90 items-center justify-center hover:bg-black/80 flex"
@@ -350,7 +350,7 @@ export function UploadsPanel() {
                     {isImage && (
                       <button
                         onClick={() => void setAsBackground(item)}
-                        className="absolute bottom-1 left-1 h-7 w-7 rounded-lg bg-black/60 backdrop-blur text-white/90 hidden group-hover:flex items-center justify-center hover:bg-black/80"
+                        className="absolute bottom-1 start-1 h-7 w-7 rounded-lg bg-black/60 backdrop-blur text-white/90 hidden group-hover:flex items-center justify-center hover:bg-black/80"
                         title="Set image as background"
                         aria-label="Set image as background"
                       >

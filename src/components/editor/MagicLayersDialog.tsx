@@ -290,7 +290,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               <button
                 type="button"
                 onClick={() => void analyzeSelected()}
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] p-3 flex items-center gap-3 text-left cursor-pointer transition-colors"
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] p-3 flex items-center gap-3  text-start cursor-pointer transition-colors"
               >
                 <div className="w-10 h-10 rounded-lg bg-[#7630D7]/20 flex items-center justify-center shrink-0">
                   <MousePointer2 size={16} className="text-[#c39bff]" />
@@ -385,7 +385,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                   <div className="text-xs font-semibold text-white/70">
                     {keptCount} of {regionCount} layers kept
                     {lowConfidenceCount > 0 && (
-                      <span className="ml-2 text-amber-300/80">
+                      <span className="ms-2 text-amber-300/80">
                         {lowConfidenceCount} need review
                       </span>
                     )}
@@ -396,10 +396,10 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                     className="h-7 text-xs text-white/70 hover:bg-white/10 hover:text-white"
                     onClick={() => setDiscarded(new Set())}
                   >
-                    <RefreshCw size={11} className="mr-1" /> {t("magic-layers-dialog.keep_all")}
+                    <RefreshCw size={11} className="me-1" /> {t("magic-layers-dialog.keep_all")}
                   </Button>
                 </div>
-                <div className="max-h-64 overflow-y-auto pr-1 space-y-1.5">
+                <div className="max-h-64 overflow-y-auto pe-1 space-y-1.5">
                   {analysis.regions.map((r) => (
                     <RegionRow key={r.id} region={r} discarded={discarded.has(r.id)} onToggle={() => toggleDiscard(r.id)} />
                   ))}
@@ -421,7 +421,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                   type="button"
                   onClick={() => setInsertMode(m.id)}
                   className={cn(
-                    'rounded-xl border-2 p-2.5 text-left transition-all cursor-pointer',
+                    'rounded-xl border-2 p-2.5  text-start transition-all cursor-pointer',
                     insertMode === m.id ? 'border-[#02C0CC] bg-[#02C0CC]/10' : 'border-white/10 hover:border-white/25'
                   )}
                 >
@@ -444,7 +444,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           {stage === 'review' && (
             <>
               <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => reset()}>
-                <RefreshCw size={14} className="mr-1.5" /> {t("magic-layers-dialog.start_over")}
+                <RefreshCw size={14} className="me-1.5" /> {t("magic-layers-dialog.start_over")}
               </Button>
               <Button className="btn-brand-gradient gap-2 px-5" onClick={() => void createLayers()} disabled={keptCount === 0}>
                 <Layers size={15} />
@@ -454,12 +454,12 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           )}
           {stage === 'upload' && imageUrl === null && (
             <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => close(false)}>
-              <X size={14} className="mr-1.5" /> {t("installed-apps.close")}
+              <X size={14} className="me-1.5" /> {t("installed-apps.close")}
             </Button>
           )}
           {(stage === 'upload' || stage === 'review') && imageUrl && (
             <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={insertAsImage}>
-              <ImageIcon size={14} className="mr-1.5" /> {t("magic-layers-dialog.place_flat_instead")}
+              <ImageIcon size={14} className="me-1.5" /> {t("magic-layers-dialog.place_flat_instead")}
             </Button>
           )}
         </div>
@@ -486,7 +486,7 @@ function RegionRow({ region, discarded, onToggle }: { region: MagicRegion; disca
       type="button"
       onClick={onToggle}
       className={cn(
-        'w-full rounded-lg border p-2 flex items-center gap-2 text-left transition-all cursor-pointer',
+        'w-full rounded-lg border p-2 flex items-center gap-2  text-start transition-all cursor-pointer',
         discarded
           ? 'border-white/[0.06] bg-transparent opacity-45'
           : low

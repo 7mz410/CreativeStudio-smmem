@@ -144,7 +144,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
           </DialogDescription>
         </DialogHeader>
 
-        <div className="max-h-[46vh] overflow-y-auto cv-scroll pr-1">
+        <div className="max-h-[46vh] overflow-y-auto cv-scroll pe-1">
           <div className="grid grid-cols-2 gap-1.5">
             {LANGUAGES.map((l) => {
               const active = lang === l.code
@@ -154,7 +154,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
                   onClick={() => setLang(active ? null : l.code)}
                   aria-pressed={active}
                   className={cn(
-                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 border text-left transition-colors',
+                    'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 border  text-start transition-colors',
                     active
                       ? 'bg-[#7630D7] border-transparent'
                       : 'bg-white/5 border-white/10 hover:bg-white/10'
@@ -164,7 +164,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
                     <span className="block text-[13px] font-semibold truncate">{l.native}</span>
                     <span className={cn('block text-[10.5px] truncate', active ? 'text-white/80' : 'text-white/45')}>{l.name}</span>
                   </span>
-                  {active && <ArrowRight size={13} className="shrink-0 text-white/90" />}
+                  {active && <ArrowRight size={13} className="shrink-0 text-white/90 rtl:-scale-x-100" />}
                 </button>
               )
             })}
@@ -177,11 +177,11 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
             {picked ? `Target: ${picked.native}` : tx("translate-dialog.pick_a_language")}
           </span>
           <Button
-            className="btn-cv h-11 rounded-xl ml-auto px-5"
+            className="btn-cv h-11 rounded-xl ms-auto px-5"
             disabled={!picked || (!texts.length && !cellEntries.length) || busy}
             onClick={() => void run()}
           >
-            {busy ? <Loader2 size={15} className="mr-1.5 animate-spin" /> : <Languages size={15} className="mr-1.5" />}
+            {busy ? <Loader2 size={15} className="me-1.5 animate-spin" /> : <Languages size={15} className="me-1.5" />}
             {busy ? 'Translating…' : tx("ai-config.translate")}
           </Button>
         </div>

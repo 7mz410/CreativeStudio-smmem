@@ -250,7 +250,7 @@ export function AudioPanel() {
                   onClick={() => void insertSfx(s.id)}
                   disabled={insertingSfx === s.id}
                   title={tx("audio-panel.add_to_the_page", { v1: s.hint })}
-                  className="flex min-w-0 flex-1 flex-col items-start text-left disabled:opacity-50"
+                  className="flex min-w-0 flex-1 flex-col items-start  text-start disabled:opacity-50"
                 >
                   <span className="w-full truncate text-[12px] font-medium text-white/85">{s.label}</span>
                   <span className="w-full truncate text-[10px] text-white/40">{s.seconds}s · {s.hint}</span>
@@ -323,7 +323,7 @@ export function AudioPanel() {
                   <button
                     onClick={() => void insertStock(tile)}
                     disabled={busyTile === tile.id}
-                    className="flex min-w-0 flex-1 flex-col items-start text-left disabled:opacity-50"
+                    className="flex min-w-0 flex-1 flex-col items-start  text-start disabled:opacity-50"
                   >
                     <span className="w-full truncate text-[12px] font-medium text-white/85">{tile.name}</span>
                     <span className="w-full truncate text-[10px] text-white/40">

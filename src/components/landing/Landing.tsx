@@ -42,7 +42,7 @@ function EditorMockup() {
         <span className="h-2.5 w-2.5 rounded-full bg-[#FF5C8A]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#FFD166]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#34C77B]" />
-        <span className="ml-3 flex-1 max-w-[280px] h-4 rounded bg-white border border-black/5" />
+        <span className="ms-3 flex-1 max-w-[280px] h-4 rounded bg-white border border-black/5" />
       </div>
       <div className="flex h-[calc(100%-37px)]">
         {/* dark rail */}
@@ -59,7 +59,7 @@ function EditorMockup() {
           ))}
         </div>
         {/* panel */}
-        <div className="w-16 sm:w-24 bg-white border-r border-black/5 p-2 grid grid-cols-2 gap-2 content-start">
+        <div className="w-16 sm:w-24 bg-white  border-e border-black/5 p-2 grid grid-cols-2 gap-2 content-start">
           {['#FF5C8A', '#00C4CC', '#7D2AE8', '#FFD166', '#34C77B', '#0F4C4C'].map((c) => (
             <div key={c} className="aspect-square rounded-md" style={{ background: c }} />
           ))}
@@ -67,16 +67,16 @@ function EditorMockup() {
         {/* canvas workspace */}
         <div className="flex-1 bg-[#E9EAF0] flex items-center justify-center p-4">
           <div className="relative w-52 h-40 sm:w-64 sm:h-48 rounded-lg overflow-hidden shadow-lg" style={{ background: 'linear-gradient(135deg,#FF5C8A,#FFB84C)' }}>
-            <div className="absolute top-3 left-3 w-8 h-8 rounded bg-white/80 animate-float" />
-            <div className="absolute top-9 left-3 right-3">
+            <div className="absolute top-3 start-3 w-8 h-8 rounded bg-white/80 animate-float" />
+            <div className="absolute top-9 start-3 end-3">
               <div className="h-4 rounded bg-white/90 mb-1.5" style={{ width: '70%' }} />
               <div className="h-4 rounded bg-white/70" style={{ width: '45%' }} />
             </div>
-            <div className="absolute bottom-3 left-3 h-4 w-20 rounded-full bg-[#1F2226]" />
-            <div className="absolute -bottom-2 -right-2 text-4xl">✨</div>
+            <div className="absolute bottom-3 start-3 h-4 w-20 rounded-full bg-[#1F2226]" />
+            <div className="absolute -bottom-2 -end-2 text-4xl">✨</div>
             {/* selection handles */}
             <div className="absolute inset-3 border-2 border-[#00C4CC] rounded">
-              {['-top-1 -left-1', '-top-1 -right-1', '-bottom-1 -left-1', '-bottom-1 -right-1'].map((pos) => (
+              {['-top-1 -start-1', '-top-1 -end-1', '-bottom-1 -start-1', '-bottom-1 -end-1'].map((pos) => (
                 <span key={pos} className={`absolute ${pos} h-2.5 w-2.5 rounded-full bg-[#00C4CC] border-2 border-white`} />
               ))}
             </div>
@@ -198,7 +198,7 @@ function FaqItem({ q, a, defaultOpen = false }: { q: string; a: string; defaultO
   return (
     <div className="rounded-2xl border border-black/8 bg-white overflow-hidden">
       <button
-        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
+        className="w-full flex items-center justify-between gap-4 px-5 py-4  text-start"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
@@ -252,8 +252,8 @@ export function Landing() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 bg-brand-gradient-soft" aria-hidden="true" />
           {/* aurora blobs — subtle, GPU-cheap */}
-          <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#7D2AE8] animate-float" aria-hidden="true" />
-          <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#00C4CC] animate-float" style={{ animationDelay: '2s' }} aria-hidden="true" />
+          <div className="absolute -top-32 -end-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#7D2AE8] animate-float" aria-hidden="true" />
+          <div className="absolute -bottom-40 -start-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#00C4CC] animate-float" style={{ animationDelay: '2s' }} aria-hidden="true" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#7D2AE8] shadow-sm animate-fade-up">
               <Sparkles size={14} /> Free forever · No account needed · MIT licensed · Self-hostable
@@ -270,7 +270,7 @@ export function Landing() {
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-up delay-300">
               <Button size="lg" className="btn-brand-gradient rounded-full px-8 text-base h-12 gap-2" onClick={goDashboard}>
-                Start designing — it&apos;s free <ArrowRight size={18} />
+                Start designing — it&apos;s free <ArrowRight size={18} className="rtl:-scale-x-100" />
               </Button>
               <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" variant="outline" className="rounded-full px-8 text-base h-12 gap-2 w-full sm:w-auto">
@@ -382,7 +382,7 @@ export function Landing() {
                 <button
                   key={item.label}
                   onClick={goDashboard}
-                  className="group text-left"
+                  className="group  text-start"
                   aria-label={t("landing.open_templates", { v1: item.label })}
                 >
                   <div
@@ -402,7 +402,7 @@ export function Landing() {
             </div>
             <div className="mt-10 text-center">
               <Button variant="outline" className="rounded-full px-6 gap-2" onClick={goDashboard}>
-                Browse all 366 templates <ArrowRight size={16} />
+                Browse all 366 templates <ArrowRight size={16} className="rtl:-scale-x-100" />
               </Button>
             </div>
           </div>
@@ -459,7 +459,7 @@ export function Landing() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF5C8A]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFD166]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#34C77B]" />
-                <span className="ml-2 text-xs font-medium text-muted-foreground">{t("landing.terminal_canvix")}</span>
+                <span className="ms-2 text-xs font-medium text-muted-foreground">{t("landing.terminal_canvix")}</span>
               </div>
               <div className="font-mono text-xs sm:text-sm leading-relaxed bg-[#17181D] p-5 overflow-x-auto">
                 <div className="text-white/40"># clone &amp; run your own Smmem</div>
@@ -484,7 +484,7 @@ export function Landing() {
               No signup, no credit card, no watermark. Open the editor and start creating right now.
             </p>
             <Button size="lg" className="btn-brand-gradient rounded-full px-10 text-base h-13 gap-2 mt-8 py-3.5" onClick={goDashboard}>
-              Start designing <ArrowRight size={18} />
+              Start designing <ArrowRight size={18} className="rtl:-scale-x-100" />
             </Button>
           </div>
         </section>

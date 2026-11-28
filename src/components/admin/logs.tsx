@@ -343,32 +343,32 @@ export function AdminLogs() {
         {error && <p className="mb-3 text-sm text-destructive">{error}</p>}
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-sm">
+          <table className="w-full min-w-[680px]  text-start text-sm">
             <thead>
               <tr className="border-b text-xs uppercase tracking-wide text-muted-foreground">
-                <th className="py-2 pr-3 font-medium">{t("logs.when")}</th>
-                <th className="py-2 pr-3 font-medium">{t("logs.feature")}</th>
-                <th className="py-2 pr-3 font-medium">{t("logs.provider_model")}</th>
-                <th className="py-2 pr-3 font-medium">{t("logs.status")}</th>
-                <th className="py-2 pr-3 font-medium">{t("logs.took")}</th>
+                <th className="py-2 pe-3 font-medium">{t("logs.when")}</th>
+                <th className="py-2 pe-3 font-medium">{t("logs.feature")}</th>
+                <th className="py-2 pe-3 font-medium">{t("logs.provider_model")}</th>
+                <th className="py-2 pe-3 font-medium">{t("logs.status")}</th>
+                <th className="py-2 pe-3 font-medium">{t("logs.took")}</th>
                 <th className="py-2 font-medium">{t("logs.reason")}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} className="border-b align-top last:border-0">
-                  <td className="whitespace-nowrap py-2 pr-3 text-xs tabular-nums text-muted-foreground">
+                  <td className="whitespace-nowrap py-2 pe-3 text-xs tabular-nums text-muted-foreground">
                     {fmtDay(r.createdAt)} {fmtTime(r.createdAt)}
                   </td>
-                  <td className="py-2 pr-3 font-medium">{r.feature}</td>
-                  <td className="max-w-[220px] break-all py-2 pr-3 font-mono text-xs">
+                  <td className="py-2 pe-3 font-medium">{r.feature}</td>
+                  <td className="max-w-[220px] break-all py-2 pe-3 font-mono text-xs">
                     {r.provider}
                     {r.model ? <span className="text-muted-foreground"> · {r.model}</span> : null}
                   </td>
-                  <td className="py-2 pr-3">
+                  <td className="py-2 pe-3">
                     <StatusChip ok={r.ok} status={r.status} />
                   </td>
-                  <td className="whitespace-nowrap py-2 pr-3 text-xs tabular-nums text-muted-foreground">
+                  <td className="whitespace-nowrap py-2 pe-3 text-xs tabular-nums text-muted-foreground">
                     {fmtMs(r.durationMs)}
                   </td>
                   <td className="py-2 text-xs">

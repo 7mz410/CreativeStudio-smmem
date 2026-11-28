@@ -376,7 +376,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                     key={f.id}
                     onClick={() => setFormat(f.id)}
                     className={cn(
-                      'rounded-xl border-2 p-3 text-left transition-all',
+                      'rounded-xl border-2 p-3  text-start transition-all',
                       format === f.id ? 'border-[#00C4CC] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25'
                     )}
                   >
@@ -474,7 +474,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                     ))}
                   </div>
                   {gifRangeMode === 'range' && (
-                    <div className="flex items-center gap-2 pl-6">
+                    <div className="flex items-center gap-2 ps-6">
                       <span>{t("export-dialog.pages")}</span>
                       <input
                         type="number"
