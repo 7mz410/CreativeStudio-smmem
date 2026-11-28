@@ -96,7 +96,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
             <DialogDescription className="text-white/50 text-[13px] leading-relaxed  text-start">
               {mode === 'login'
                 ? t("auth-dialog.sign_in_to_keep_your")
-                : 'Free forever — every feature, every template, no subscriptions. Accounts just keep your work yours.'}
+                : t("auth-dialog.free_forever_every_feature_every_templat")}
             </DialogDescription>
           </DialogHeader>
 
@@ -127,7 +127,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'login' ? t("auth-dialog.your_password") : 'At least 8 characters'}
+                  placeholder={mode === 'login' ? t("auth-dialog.your_password") : t("auth-dialog.at_least_8_characters")}
                   className="h-10 pe-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
                 />
                 <button
@@ -153,7 +153,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
           </form>
 
           <p className="mt-4 text-center text-[12.5px] text-white/45">
-            {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
+            {mode === 'login' ? t("auth-dialog.no_account") : t("auth-dialog.have_account")}
             <button
               type="button"
               onClick={() => {
@@ -162,7 +162,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
               }}
               className={cn('font-semibold text-[#00C4CC] hover:text-[#00C4CC]/80 underline-offset-2 hover:underline')}
             >
-              {mode === 'login' ? 'Create one — it’s free' : t("auth-dialog.sign_in")}
+              {mode === 'login' ? t("auth-dialog.create_one_its_free") : t("auth-dialog.sign_in")}
             </button>
           </p>
         </div>
