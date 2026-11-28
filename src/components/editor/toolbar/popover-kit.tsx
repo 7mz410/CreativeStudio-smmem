@@ -2,6 +2,7 @@
 
 import { useRef, useState, ReactNode, useEffect } from 'react'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 /** shared anchored popover for the context toolbar (canva .cv-pop style).
  *  v0.26 reliability fix: the position is now computed at OPEN time inside
@@ -108,7 +109,7 @@ export function SliderRow({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         onPointerUp={() => onCommit?.(value)}
-        aria-label={`${label} slider`}
+        aria-label={t("popover-kit.slider", { v1: label })}
       />
       {format && <div className="text-[10px] text-white/40 mt-1">{format(value)}</div>}
     </div>

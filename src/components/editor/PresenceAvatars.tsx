@@ -42,11 +42,11 @@ export function PresenceAvatars() {
       {/* connection status */}
       {status === 'live' ? (
         pendingOps > 0 ? (
-          <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-amber-300/90" title={`${pendingOps} queued change${pendingOps === 1 ? '' : 's'} — syncing`}>
+          <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-amber-300/90" title={t("presence-avatars.queued_change_syncing", { v1: pendingOps, v2: pendingOps === 1 ? '' : 's' })}>
             <Loader2 size={12} className="animate-spin" /> Syncing {pendingOps}
           </span>
         ) : (
-          <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-emerald-300/90" title={`Live — ${collaborators.length + 1} editing`}>
+          <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-emerald-300/90" title={t("presence-avatars.live_editing", { v1: collaborators.length + 1 })}>
             <Wifi size={12} /> Live
           </span>
         )

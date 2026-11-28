@@ -81,7 +81,7 @@ export function TextPanel() {
               })
             }}
             className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all text-left"
-            aria-label={`Add ${style.name} font pairing`}
+            aria-label={t("text-panel.add_font_pairing", { v1: style.name })}
           >
             <div
               style={{ fontFamily: style.heading.family, fontWeight: style.heading.weight, fontSize: 22, lineHeight: 1.15 }}

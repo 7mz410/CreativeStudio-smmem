@@ -249,7 +249,7 @@ export function AudioPanel() {
                 <button
                   onClick={() => void insertSfx(s.id)}
                   disabled={insertingSfx === s.id}
-                  title={`${s.hint} — add to the page`}
+                  title={tx("audio-panel.add_to_the_page", { v1: s.hint })}
                   className="flex min-w-0 flex-1 flex-col items-start text-left disabled:opacity-50"
                 >
                   <span className="w-full truncate text-[12px] font-medium text-white/85">{s.label}</span>

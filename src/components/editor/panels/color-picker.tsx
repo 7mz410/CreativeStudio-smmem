@@ -55,7 +55,7 @@ export function ColorPicker({ value, onChange, children, label }: ColorPickerPro
               onClick={() => swatchClick(c)}
               className="h-5 w-5 rounded-md border border-black/10 hover:scale-110 transition-transform"
               style={{ background: c }}
-              aria-label={`Color ${c}`}
+              aria-label={t("color-picker.color", { v1: c })}
             />
           ))}
         </div>
@@ -94,7 +94,7 @@ export function SwatchGrid({ value, onPick, swatches }: { value?: string; onPick
           onClick={() => onPick(c)}
           className={cn('h-6 w-6 rounded-md border border-black/10 hover:scale-110 transition-transform', value === c && 'ring-2 ring-[#00C4CC] ring-offset-1')}
           style={{ background: c }}
-          aria-label={`Background ${c}`}
+          aria-label={t("properties-bar.background", { v1: c })}
         />
       ))}
     </div>

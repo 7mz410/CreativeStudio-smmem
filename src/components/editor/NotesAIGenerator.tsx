@@ -112,7 +112,7 @@ export function NotesAIGenerator() {
                     setDraft((d) => d.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))
                   }
                   className="w-full h-20 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[12.5px] text-white/85 focus:outline-none focus:border-[#02C0CC]"
-                  aria-label={`Notes for page ${n.page}`}
+                  aria-label={t("notes-aigenerator.notes_for_page", { v1: n.page })}
                   maxLength={600}
                 />
               </div>

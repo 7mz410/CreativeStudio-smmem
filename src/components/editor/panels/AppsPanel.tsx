@@ -65,7 +65,7 @@ function AppCard({ app, onOpen }: { app: CanvixApp; onOpen: () => void }) {
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Open ${app.name} app`}
+      aria-label={t("apps-panel.open_app", { v1: app.name })}
       onClick={handleClick}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

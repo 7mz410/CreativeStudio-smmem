@@ -383,7 +383,7 @@ export function Landing() {
                   key={item.label}
                   onClick={goDashboard}
                   className="group text-left"
-                  aria-label={`Open ${item.label} templates`}
+                  aria-label={t("landing.open_templates", { v1: item.label })}
                 >
                   <div
                     className="aspect-[4/5] rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-3 border border-black/5"

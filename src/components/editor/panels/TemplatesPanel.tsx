@@ -160,9 +160,9 @@ export function TemplatesPanel() {
                     <div
                       key={u.id}
                       className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
-                      aria-label={`Your template ${u.name}`}
+                      aria-label={tx("templates-panel.your_template", { v1: u.name })}
                     >
-                      <button className="block w-full" onClick={() => applyUserTemplate(u)} aria-label={`Apply ${u.name}`}>
+                      <button className="block w-full" onClick={() => applyUserTemplate(u)} aria-label={tx("brand-panel.apply", { v1: u.name })}>
                         <div className="bg-[#0F1015]" style={{ aspectRatio: `${u.width} / ${u.height}` }}>
                           <LazyPreview page={u.pages[0]} width={u.width} height={u.height} />
                         </div>
@@ -172,7 +172,7 @@ export function TemplatesPanel() {
                         <button
                           onClick={() => void deleteUserTemplate(u.id)}
                           className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400 shrink-0"
-                          aria-label={`Delete template ${u.name}`}
+                          aria-label={tx("templates-panel.delete_template", { v1: u.name })}
                         >
                           <Trash2 size={11} />
                         </button>
@@ -345,7 +345,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
   return (
     <div
       className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
-      aria-label={`Template ${t.name}`}
+      aria-label={tx("templates-panel.template", { v1: t.name })}
     >
       <button className="block w-full" onClick={onPreview} aria-label={`Preview ${t.name}`}>
         <div className="bg-[#0F1015]" style={{ aspectRatio: `${t.width} / ${t.height}` }}>
@@ -365,7 +365,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
         <button
           onClick={onApply}
           className="w-full h-8 rounded-lg bg-[#7630D7] hover:bg-[#8b5cf6] text-white text-[11px] font-bold transition-colors"
-          aria-label={`Apply ${t.name}`}
+          aria-label={tx("brand-panel.apply", { v1: t.name })}
         >
           {tx("templates-panel.apply")}
         </button>

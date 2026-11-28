@@ -243,7 +243,7 @@ export function InstalledApps() {
                   onClick={() => (row.enabled ? setOpenId(row.id) : toast({ title: `${row.name} is disabled` }))}
                   disabled={!row.enabled}
                   className="flex-1 min-w-0 text-left cursor-pointer disabled:cursor-not-allowed group"
-                  aria-label={`Open ${row.name}`}
+                  aria-label={t("dashboard.open", { v1: row.name })}
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="text-[12px] font-semibold text-white truncate group-hover:text-[#02C0CC] transition-colors">
@@ -267,7 +267,7 @@ export function InstalledApps() {
                 <button
                   onClick={() => void uninstall(row)}
                   title="Remove (your design is never touched)"
-                  aria-label={`Remove ${row.name}`}
+                  aria-label={t("installed-apps.remove", { v1: row.name })}
                   className="w-6 h-6 rounded-md flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-colors"
                 >
                   <Trash2 size={12} />
@@ -299,7 +299,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
     }
   }
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={`Permissions for ${row.name}`}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={t("installed-apps.permissions_for", { v1: row.name })}>
       <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#14141A] shadow-2xl">
         <div className="flex items-start gap-3 p-4 border-b border-white/8">
           <div className="w-9 h-9 rounded-xl bg-[#7630D7]/20 flex items-center justify-center shrink-0">

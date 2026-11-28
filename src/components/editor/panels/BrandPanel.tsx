@@ -339,20 +339,20 @@ export function BrandPanel() {
             <label
               className="block w-full aspect-square rounded-full border-2 border-white/15 cursor-pointer overflow-hidden hover:scale-105 transition-transform"
               style={{ background: c }}
-              title={`Brand colour ${i + 1}: ${c}`}
+              title={tx("brand-panel.brand_colour", { v1: i + 1, v2: c })}
             >
               <input
                 type="color"
                 value={c}
                 onChange={(e) => setColor(i, e.target.value)}
                 className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                aria-label={`Edit brand colour ${i + 1}`}
+                aria-label={tx("brand-panel.edit_brand_colour", { v1: i + 1 })}
               />
             </label>
             <button
               onClick={() => applyColor(c)}
               className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#7630D7] text-white items-center justify-center hidden group-hover:flex hover:bg-[#8B5CF6] shadow-lg"
-              aria-label={`Apply ${c} to selection`}
+              aria-label={tx("brand-panel.apply_to_selection_2", { v1: c })}
               title={tx("brand-panel.apply_to_selection")}
             >
               <Check size={13} />
@@ -379,8 +379,8 @@ export function BrandPanel() {
                       className="h-6 w-6 rounded-full border border-white/20 hover:scale-110 transition-transform"
                       style={{ background: c }}
                       onClick={() => applyColor(c)}
-                      title={`Apply ${c}`}
-                      aria-label={`Apply ${c}`}
+                      title={tx("brand-panel.apply", { v1: c })}
+                      aria-label={tx("brand-panel.apply", { v1: c })}
                     />
                   ))}
                 </div>

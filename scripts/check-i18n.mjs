@@ -6,6 +6,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
+// Root layout holds SEO metadata and JSON-LD, which stay English on purpose.
+const SKIP_FILES = new Set(["src/app/layout.tsx"]);
 const SCAN_DIRS = ["src/components", "src/app"];
 const KEY_DIRS = ["src/components", "src/app", "src/lib/i18n"];
 
@@ -47,6 +49,7 @@ const keysUsed = new Map(); // key -> first location
 for (const dir of SCAN_DIRS) {
   for (const file of walk(join(ROOT, dir))) {
     const rel = relative(ROOT, file);
+    if (SKIP_FILES.has(rel)) continue;
     const lines = readFileSync(file, "utf8").split("\n");
     let inBlock = false;
     lines.forEach((raw, i) => {
@@ -74,7 +77,7 @@ for (const dir of SCAN_DIRS) {
         !own.endsWith(",") &&
         !/^[a-z]\w*,?$/.test(own) &&
         !(/^\w+,?$/.test(own) && (own.endsWith(",") || /[a-z][A-Z]/.test(own) || /^[A-Z][a-z]+[A-Z]/.test(own))) &&
-        !/^(import|export|return|const|let|var|if|else|function|type|interface|case|default)\b/.test(own) &&
+        !/^(import|export|return|const|let|var|if|else|function|type|interface|case|default|void|throw|await|typeof|delete|yield|break|continue|catch|finally|while|switch)\b/.test(own) &&
         isEnglishText(own)
       ) {
         hits.add(own);
@@ -85,6 +88,11 @@ for (const dir of SCAN_DIRS) {
       )) {
         const s = m[2] ?? m[3] ?? "";
         if (isEnglishText(s)) hits.add(s);
+      }
+      // 3a. Template-literal attributes: aria-label={`Open ${x} templates`}
+      for (const m of line.matchAll(/\b(placeholder|title|aria-label|alt)=\{`([^`]*)`\}/g)) {
+        const body = m[2].replace(/\$\{[^{}]*\}/g, "{v}");
+        if (isEnglishText(body)) hits.add(body);
       }
       // 3b. Ternary / fallback literals: cond ? 'Text' : ..., x || 'Text'
       for (const m of line.matchAll(/(\?\s*|:\s*|\|\|\s*)(['"])([A-Z][a-z]+(?: [A-Za-z’'.,!?…]+)*)\2/g)) {

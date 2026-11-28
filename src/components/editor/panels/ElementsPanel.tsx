@@ -241,7 +241,7 @@ export function ElementsPanel() {
               key={l.id}
               onClick={() => addLine(l.id as 'solid')}
               className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
-              aria-label={`Add ${l.label}`}
+              aria-label={tx("charts-app.add", { v1: l.label })}
             >
               <l.icon size={24} strokeWidth={1.6} className="text-white/80" />
               <span className="text-[11px] text-white/55">{l.label}</span>
@@ -286,8 +286,8 @@ export function ElementsPanel() {
               key={s.id}
               onClick={() => addPackSticker(s)}
               className="aspect-square rounded-xl bg-white/[0.04] hover:bg-[#7630D7]/25 border border-white/10 hover:border-[#7630D7] hover:scale-105 transition-all flex items-center justify-center p-1"
-              aria-label={`Add sticker ${s.name}`}
-              title={`${s.name} — from the ${s.packName} pack`}
+              aria-label={tx("stickers-app.add_sticker", { v1: s.name })}
+              title={tx("elements-panel.from_the_pack", { v1: s.name, v2: s.packName })}
             >
               <span
                 className="w-full h-full flex items-center justify-center [&>svg]:max-w-full [&>svg]:max-h-full"
@@ -313,7 +313,7 @@ export function ElementsPanel() {
                   key={e}
                   onClick={() => addSticker(e)}
                   className="h-9 w-9 rounded-lg text-xl leading-none flex items-center justify-center hover:bg-[#7630D7]/25 hover:scale-110 transition-all"
-                  aria-label={`Add sticker ${e}`}
+                  aria-label={tx("stickers-app.add_sticker", { v1: e })}
                 >
                   {e}
                 </button>
@@ -335,7 +335,7 @@ export function ElementsPanel() {
               key={t.kind}
               onClick={() => addChart(t.kind)}
               className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
-              aria-label={`Add ${t.label} chart`}
+              aria-label={tx("elements-panel.add_chart", { v1: t.label })}
             >
               {t.mini}
               <span className="text-[11px] text-white/55">{t.label}</span>
@@ -356,7 +356,7 @@ export function ElementsPanel() {
               key={t.id}
               onClick={() => addTable(t.id)}
               className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
-              aria-label={`Add ${t.label} table`}
+              aria-label={tx("elements-panel.add_table", { v1: t.label })}
             >
               <span className="w-14 h-10 rounded-md grid grid-cols-3 grid-rows-2 gap-px overflow-hidden" style={t.swatch} aria-hidden="true">
                 {Array.from({ length: 6 }, (_, i) => (
@@ -460,7 +460,7 @@ function QuickEmbed({ icon: Icon, label, placeholder }: { icon: typeof Youtube; 
     <button
       onClick={() => addEmbed(placeholder)}
       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
-      aria-label={`Add ${label} embed`}
+      aria-label={tx("elements-panel.add_embed", { v1: label })}
     >
       <Icon size={24} strokeWidth={1.6} className="text-white/80" />
       <span className="text-[11px] text-white/55">{label}</span>
@@ -473,7 +473,7 @@ function ShapeTile({ label, children, onClick }: { label: string; children: Reac
     <button
       onClick={onClick}
       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[84px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
-      aria-label={`Add ${label}`}
+      aria-label={tx("charts-app.add", { v1: label })}
     >
       <span className="h-7 flex items-center">{children}</span>
       <span className="text-[11px] text-white/55">{label}</span>
@@ -489,7 +489,7 @@ function GraphicTile({ g }: { g: { id: string; name: string; path: string } }) {
         'flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[84px] text-white/80',
         'hover:border-[#7630D7] hover:bg-[#7630D7]/10 hover:text-white transition-all'
       )}
-      aria-label={`Add ${g.name}`}
+      aria-label={tx("charts-app.add", { v1: g.name })}
     >
       <GraphicIcon path={g.path} />
       <span className="text-[11px] text-white/55">{g.name}</span>

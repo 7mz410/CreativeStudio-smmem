@@ -299,12 +299,12 @@ export function PhotosPanel() {
                     onClick={() => void addStock(t)}
                     disabled={busyTile !== null}
                     className="group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
-                    aria-label={`Add stock photo by ${t.credit.author}`}
+                    aria-label={tx("photos-panel.add_stock_photo_by", { v1: t.credit.author })}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
                   >
                     <img
                       src={t.preview}
-                      alt={`Stock photo by ${t.credit.author}`}
+                      alt={tx("photos-panel.stock_photo_by", { v1: t.credit.author })}
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
                     />
@@ -343,11 +343,11 @@ export function PhotosPanel() {
                 'group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10',
                 'hover:border-[#7630D7] transition-colors'
               )}
-              aria-label={`Add photo ${p.cat}`}
+              aria-label={tx("photos-panel.add_photo", { v1: p.cat })}
             >
               <img
                 src={p.file}
-                alt={`${p.cat} stock photo`}
+                alt={tx("photos-panel.stock_photo", { v1: p.cat })}
                 loading="lazy"
                 onError={() => setHidden((h) => ({ ...h, [p.file]: true }))}
                 className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
@@ -375,7 +375,7 @@ export function PhotosPanel() {
         Stock photos come from {providers.length > 0 ? providers.map(providerLabel).join(' and ') : 'the configured provider'} under
         their free licenses (Pexels License / Pixabay Content License) — inserted photos are downloaded
         into your media library and attribution stays on the element. Bundled photos are AI-generated
-        for Canvix.
+        {tx("photos-panel.for_canvix")}
       </p>
     </PanelShell>
   )

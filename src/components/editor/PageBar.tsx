@@ -69,7 +69,7 @@ export function PageBar() {
                   i === currentPage ? 'border-[#02C0CC]' : 'border-white/20 hover:border-white/45'
                 )}
                 style={{ height: THUMB_H, width: thumbW }}
-                aria-label={`Go to page ${i + 1}`}
+                aria-label={t("page-bar.go_to_page", { v1: i + 1 })}
               >
                 <div className="w-full h-full">
                   <DesignPreview page={p} width={ps.width} height={ps.height} />

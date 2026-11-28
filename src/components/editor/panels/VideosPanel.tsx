@@ -202,7 +202,7 @@ export function VideosPanel() {
                     disabled={busyTile !== null}
                     className="group relative rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
                     style={{ aspectRatio: aspect }}
-                    aria-label={`Add stock video by ${t.credit.author}`}
+                    aria-label={tx("videos-panel.add_stock_video_by", { v1: t.credit.author })}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
                   >
                     {hovered === t.id && t.previewVideo ? (
@@ -218,7 +218,7 @@ export function VideosPanel() {
                     ) : t.preview ? (
                       <img
                         src={t.preview}
-                        alt={`Stock video by ${t.credit.author}`}
+                        alt={tx("videos-panel.stock_video_by", { v1: t.credit.author })}
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                       />

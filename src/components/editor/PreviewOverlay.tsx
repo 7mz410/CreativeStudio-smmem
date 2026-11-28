@@ -205,7 +205,7 @@ export function PreviewOverlay() {
               key={i}
               onClick={() => goTo(i)}
               className={cn('h-2 rounded-full transition-all', i === safeIndex ? 'w-7 bg-[#02C0CC]' : 'w-2 bg-white/25 hover:bg-white/50')}
-              aria-label={`Go to page ${i + 1}`}
+              aria-label={tx("page-bar.go_to_page", { v1: i + 1 })}
               aria-current={i === index}
             />
           ))}

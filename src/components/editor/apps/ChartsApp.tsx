@@ -45,7 +45,7 @@ function ChartRow({ icon: Icon, name, desc, onAdd }: { icon: typeof BarChart3; n
     <div
       role="button"
       tabIndex={0}
-      aria-label={`Add ${name}`}
+      aria-label={t("charts-app.add", { v1: name })}
       onClick={onAdd}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

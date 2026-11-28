@@ -291,7 +291,7 @@ function ThreadCard({
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && void addReply()}
-                placeholder={`Reply to ${root.authorName}…`}
+                placeholder={tx("comments-panel.reply_to", { v1: root.authorName })}
                 maxLength={2000}
                 autoFocus
                 className="flex-1 h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50"

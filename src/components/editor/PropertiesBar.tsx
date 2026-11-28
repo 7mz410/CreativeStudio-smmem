@@ -307,7 +307,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                     'flex flex-col items-center justify-center rounded-lg py-2 gap-1 border transition-colors',
                     text.effect === fx.id ? 'bg-white/[0.14] border-white/30' : 'border-white/[0.09] hover:bg-white/[0.07]'
                   )}
-                  aria-label={`Effect ${fx.label}`}
+                  aria-label={t("properties-bar.effect", { v1: fx.label })}
                 >
                   <span className="text-[19px] leading-none text-white" style={{ fontFamily: 'Poppins', ...EFFECT_PREVIEW[fx.id] }}>{t("properties-bar.ag")}</span>
                   <span className="text-[9.5px] text-white/65 font-medium">{fx.label}</span>
@@ -319,7 +319,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                 <div className="text-[11px] text-white/60 mb-1.5 font-medium">{t("properties-bar.background_block")}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {['#EFEFEF', '#7630D7', '#00C4CC', '#FF5C8A', '#1F2226', '#FFE066'].map((c) => (
-                    <button key={c} className="cv-swatch h-6 w-6" style={{ background: c }} onClick={() => update(ids, { effectBackground: c })} data-selected={text.effectBackground === c} aria-label={`Background ${c}`} />
+                    <button key={c} className="cv-swatch h-6 w-6" style={{ background: c }} onClick={() => update(ids, { effectBackground: c })} data-selected={text.effectBackground === c} aria-label={t("properties-bar.background", { v1: c })} />
                   ))}
                 </div>
               </div>
@@ -474,7 +474,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               rel="noreferrer"
               className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${image.credit.license}${image.credit.url ? ` — ${image.credit.url}` : ''}`}
-              aria-label={`Stock photo by ${image.credit.author} on ${image.credit.provider}`}
+              aria-label={t("properties-bar.stock_photo_by_on", { v1: image.credit.author, v2: image.credit.provider })}
             >
               {image.credit.provider} · {image.credit.author}
             </a>
@@ -566,7 +566,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               rel="noreferrer"
               className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${audio.credit.license}${audio.credit.url ? ` — ${audio.credit.url}` : ''}`}
-              aria-label={`Audio by ${audio.credit.author} on ${audio.credit.provider}`}
+              aria-label={t("properties-bar.audio_by_on", { v1: audio.credit.author, v2: audio.credit.provider })}
             >
               {audio.credit.provider} · {audio.credit.author}
             </a>
@@ -599,7 +599,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               rel="noreferrer"
               className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${video.credit.license}${video.credit.url ? ` — ${video.credit.url}` : ''}`}
-              aria-label={`Stock video by ${video.credit.author} on ${video.credit.provider}`}
+              aria-label={t("properties-bar.stock_video_by_on", { v1: video.credit.author, v2: video.credit.provider })}
             >
               {video.credit.provider} · {video.credit.author}
             </a>
@@ -1077,7 +1077,7 @@ function ImageFilterPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
           <button
             key={p.id}
             title={p.hint}
-            aria-label={`Filter ${p.label}`}
+            aria-label={t("properties-bar.filter", { v1: p.label })}
             aria-pressed={active === p.id}
             onClick={() => update(ids, { filter: p.id, filterIntensity: p.id === 'none' ? 100 : intensity })}
             className={cn(
@@ -1526,8 +1526,8 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
           {chart.series.map((sr, si) => (
             <div key={si} className="mb-3 pb-2 border-b border-white/[0.07] last:border-b-0">
               <div className="flex items-center gap-1.5 mb-1.5">
-                <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
-                <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-28')} />
+                <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={t("properties-bar.series_colour", { v1: si + 1 })} />
+                <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={t("properties-bar.series_name", { v1: si + 1 })} className={cn(CV_INPUT_CLS, 'w-28')} />
                 {chart.series.length > 1 && (
                   <TBtn onClick={() => removeSeries(si)} title={t("properties-bar.remove_series")} ariaLabel={`Remove series ${si + 1}`} danger className="!h-7 !w-7">
                     <Trash2 size={12} />
@@ -1561,7 +1561,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                   <th className="sticky left-0 bg-[#1B1D24] z-10 pr-2 pb-2 text-left text-white/40 font-medium text-[10px] w-[128px]">Series \ Labels</th>
                   {chart.labels.map((l, i) => (
                     <th key={i} className="px-1 pb-2">
-                      <input value={l} onChange={(e) => setLabel(i, e.target.value)} aria-label={`Label ${i + 1}`} className={cn(CV_INPUT_CLS, 'w-16')} />
+                      <input value={l} onChange={(e) => setLabel(i, e.target.value)} aria-label={t("properties-bar.label", { v1: i + 1 })} className={cn(CV_INPUT_CLS, 'w-16')} />
                     </th>
                   ))}
                   <th className="pl-1 pb-2 w-[52px]">
@@ -1581,8 +1581,8 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                   <tr key={si}>
                     <td className="sticky left-0 bg-[#1B1D24] z-10 pr-2 pb-2">
                       <div className="flex items-center gap-1">
-                        <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
-                        <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-16')} />
+                        <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={t("properties-bar.series_colour", { v1: si + 1 })} />
+                        <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={t("properties-bar.series_name", { v1: si + 1 })} className={cn(CV_INPUT_CLS, 'w-16')} />
                         {chart.series.length > 1 && (
                           <TBtn onClick={() => removeSeries(si)} title={t("properties-bar.remove_series")} ariaLabel={`Remove series ${si + 1}`} danger className="!h-6 !w-6">
                             <Trash2 size={11} />

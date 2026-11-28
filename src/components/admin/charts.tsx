@@ -62,7 +62,7 @@ export function BarChart({
       className={cn('w-full', className)}
       style={{ height }}
       role="img"
-      aria-label={`bar chart, ${bars.length} days`}
+      aria-label={t("charts.bar_chart_days", { v1: bars.length })}
     >
       {bars.map((b, i) => {
         const total = b.value + (b.alt ?? 0)
@@ -126,7 +126,7 @@ export function LineChart({
       className={cn('w-full', className)}
       style={{ height }}
       role="img"
-      aria-label={`line chart, ${points.length} days`}
+      aria-label={t("charts.line_chart_days", { v1: points.length })}
     >
       <defs>
         <linearGradient id="cv-admin-line-fill" x1="0" y1="0" x2="0" y2="1">

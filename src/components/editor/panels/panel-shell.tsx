@@ -55,7 +55,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
               onKeyDown={(e) => e.key === 'Enter' && submit()}
               placeholder={searchPlaceholder}
               className="flex-1 min-w-0 bg-transparent outline-none text-[13px] placeholder:text-white/35"
-              aria-label={`${title} search`}
+              aria-label={t("panel-shell.search_2", { v1: title })}
             />
             <button className="w-6 h-6 rounded-full flex items-center justify-center text-white/40 hover:text-white shrink-0" aria-label="Describe with AI" title="Describe with AI">
               <Mic size={13} />

@@ -120,7 +120,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
         onClick={toggle}
         className="cv-tbtn gap-1.5 !min-w-[112px] !max-w-[132px] !px-2.5"
         aria-label={t("font-dropdown.toggle_font_selector")}
-        title={`Font: ${value}`}
+        title={t("font-dropdown.font", { v1: value })}
       >
         <span className="truncate text-[13px]" style={{ fontFamily: value }}>{value}</span>
         <ChevronDown size={12} className="opacity-60 shrink-0" />
@@ -189,7 +189,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                       <button
                         onClick={() => void removeCustom(customFont.id)}
                         className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400 shrink-0"
-                        aria-label={`Delete font ${f.label}`}
+                        aria-label={t("font-dropdown.delete_font", { v1: f.label })}
                         title={t("font-dropdown.delete_uploaded_font")}
                       >
                         <Trash2 size={12} />

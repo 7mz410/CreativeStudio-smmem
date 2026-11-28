@@ -450,7 +450,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
           onClick={() => value && playSfx(value, 0.8)}
           disabled={!value}
           title={value ? tx("animate-panel.audition_this_sound") : tx("animate-panel.pick_a_sound_first")}
-          aria-label={`Audition ${label}`}
+          aria-label={tx("animate-panel.audition", { v1: label })}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 text-white/60 transition-colors hover:text-white hover:border-white/25 disabled:opacity-40"
         >
           <Volume2 size={13} />

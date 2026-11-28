@@ -107,7 +107,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
               )}
               style={{ transform: `translate(0, -50%) scale(${Math.max(0.75, Math.min(1.4, zoom))})` }}
               onClick={() => useCommentsStore.getState().setOpenThreadId(open ? null : t.root.id)}
-              aria-label={`Comment: ${t.root.body.slice(0, 40)}`}
+              aria-label={tx("comment-pins.comment", { v1: t.root.body.slice(0, 40) })}
             >
               <span className="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center text-[10px] font-bold">
                 {t.root.authorName.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '').join('') || '?'}

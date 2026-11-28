@@ -75,7 +75,7 @@ export function ProjectsPanel() {
                 'group text-left rounded-xl overflow-hidden border transition-colors hover:border-[#7630D7]',
                 d.id === designId ? 'border-[#02C0CC]' : 'border-white/10'
               )}
-              aria-label={`Open design ${d.name}`}
+              aria-label={t("projects-panel.open_design", { v1: d.name })}
             >
               <div className="aspect-[4/3] bg-[#0F1015] overflow-hidden relative">
                 {d.thumbnail ? (

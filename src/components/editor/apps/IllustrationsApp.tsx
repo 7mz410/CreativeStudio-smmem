@@ -65,8 +65,8 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
               'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5',
               'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
             )}
-            aria-label={`Add illustration ${i.name}`}
-            title={`${i.name} · ${i.pack} pack`}
+            aria-label={tx("illustrations-app.add_illustration", { v1: i.name })}
+            title={tx("illustrations-app.pack", { v1: i.name, v2: i.pack })}
           >
             <div
               className="w-full aspect-square rounded-lg bg-[#0F1015] flex items-center justify-center [&>svg]:max-w-full [&>svg]:max-h-full"

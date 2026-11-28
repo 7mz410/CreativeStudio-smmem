@@ -119,8 +119,8 @@ export function PaletteApp({ onClose }: AppPanelProps) {
               navigator.clipboard?.writeText(hslToHex(c)).catch(() => undefined)
               toast({ title: `${hslToHex(c)} copied` })
             }}
-            title={`Copy ${hslToHex(c)}`}
-            aria-label={`Copy colour ${hslToHex(c)}`}
+            title={t("palette-app.copy", { v1: hslToHex(c) })}
+            aria-label={t("palette-app.copy_colour", { v1: hslToHex(c) })}
           />
         ))}
       </div>

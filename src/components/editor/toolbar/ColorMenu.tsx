@@ -155,7 +155,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
             <Section label="Brand Kit" icon="palette">
               <div className="flex flex-wrap gap-2 px-3 pb-2.5">
                 {brand.colors.map((c) => (
-                  <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={`Brand colour ${c}`} />
+                  <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={t("color-menu.brand_colour", { v1: c })} />
                 ))}
               </div>
             </Section>
@@ -179,7 +179,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                       className="cv-swatch h-7 w-7"
                       style={{ background: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})` }}
                       onClick={() => onGradient({ type: 'linear', from: g.from, to: g.to, angle: g.angle }, true)}
-                      aria-label={`Gradient ${g.from} to ${g.to}`}
+                      aria-label={t("background-panel.gradient_to", { v1: g.from, v2: g.to })}
                     />
                   ))}
                   <button
@@ -230,7 +230,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                     {/* from / to editors */}
                     <div className="flex items-center gap-2">
                       {(['from', 'to'] as const).map((stop) => (
-                        <label key={stop} className="relative flex-1 cursor-pointer" title={`Gradient ${stop}`}>
+                        <label key={stop} className="relative flex-1 cursor-pointer" title={t("color-menu.gradient", { v1: stop })}>
                           <span className="flex items-center gap-1.5 h-7 rounded-lg bg-white/[0.06] border border-white/10 px-2">
                             <span className="h-4 w-4 rounded border border-black/10" style={{ background: gradient[stop] }} />
                             <span className="text-[10px] text-white/60 capitalize">{stop}</span>
@@ -241,7 +241,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                             onChange={(e) => onGradient({ ...gradient, [stop]: e.target.value }, false)}
                             onBlur={() => onGradient(gradient, true)}
                             className="absolute inset-0 opacity-0 cursor-pointer"
-                            aria-label={`Gradient ${stop} colour`}
+                            aria-label={t("color-menu.gradient_colour", { v1: stop })}
                           />
                         </label>
                       ))}

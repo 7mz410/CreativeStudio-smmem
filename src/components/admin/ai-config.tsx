@@ -567,7 +567,7 @@ export function AdminAiConfig() {
                   <button
                     onClick={() => void testSlot(s.key)}
                     disabled={busy || slotTest?.busy === true}
-                    title={`Probe the real ${SLOT_ENDPOINT[s.key]} endpoint this slot uses`}
+                    title={t("ai-config.probe_the_real_endpoint_this", { v1: SLOT_ENDPOINT[s.key] })}
                     className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                   >
                     <Zap size={14} /> Test {s.label.toLowerCase()}

@@ -148,8 +148,8 @@ export function IconsApp({ onClose }: AppPanelProps) {
                   'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
                   'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
                 )}
-                aria-label={`Add icon ${icon.name}`}
-                title={`${icon.name} — vector, recolourable`}
+                aria-label={t("icons-app.add_icon", { v1: icon.name })}
+                title={t("icons-app.vector_recolourable", { v1: icon.name })}
               >
                 <svg viewBox="0 0 100 100" className="h-7 w-7" fill="none" stroke={fill} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icon.d} />
@@ -189,8 +189,8 @@ export function IconsApp({ onClose }: AppPanelProps) {
                     'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
                     'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
                   )}
-                  aria-label={`Add icon ${ref}`}
-                  title={`${ref} — image insert`}
+                  aria-label={t("icons-app.add_icon", { v1: ref })}
+                  title={t("icons-app.image_insert", { v1: ref })}
                 >
                   <IconThumb icon={ref} color={fill} />
                   <span className="text-[10px] text-white/55 truncate w-full text-center">{ref.split(':')[1]}</span>

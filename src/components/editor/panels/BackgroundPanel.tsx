@@ -37,7 +37,7 @@ export function BackgroundPanel() {
                 bg?.type === 'solid' && bg.color === c ? 'ring-2 ring-[#02C0CC] ring-offset-1 ring-offset-[#16181D]' : ''
               }`}
               style={{ background: c }}
-              aria-label={`Background ${c}`}
+              aria-label={t("properties-bar.background", { v1: c })}
             />
           ))}
         </div>
@@ -61,7 +61,7 @@ export function BackgroundPanel() {
                 bg?.type === 'gradient' && bg.from === g.from && bg.to === g.to ? 'ring-2 ring-[#02C0CC] ring-offset-1 ring-offset-[#16181D]' : ''
               }`}
               style={{ background: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})` }}
-              aria-label={`Gradient ${g.from} to ${g.to}`}
+              aria-label={t("background-panel.gradient_to", { v1: g.from, v2: g.to })}
             />
           ))}
         </div>

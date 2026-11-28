@@ -106,7 +106,7 @@ function DrawTab() {
               onClick={() => setDrawColor(c)}
               className={cn('aspect-square rounded-xl border-2 transition-transform hover:scale-105', drawColor === c ? 'border-[#02C0CC] scale-105' : 'border-white/15')}
               style={{ background: c }}
-              aria-label={`Brush color ${c}`}
+              aria-label={tx("tools-panel.brush_color_2", { v1: c })}
               aria-pressed={drawColor === c}
             />
           ))}

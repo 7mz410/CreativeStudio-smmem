@@ -155,7 +155,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div
           role="alert"
-          aria-label={`${this.props.label} crashed`}
+          aria-label={t("error-boundary.crashed", { v1: this.props.label })}
           className="flex h-screen w-full items-center justify-center bg-[#0D0F14] p-6"
         >
           <div className="w-full max-w-md rounded-xl border border-white/10 bg-[#181B23] p-6 text-white shadow-2xl">
@@ -188,7 +188,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onClick={this.copyDiagnostics}
                 className="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
               >
-                {this.state.copied ? 'Diagnostics copied ✓' : 'Copy diagnostics'}
+                {this.state.copied ? t('error-boundary.diagnostics_copied') : t('error-boundary.copy_diagnostics')}
               </button>
             </div>
             {this.state.diagnostics?.designId ? (

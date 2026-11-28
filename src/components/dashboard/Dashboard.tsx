@@ -711,7 +711,7 @@ export function Dashboard() {
                   onClick={() => startBlank(preset.width, preset.height, preset.name)}
                   disabled={creating}
                   className="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-[#16171D] p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
-                  aria-label={`Create ${preset.name}`}
+                  aria-label={t("dashboard.create_2", { v1: preset.name })}
                 >
                   <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Icon size={19} />
@@ -778,7 +778,7 @@ export function Dashboard() {
                   onClick={() => startFromTemplate(tpl)}
                   disabled={creating}
                   className="group text-left w-full"
-                  aria-label={`Open template ${tpl.name}`}
+                  aria-label={t("dashboard.open_template", { v1: tpl.name })}
                 >
                   <div
                     className="relative rounded-xl overflow-hidden border border-white/10 shadow-lg shadow-black/30 group-hover:shadow-xl group-hover:-translate-y-0.5 transition-all bg-[#0F1015]"
@@ -817,7 +817,7 @@ export function Dashboard() {
           <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
             <div className="flex gap-2">
               {(['#7630D7', '#02C0CC', '#FF5C8A', '#1F142E', '#FFD166'] as const).map((c) => (
-                <span key={c} className="h-10 w-10 rounded-xl border border-white/15" style={{ background: c }} aria-label={`Brand color ${c}`} />
+                <span key={c} className="h-10 w-10 rounded-xl border border-white/15" style={{ background: c }} aria-label={t("dashboard.brand_color", { v1: c })} />
               ))}
             </div>
             <div className="flex-1 text-center sm:text-left">
@@ -913,7 +913,7 @@ export function Dashboard() {
                   onClick={() => setActiveFolder(f.id)}
                   className="inline-flex items-center gap-1.5 rounded-l-full pl-3.5 py-1.5 pr-1.5 text-sm font-medium hover:text-white transition-colors"
                   aria-pressed={activeFolder === f.id}
-                  aria-label={`Open folder ${f.name}`}
+                  aria-label={t("dashboard.open_folder", { v1: f.name })}
                 >
                   <Folder size={14} /> {f.name}
                   <span className="text-xs text-white/40">{f.designCount}</span>
@@ -924,7 +924,7 @@ export function Dashboard() {
                       variant="ghost"
                       size="icon"
                       className="h-6 w-6 rounded-r-full text-white/50 hover:bg-white/10 hover:text-white"
-                      aria-label={`Options for folder ${f.name}`}
+                      aria-label={t("dashboard.options_for_folder", { v1: f.name })}
                     >
                       <MoreHorizontal size={13} />
                     </Button>
@@ -978,7 +978,7 @@ export function Dashboard() {
                     onClick={() => openDesign(d.id)}
                     className="relative block w-full rounded-xl overflow-hidden border border-white/10 shadow-lg shadow-black/30 group-hover:shadow-xl group-hover:-translate-y-0.5 transition-all bg-[#0F1015]"
                     style={{ aspectRatio: `${d.width} / ${d.height}` }}
-                    aria-label={`Open ${d.name}`}
+                    aria-label={t("dashboard.open", { v1: d.name })}
                   >
                     {d.thumbnail ? (
                       <img src={d.thumbnail} alt={d.name} className="w-full h-full object-cover" />
@@ -995,7 +995,7 @@ export function Dashboard() {
                     </div>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg shrink-0 text-white/60 hover:bg-white/10 hover:text-white" aria-label={`Options for ${d.name}`}>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 rounded-lg shrink-0 text-white/60 hover:bg-white/10 hover:text-white" aria-label={t("dashboard.options_for", { v1: d.name })}>
                           <MoreHorizontal size={15} />
                         </Button>
                       </DropdownMenuTrigger>
@@ -1140,7 +1140,7 @@ export function Dashboard() {
                             size="icon"
                             className="h-7 w-7 rounded-lg text-white/60 hover:bg-white/10 hover:text-white"
                             onClick={() => void doRestore(d.id, d.name)}
-                            aria-label={`Restore ${d.name}`}
+                            aria-label={t("dashboard.restore_2", { v1: d.name })}
                             title={t("dashboard.restore")}
                           >
                             <RotateCcw size={14} />
@@ -1150,7 +1150,7 @@ export function Dashboard() {
                             size="icon"
                             className="h-7 w-7 rounded-lg text-white/60 hover:bg-red-500/15 hover:text-red-400"
                             onClick={() => void doDeleteForever(d.id, d.name)}
-                            aria-label={`Delete ${d.name} forever`}
+                            aria-label={t("dashboard.delete_forever_2", { v1: d.name })}
                             title={t("dashboard.delete_forever")}
                           >
                             <Trash2 size={14} />
