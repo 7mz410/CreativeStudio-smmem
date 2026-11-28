@@ -1767,5 +1767,13 @@
   "mcp-card.client_config_claude_desktop_cursor": "Client config (Claude Desktop, Cursor, …)",
   "mcp-card.server_token": "Server token (self-hosters)",
   "design-plan.ai_plan": "AI plan",
-  "profile-panel.account_keys_help": "Your account and your own AI provider keys (used before this instance's providers)."
+  "profile-panel.account_keys_help": "Your account and your own AI provider keys (used before this instance's providers).",
+  "font-dropdown.cat_all": "All",
+  "font-dropdown.cat_arabic": "Arabic",
+  "font-dropdown.cat_custom": "Custom",
+  "font-dropdown.cat_sans": "Sans",
+  "font-dropdown.cat_serif": "Serif",
+  "font-dropdown.cat_display": "Display",
+  "font-dropdown.cat_handwriting": "Handwriting",
+  "font-dropdown.cat_mono": "Mono"
 }

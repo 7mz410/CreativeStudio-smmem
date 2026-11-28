@@ -1767,5 +1767,13 @@
   "mcp-card.client_config_claude_desktop_cursor": "إعداد العميل (Claude Desktop وCursor…)",
   "mcp-card.server_token": "رمز الخادم (للمستضيفين ذاتياً)",
   "design-plan.ai_plan": "خطة الذكاء الاصطناعي",
-  "profile-panel.account_keys_help": "حسابك ومفاتيح مزوّدي الذكاء الاصطناعي الخاصة بك (تُستخدم قبل مزوّدي هذه النسخة)."
+  "profile-panel.account_keys_help": "حسابك ومفاتيح مزوّدي الذكاء الاصطناعي الخاصة بك (تُستخدم قبل مزوّدي هذه النسخة).",
+  "font-dropdown.cat_all": "الكل",
+  "font-dropdown.cat_arabic": "عربي",
+  "font-dropdown.cat_custom": "خطوطي",
+  "font-dropdown.cat_sans": "بلا زوائد",
+  "font-dropdown.cat_serif": "بزوائد",
+  "font-dropdown.cat_display": "عناوين",
+  "font-dropdown.cat_handwriting": "خط يد",
+  "font-dropdown.cat_mono": "ثابت العرض"
 }

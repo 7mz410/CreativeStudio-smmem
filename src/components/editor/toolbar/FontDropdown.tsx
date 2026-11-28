@@ -24,7 +24,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
   const [custom, setCustom] = useState<CustomFont[]>([])
   const fileRef = useRef<HTMLInputElement>(null)
 
-  const cats = useMemo(() => (custom.length ? ['All', 'custom', 'sans', 'serif', 'display', 'handwriting', 'mono'] : ['All', 'sans', 'serif', 'display', 'handwriting', 'mono']), [custom.length])
+  const cats = useMemo(() => (custom.length ? ['All', 'arabic', 'custom', 'sans', 'serif', 'display', 'handwriting', 'mono'] : ['All', 'arabic', 'sans', 'serif', 'display', 'handwriting', 'mono']), [custom.length])
 
   // the selected family must render in its own typeface
   useEffect(() => {
@@ -155,7 +155,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                       cat === c ? 'bg-white/[0.16] text-white border-white/25' : 'bg-transparent text-white/60 border-white/12 hover:text-white'
                     )}
                   >
-                    {c}
+                    {t(`font-dropdown.cat_${c.toLowerCase()}`)}
                   </button>
                 ))}
               </div>
