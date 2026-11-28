@@ -264,7 +264,7 @@ async function __canvix_get(req: NextRequest) {
         headers: {
           'Content-Type': upstream.headers.get('content-type') ?? 'video/mp4',
           'Cache-Control': 'private, max-age=300',
-          'Content-Disposition': `inline; filename="canvix-video-${taskId}-${index}.mp4"`,
+          'Content-Disposition': `inline; filename="smmem-video-${taskId}-${index}.mp4"`,
         },
       })
     }
@@ -293,7 +293,7 @@ async function __canvix_get(req: NextRequest) {
       headers: {
         'Content-Type': upstream.headers.get('content-type') ?? 'video/mp4',
         'Cache-Control': 'private, max-age=300',
-        'Content-Disposition': `inline; filename="canvix-video-${taskId}-${index}.mp4"`,
+        'Content-Disposition': `inline; filename="smmem-video-${taskId}-${index}.mp4"`,
       },
     })
   }

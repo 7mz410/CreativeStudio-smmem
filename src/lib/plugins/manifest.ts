@@ -236,12 +236,12 @@ export function validateManifest(raw: unknown, opts: ValidateManifestOptions): M
     if (maj !== hostMajor) {
       errors.push(
         maj > hostMajor
-          ? `this plugin needs plugin API v${maj} — this Canvix speaks v${hostMajor}.${hostMinor}; update Canvix or install an older plugin`
-          : `this plugin targets plugin API v${maj} which this Canvix no longer supports (v${hostMajor}.${hostMinor})`,
+          ? `this plugin needs plugin API v${maj} — this Smmem speaks v${hostMajor}.${hostMinor}; update Smmem or install an older plugin`
+          : `this plugin targets plugin API v${maj} which this Smmem no longer supports (v${hostMajor}.${hostMinor})`,
       )
     } else if (min > hostMinor) {
       errors.push(
-        `this plugin needs plugin API v${maj}.${min} — this Canvix speaks v${hostMajor}.${hostMinor}; update Canvix`,
+        `this plugin needs plugin API v${maj}.${min} — this Smmem speaks v${hostMajor}.${hostMinor}; update Smmem`,
       )
     }
   }
@@ -251,7 +251,7 @@ export function validateManifest(raw: unknown, opts: ValidateManifestOptions): M
   if (typeof id !== 'string' || !ID_RE.test(id) || id.length > 80) {
     errors.push('id must look like "com.example.plugin" — lowercase, dots/hyphens, 2–80 chars')
   } else if (!opts.allowFirstParty && (id.startsWith('com.canvix.') || id === 'canvix')) {
-    errors.push('ids under com.canvix.* are reserved for plugins bundled with Canvix')
+    errors.push('ids under com.canvix.* are reserved for plugins bundled with Smmem')
   }
 
   // ── name / description / version / author ──
@@ -285,7 +285,7 @@ export function validateManifest(raw: unknown, opts: ValidateManifestOptions): M
     errors.push('engines.canvix must be a semver range, e.g. ">=0.13.0 <0.14.0"')
   } else if (!matchesRange(opts.hostAppVersion, engines.canvix)) {
     errors.push(
-      `this plugin needs Canvix ${engines.canvix} — this instance is ${opts.hostAppVersion}`,
+      `this plugin needs Smmem ${engines.canvix} — this instance is ${opts.hostAppVersion}`,
     )
   }
 

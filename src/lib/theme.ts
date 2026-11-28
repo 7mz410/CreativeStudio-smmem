@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Canvix AI theme engine (Wave 4 — AI Power-Up).
+// Smmem AI theme engine (Wave 4 — AI Power-Up).
 //
 // Pure transforms for "AI theme generation": the model proposes a
 // role-tagged palette + font pairing; applyTheme() maps the roles onto
@@ -28,7 +28,7 @@ export interface Theme {
 export const THEME_ROLES: ThemeRole[] = ['background', 'surface', 'ink', 'inkSoft', 'accent', 'accentSoft']
 
 const FALLBACK: Theme = {
-  name: 'Canvix default',
+  name: 'Smmem default',
   palette: [
     { hex: '#FFFFFF', role: 'background' },
     { hex: '#F4F5F7', role: 'surface' },

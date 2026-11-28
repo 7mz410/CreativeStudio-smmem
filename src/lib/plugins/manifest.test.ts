@@ -103,7 +103,7 @@ describe('validateManifest — version gates', () => {
     newer.canvixPluginApi = '2'
     const r1 = validateManifest(newer, HOST)
     expect(r1.ok).toBe(false)
-    if (!r1.ok) expect(r1.errors.join('\n')).toMatch(/update Canvix/)
+    if (!r1.ok) expect(r1.errors.join('\n')).toMatch(/update Smmem/)
 
     const additive = wordcloud()
     additive.id = 'net.example.wordcloud'

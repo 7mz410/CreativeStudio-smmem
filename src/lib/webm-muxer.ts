@@ -352,8 +352,8 @@ export class WebMMuxer {
       ID_INFO,
       concat(
         uintEl(ID_TIMECODE_SCALE, 1_000_000), // 1 ms per timecode tick
-        stringEl(ID_MUXING_APP, 'Canvix'),
-        stringEl(ID_WRITING_APP, 'Canvix WebCodecs export'),
+        stringEl(ID_MUXING_APP, 'Smmem'),
+        stringEl(ID_WRITING_APP, 'Smmem WebCodecs export'),
         el(ID_DURATION, float64BE(opts.durationMs)),
       ),
     )

@@ -8,7 +8,7 @@ import type { MetadataRoute } from "next";
  * both of which are marked noindex in their route layouts.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://canvix.app";
+  const base = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://smmem.studio.creative.ps";
   return [
     {
       url: `${base}/`,

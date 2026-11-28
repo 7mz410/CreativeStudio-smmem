@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// parts — the static OOXML skeleton of a Canvix PPTX (Wave 5):
+// parts — the static OOXML skeleton of a Smmem PPTX (Wave 5):
 // content types, package rels, presentation, slide master,
 // slide layout, theme, notes master/slides and doc properties.
 // Everything is a builder function so the export orchestrator can
@@ -179,13 +179,13 @@ export function slideMasterRelsXml(): string {
 
 /** A complete-but-compact theme (Office's own minimal shape). */
 export function themeXml(): string {
-  const ns = `xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Canvix"`
+  const ns = `xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Smmem"`
   const clr = (name: string, hex: string) => `<a:${name}><a:srgbClr val="${hex}"/></a:${name}>`
   return (
     XML_DECL +
     `<a:theme ${ns}>` +
     `<a:themeElements>` +
-    `<a:clrScheme name="Canvix">` +
+    `<a:clrScheme name="Smmem">` +
     clr('dk1', '000000') +
     clr('lt1', 'FFFFFF') +
     clr('dk2', '1B2A4A') +
@@ -199,11 +199,11 @@ export function themeXml(): string {
     `<a:hlink><a:srgbClr val="7A8CA5"/></a:hlink>` +
     `<a:folHlink><a:srgbClr val="5B4B8A"/></a:folHlink>` +
     `</a:clrScheme>` +
-    `<a:fontScheme name="Canvix">` +
+    `<a:fontScheme name="Smmem">` +
     `<a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>` +
     `<a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>` +
     `</a:fontScheme>` +
-    `<a:fmtScheme name="Canvix">` +
+    `<a:fmtScheme name="Smmem">` +
     `<a:fillStyleLst>` +
     `<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>` +
     `<a:solidFill><a:schemeClr val="phClr"><a:tint val="60000"/></a:schemeClr></a:solidFill>` +
@@ -294,8 +294,8 @@ export function corePropsXml(title: string): string {
     XML_DECL +
     `<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">` +
     `<dc:title>${xesc(title)}</dc:title>` +
-    `<dc:creator>Canvix</dc:creator>` +
-    `<cp:lastModifiedBy>Canvix</cp:lastModifiedBy>` +
+    `<dc:creator>Smmem</dc:creator>` +
+    `<cp:lastModifiedBy>Smmem</cp:lastModifiedBy>` +
     `<dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created>` +
     `<dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified>` +
     `</cp:coreProperties>`
@@ -306,7 +306,7 @@ export function appPropsXml(slideCount: number): string {
   return (
     XML_DECL +
     `<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">` +
-    `<Application>Canvix</Application>` +
+    `<Application>Smmem</Application>` +
     `<Slides>${slideCount}</Slides>` +
     `</Properties>`
   )

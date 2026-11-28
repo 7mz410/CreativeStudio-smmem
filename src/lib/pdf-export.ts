@@ -91,7 +91,7 @@ export async function exportDesignToPdf(opts: PdfExportOptions): Promise<PdfExpo
   // 4. catalog + info
   const catalog = pdf.addObject(`<< /Type /Catalog /Pages ${pdf.ref(pagesTree)} >>`)
   const info = pdf.addObject(
-    `<< /Producer (Canvix) /Title ${pdfTextString(opts.title ?? 'Canvix design')} >>`,
+    `<< /Producer (Smmem) /Title ${pdfTextString(opts.title ?? 'Smmem design')} >>`,
   )
 
   opts.onProgress?.(0.95, 'Writing PDF…')

@@ -155,7 +155,7 @@ async function __canvix_post(req: NextRequest) {
         return NextResponse.json(
           {
             error:
-              'This Canvix runtime has no filesystem access, so bundled plugins cannot be installed from disk. Serve the plugin from any static host and install it by absolute URL instead.',
+              'This Smmem runtime has no filesystem access, so bundled plugins cannot be installed from disk. Serve the plugin from any static host and install it by absolute URL instead.',
             code: 'E_BUNDLED_UNAVAILABLE',
           },
           { status: 422 },

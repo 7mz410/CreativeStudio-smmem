@@ -507,10 +507,10 @@ export async function addSfxToCanvas(id: string): Promise<void> {
     return r.blob()
   })
   await addAudioBlob(blob, `${def.label}.wav`, {
-    provider: 'Canvix',
-    author: 'Canvix sound pack',
-    license: 'CC0 (synthesized for Canvix)',
-    url: 'https://canvix.app',
+    provider: 'Smmem',
+    author: 'Smmem sound pack',
+    license: 'CC0 (synthesized for Smmem)',
+    url: 'https://smmem.studio.creative.ps',
   })
 }
 
@@ -522,10 +522,10 @@ export async function addSfxToCanvas(id: string): Promise<void> {
 export async function addVoiceoverRecording(blob: Blob): Promise<void> {
   const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('webm') ? 'webm' : 'audio'
   await addAudioBlob(blob, `voiceover-${new Date().toISOString().slice(11, 19).replace(/:/g, '')}.${ext}`, {
-    provider: 'Canvix',
+    provider: 'Smmem',
     author: 'Recorded in the editor',
     license: 'Yours — recorded locally, stored in your media library',
-    url: 'https://canvix.app',
+    url: 'https://smmem.studio.creative.ps',
   })
 }
 

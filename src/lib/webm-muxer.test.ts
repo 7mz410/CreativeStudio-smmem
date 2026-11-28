@@ -225,8 +225,8 @@ describe('webm-muxer: file skeleton', () => {
     const info = find(childrenOf(file, segment), 0x1549a966)!
     const kids = childrenOf(file, info)
     expect(uintValue(file, find(kids, 0x2ad7b1)!)).toBe(1_000_000)
-    expect(stringValue(file, find(kids, 0x4d80)!)).toBe('Canvix')
-    expect(stringValue(file, find(kids, 0x5741)!)).toContain('Canvix')
+    expect(stringValue(file, find(kids, 0x4d80)!)).toBe('Smmem')
+    expect(stringValue(file, find(kids, 0x5741)!)).toContain('Smmem')
     expect(floatValue(file, find(kids, 0x4489)!)).toBeCloseTo(DUR_MS, 6)
   })
 

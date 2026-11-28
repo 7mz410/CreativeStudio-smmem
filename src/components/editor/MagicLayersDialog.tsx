@@ -311,7 +311,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               <p>
                 {t("magic-layers-dialog.a_vision_model_detects_text")}
                 <strong className="text-white/80"> {t("magic-layers-dialog.native_editable_element")}</strong>. Exact fonts can&apos;t be recovered —
-                the closest family from the Canvix library is used. Uncertain regions are flagged so you can review them.
+                the closest family from the Smmem library is used. Uncertain regions are flagged so you can review them.
               </p>
             </div>
           </div>

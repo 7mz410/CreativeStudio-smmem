@@ -310,7 +310,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
               {row.name} <span className="font-mono text-[10px] text-white/40">v{row.version}</span>
             </h2>
             <p className="text-[11px] text-white/50">
-              by {row.author ?? 'unknown author'} · wants to join this Canvix
+              by {row.author ?? 'unknown author'} · wants to join this Smmem
             </p>
           </div>
           <button onClick={onClose} aria-label={t("installed-apps.close")} className="text-white/40 hover:text-white">

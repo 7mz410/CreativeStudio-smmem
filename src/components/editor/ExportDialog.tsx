@@ -37,7 +37,7 @@ import { cn } from '@/lib/utils'
 import { t } from "@/lib/i18n";
 
 function sanitizeFilename(name: string): string {
-  return (name || 'canvix-design').trim().toLowerCase().replace(/[^a-z0-9-_ ]/g, '').replace(/\s+/g, '-') || 'canvix-design'
+  return (name || 'smmem-design').trim().toLowerCase().replace(/[^a-z0-9-_ ]/g, '').replace(/\s+/g, '-') || 'smmem-design'
 }
 
 function triggerDownload(url: string, filename: string) {
@@ -517,7 +517,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       {engine.reason.includes('page audio') ? (
                         <> {t("export-dialog.renders_the_page_audio")}</>
                       ) : videoFormat.extension === 'webm' ? (
-                        <> — this browser can’t encode MP4, so Canvix produces WebM (plays everywhere)</>
+                        <> — this browser can’t encode MP4, so Smmem produces WebM (plays everywhere)</>
                       ) : null}
                       {' '}· rendered locally (no upload)
                     </>

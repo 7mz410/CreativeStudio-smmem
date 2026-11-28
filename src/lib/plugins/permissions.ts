@@ -60,7 +60,7 @@ export function describePermission(p: ParsedPermission): string {
     case 'design:read':
       return 'Read the design you have open — pages, elements and their properties'
     case 'design:write':
-      return 'Add, edit and delete elements in this design (via Canvix\u2019s undoable actions)'
+      return 'Add, edit and delete elements in this design (via Smmem\u2019s undoable actions)'
     case 'element:plugin':
       return 'Add its own element types to the canvas and draw them'
     case 'storage':

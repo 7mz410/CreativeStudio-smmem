@@ -14,7 +14,7 @@ const KEY_DIRS = ["src/components", "src/app", "src/lib/i18n"];
 // Brand and format names that stay in Latin in every locale.
 const ALLOW = new Set(
   (
-    "Canvix Canva PNG JPG JPEG WebP SVG PDF PPTX GIF MP4 WebM MCP API URL AI OK ID ID's Google Stripe " +
+    "Canvix Smmem Canva PNG JPG JPEG WebP SVG PDF PPTX GIF MP4 WebM MCP API URL AI OK ID ID's Google Stripe " +
     "Docker GitHub Discord Figma Chrome Safari Firefox Facebook Instagram TikTok YouTube LinkedIn X " +
     "Twitter Pinterest Inter Poppins Open Sans Ctrl Cmd Esc Enter Shift Alt Tab Del Backspace Delete " +
     "px pt em rem HEX RGB CMYK DPI MB KB GB JSON CSV XML HTML CSS JS TS SQL UUID OAuth Apple Windows " +

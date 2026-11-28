@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Canvix MCP tools — every tool maps to a real subsystem
+// Smmem MCP tools — every tool maps to a real subsystem
 // (Design/Template/Comment tables, element factories, the SVG
 // exporter, animations, the AI provider layer). No vaporware.
 // ─────────────────────────────────────────────────────────────
@@ -259,7 +259,7 @@ async function fetchImageAsDataUrl(url: string): Promise<{ src: string; width: n
   if (!isHttpsUrl(url)) throw new Error('Only http(s) image URLs are allowed.')
   const res = await safeFetch(url, {
     signal: AbortSignal.timeout(10_000),
-    headers: { 'user-agent': 'Canvix-MCP/0.6.1 (image fetch)' },
+    headers: { 'user-agent': 'Smmem-MCP/0.6.1 (image fetch)' },
   })
   if (!res.ok) throw new Error(`Fetch failed with HTTP ${res.status}.`)
   const type = (res.headers.get('content-type') ?? '').split(';')[0].trim()
@@ -319,7 +319,7 @@ export function buildTools(deps: ToolDeps): ToolDef[] {
   const listTemplates: ToolDef = {
     name: 'list_templates',
     description:
-      'Browse Canvix starter templates. Returns id, name, category, dimensions and page count. Use a template_id with create_design to start a design from it.',
+      'Browse Smmem starter templates. Returns id, name, category, dimensions and page count. Use a template_id with create_design to start a design from it.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -356,7 +356,7 @@ export function buildTools(deps: ToolDeps): ToolDef[] {
 
   const searchDesigns: ToolDef = {
     name: 'search_designs',
-    description: "Search the user's Canvix designs by name. Returns id, name, dimensions, updatedAt and the edit URL.",
+    description: "Search the user's Smmem designs by name. Returns id, name, dimensions, updatedAt and the edit URL.",
     inputSchema: {
       type: 'object',
       properties: {
@@ -445,7 +445,7 @@ export function buildTools(deps: ToolDeps): ToolDef[] {
   const createDesign: ToolDef = {
     name: 'create_design',
     description:
-      'Create a new, fully editable Canvix design — blank (set width/height) or from a template (pass template_id from list_templates). Returns the design id + edit URL. This does NOT use AI; for AI generation see generate_design.',
+      'Create a new, fully editable Smmem design — blank (set width/height) or from a template (pass template_id from list_templates). Returns the design id + edit URL. This does NOT use AI; for AI generation see generate_design.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -488,7 +488,7 @@ export function buildTools(deps: ToolDeps): ToolDef[] {
   const generateDesign: ToolDef = {
     name: 'generate_design',
     description:
-      'Generate a complete, editable design from a text description using the server AI provider (layouts, colors, typography as real Canvix elements — not a flat image). Requires an AI provider on the server; without one, use create_design with a template instead. Provide a detailed brief: purpose, headline, sub copy, palette, page size.',
+      'Generate a complete, editable design from a text description using the server AI provider (layouts, colors, typography as real Smmem elements — not a flat image). Requires an AI provider on the server; without one, use create_design with a template instead. Provide a detailed brief: purpose, headline, sub copy, palette, page size.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -529,7 +529,7 @@ export function buildTools(deps: ToolDeps): ToolDef[] {
         .join(', ')
 
       const system = [
-        'You generate structured designs for the Canvix editor. Reply with ONLY a JSON object (no markdown fences) of shape:',
+        'You generate structured designs for the Smmem editor. Reply with ONLY a JSON object (no markdown fences) of shape:',
         '{"name":string,"pages":[{"background":{"type":"solid","color":"#RRGGBB"}|{"type":"gradient","from":"#RRGGBB","to":"#RRGGBB","angle":number},',
         '"elements":[ ... ]}]}',
         `Element types (all coordinates in px on a ${width}x${height} page):`,
@@ -1301,7 +1301,7 @@ export function buildTools(deps: ToolDeps): ToolDef[] {
 
   const getCapabilities: ToolDef = {
     name: 'get_capabilities',
-    description: 'Report server capabilities: Canvix version, AI provider availability, and how the server is secured.',
+    description: 'Report server capabilities: Smmem version, AI provider availability, and how the server is secured.',
     inputSchema: { type: 'object', properties: {} },
     handler: async () => {
       // user rail: BYOK first, then the instance chain — the same

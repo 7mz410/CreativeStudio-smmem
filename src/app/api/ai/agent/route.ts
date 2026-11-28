@@ -110,7 +110,7 @@ async function authoritativeStoredBrief(design: AgentDesignCtx): Promise<DesignB
  *  screenshot — shared by the loop's pre-completion round. Resolves
  *  null when the vision slot is unconfigured or the call fails (the
  *  caller then discloses, never pretends).
- *  v0.32 (Unified Canvix AI): the vision slot resolves USER-FIRST
+ *  v0.32 (Unified Smmem AI): the vision slot resolves USER-FIRST
  *  (BYOK) — the same chain the text slot and the design-agent route
  *  use. A signed-in user with their own vision provider critiques
  *  with THEIR keys; anonymous requests resolve the instance chain
@@ -374,7 +374,7 @@ async function __canvix_post(req: NextRequest) {
     }
 
     // ── 2. extract the brief contract + pre-select skills ─────
-    // v0.32 (Unified Canvix AI — continuation): a design with stored
+    // v0.32 (Unified Smmem AI — continuation): a design with stored
     // AI provenance (an applied autonomous generation) contributes its
     // brief to EVERY run on that design. The stored contract merges
     // with the freshly extracted one (union — requirements survive),
@@ -459,7 +459,7 @@ async function __canvix_post(req: NextRequest) {
               {
                 role: 'system',
                 content:
-                  'You are the Canvix assistant in a product/engineering discussion. Answer concisely (max 200 words), plain text, practical. Do not output JSON. Do not modify anything.',
+                  'You are the Smmem assistant in a product/engineering discussion. Answer concisely (max 200 words), plain text, practical. Do not output JSON. Do not modify anything.',
               },
               ...history,
               { role: 'user', content: message },
@@ -474,7 +474,7 @@ async function __canvix_post(req: NextRequest) {
               {
                 role: 'system',
                 content:
-                  'You are the Canvix design assistant. Answer the question about the CURRENT design below concisely (max 150 words), plain text. Ground every claim in the state shown — never invent elements. Do not output JSON.\n\nCURRENT DESIGN:\n' +
+                  'You are the Smmem design assistant. Answer the question about the CURRENT design below concisely (max 150 words), plain text. Ground every claim in the state shown — never invent elements. Do not output JSON.\n\nCURRENT DESIGN:\n' +
                   serializeDesignContext(design),
               },
               ...history,

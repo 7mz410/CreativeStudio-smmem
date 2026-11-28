@@ -3,7 +3,7 @@ import { withProvider } from '@/lib/ai/provider'
 import { withLogging } from '@/lib/observability'
 
 // ─────────────────────────────────────────────────────────────
-// DEPRECATED (v0.27): the Canvix AI panel now speaks to
+// DEPRECATED (v0.27): the Smmem AI panel now speaks to
 // /api/ai/agent — the multi-step design agent with streaming steps,
 // tool budgets and a destructive-action confirm gate
 // (docs/AGENT-ARCHITECTURE.md). This single-shot endpoint keeps
@@ -312,8 +312,8 @@ async function __canvix_post(req: NextRequest) {
     ].join('\n')
 
     const system =
-      'You are the Canvix AI assistant — a design-aware copilot embedded in a graphic-design editor ' +
-      '(similar to Canva AI). You understand the CURRENT design: its elements, colors, typography, layout and page size. ' +
+      'You are the Smmem AI assistant — a design-aware copilot embedded in a graphic-design editor ' +
+      '(similar to AI design copilots). You understand the CURRENT design: its elements, colors, typography, layout and page size. ' +
       'You help users improve their design through STRUCTURED EDITOR ACTIONS, not code.\n\n' +
       'Respond ONLY with a JSON object: {"reply": string, "actions": DesignAction[]}\n\n' +
       'reply: concise (max 90 words), plain text, warm and practical. Say what you did / will do.\n\n' +

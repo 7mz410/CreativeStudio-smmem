@@ -258,7 +258,7 @@ export async function exportDesignToPptx(opts: PptxExportOptions): Promise<PptxE
     contentTypesXml(slideParts, notesParts, { fonts: fontBytes.length, sounds }),
   )
   await zip.addText('_rels/.rels', rootRelsXml())
-  await zip.addText('docProps/core.xml', corePropsXml(opts.title ?? 'Canvix design'))
+  await zip.addText('docProps/core.xml', corePropsXml(opts.title ?? 'Smmem design'))
   await zip.addText('docProps/app.xml', appPropsXml(n))
   await zip.addText(
     'ppt/presentation.xml',

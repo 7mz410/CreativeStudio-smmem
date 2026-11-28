@@ -180,8 +180,8 @@ const FAQ = [
     a: 'Every AI feature has an on-device engine that runs entirely in your browser. The provider-backed engines run server-side, and you can plug in your own API key so your work never spends anyone else’s quota.',
   },
   {
-    q: 'Can AI agents use Canvix?',
-    a: 'Yes — Canvix ships an MCP server. Connect Claude, Cursor or any MCP client to your account and let the agent create and edit designs for you, scoped to your designs only.',
+    q: 'Can AI agents use Smmem?',
+    a: 'Yes — Smmem ships an MCP server. Connect Claude, Cursor or any MCP client to your account and let the agent create and edit designs for you, scoped to your designs only.',
   },
   {
     q: 'What formats can I export?',
@@ -319,7 +319,7 @@ export function Landing() {
             </h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
               The features that cost the most elsewhere — collaboration seats, AI credits, team
-              workspaces — are core parts of Canvix, free and open.
+              workspaces — are core parts of Smmem, free and open.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -345,7 +345,7 @@ export function Landing() {
               Everything you need to <span className="text-brand-gradient">{t("landing.create")}</span>
             </h2>
             <p className="mt-4 text-center text-muted-foreground max-w-2xl mx-auto">
-              A serious editor, not a toy. Canvix packs the features people actually use from
+              A serious editor, not a toy. Smmem packs the features people actually use from
               commercial design tools — minus the price tag.
             </p>
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -433,7 +433,7 @@ export function Landing() {
                 The design tool that <span className="text-brand-gradient">{t("landing.belongs_to_you")}</span>
               </h2>
               <p className="mt-5 text-muted-foreground leading-relaxed">
-                Commercial design tools lock your creativity behind subscriptions. Canvix is
+                Commercial design tools lock your creativity behind subscriptions. Smmem is
                 different — the code is on GitHub, the license is MIT, and every design you make
                 is exportable at full quality. Self-host it, fork it, improve it.
               </p>
@@ -462,7 +462,7 @@ export function Landing() {
                 <span className="ml-2 text-xs font-medium text-muted-foreground">{t("landing.terminal_canvix")}</span>
               </div>
               <div className="font-mono text-xs sm:text-sm leading-relaxed bg-[#17181D] p-5 overflow-x-auto">
-                <div className="text-white/40"># clone &amp; run your own Canva alternative</div>
+                <div className="text-white/40"># clone &amp; run your own Smmem</div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">git clone https://github.com/mir-ashiq/canvix</span></div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">cd canvix &amp;&amp; bun install</span></div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">bun run db:push &amp;&amp; bun run db:seed</span></div>
@@ -496,7 +496,7 @@ export function Landing() {
           <div className="flex items-center gap-3">
             <Logo size={24} />
             <span className="text-sm text-muted-foreground">
-              © 2026 Canvix · MIT License
+              © 2026 Smmem · MIT License · Built on Canvix by Ashiq Hussain Mir
             </span>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted-foreground">

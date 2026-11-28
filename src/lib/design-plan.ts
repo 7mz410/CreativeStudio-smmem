@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Canvix agentic design planning (Wave 4 — AI Power-Up).
+// Smmem agentic design planning (Wave 4 — AI Power-Up).
 //
 // The in-app planner asks the text-slot provider for a STRUCTURED,
 // multi-page design plan, then hands it to the user as an EDITABLE
@@ -275,7 +275,7 @@ export function planSystemPrompt(width: number, height: number, pageCount: numbe
     .map((f) => (typeof f === 'string' ? f : f.family))
     .join(', ')
   return [
-    'You are a senior brand designer planning a Canvix design. Reply with ONLY a JSON object (no markdown fences) of shape:',
+    'You are a senior brand designer planning a Smmem design. Reply with ONLY a JSON object (no markdown fences) of shape:',
     '{"name":string,"summary":string,"pages":[{"title":string,"background":{"type":"solid","color":"#RRGGBB"}|{"type":"gradient","from":"#RRGGBB","to":"#RRGGBB","angle":number},"elements":[ ... ]}]}',
     `Element types (all coordinates in px on a ${width}x${height}px page):`,
     `{"type":"text","text":string,"x":n,"y":n,"width":n,"fontSize":n,"fontFamily":one of [${fontList}],"bold":bool,"fill":"#RRGGBB","align":"left|center|right"}`,

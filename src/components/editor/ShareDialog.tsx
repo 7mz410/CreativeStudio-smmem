@@ -17,7 +17,7 @@ import { t } from "@/lib/i18n";
  *   • design owned by an account            → the owner edits; everyone else
  *                                             opens it read-only (honest
  *                                             view-only banner, 403 on saves)
- * Canvix has no cloud access control — who can reach the link at all is
+ * Smmem has no cloud access control — who can reach the link at all is
  * decided by the deployment (LAN, VPN, reverse-proxy auth).
  */
 
@@ -67,7 +67,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
           Share “{designName || t("dashboard.untitled_design")}”
         </DialogTitle>
         <DialogDescription className="text-white/60">
-          Canvix is local-first: the link points back to your Canvix instance.
+          Smmem is local-first: the link points back to your Smmem instance.
         </DialogDescription>
       </DialogHeader>
 
@@ -97,7 +97,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
             <li className="flex gap-2">
               <span aria-hidden className="text-white/35">•</span>
               <span>
-                Anyone who can reach this Canvix instance. There is no cloud gatekeeping — reachability is decided by
+                Anyone who can reach this Smmem instance. There is no cloud gatekeeping — reachability is decided by
                 your deployment (LAN, VPN or reverse-proxy auth).
               </span>
             </li>

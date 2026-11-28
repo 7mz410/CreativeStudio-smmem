@@ -121,7 +121,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     // visible in dev/console + captured for the copy button
     const diagnostics = collectDiagnostics(this.props.label, error)
     this.setState({ diagnostics })
-    console.error(`[canvix] ${this.props.label} crashed`, error, info.componentStack)
+    console.error(`[smmem] ${this.props.label} crashed`, error, info.componentStack)
     // one-shot: if this was the dev crash probe, rearm it so a
     // recovered boundary remounts clean instead of re-throwing
     clearDevCrashProbe()
@@ -145,7 +145,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       this.setState({ copied: true })
     } catch {
       // clipboard unavailable (permissions) — fall back to console
-      console.info('[canvix] crash diagnostics (copy from console):', text)
+      console.info('[smmem] crash diagnostics (copy from console):', text)
       this.setState({ copied: true })
     }
   }
@@ -241,7 +241,7 @@ function InnerDevCrashProbe(): null {
   )
   if (process.env.NODE_ENV !== 'production' && requested) {
     throw new Error(
-      'Canvix dev crash probe — intentional (e2e: proves the error boundary renders)',
+      'Smmem dev crash probe — intentional (e2e: proves the error boundary renders)',
     )
   }
   return null

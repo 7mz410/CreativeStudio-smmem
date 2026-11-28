@@ -46,7 +46,7 @@ export const MODE_PROMPTS: Record<AgentMode, string> = {
   improve: 'MODE: IMPROVE — apply professional design refinements (typography, hierarchy, spacing, contrast, alignment). Preserve content and intent; improve execution.',
   explain: 'MODE: EXPLAIN — answer the question about the design, its elements or the editor. Read state as needed; do not modify anything.',
   plan: 'MODE: PLAN — read the design and produce a concrete plan (steps, elements, colors, fonts) WITHOUT applying it. End with {"done":true,"summary":…,"plan":[…steps]}.',
-  discuss: 'MODE: DISCUSS — a product/engineering conversation about Canvix (architecture, features, bugs, workflow). The canvas is not in scope; answer directly and end with {"done":true,"summary":…}.',
+  discuss: 'MODE: DISCUSS — a product/engineering conversation about Smmem (architecture, features, bugs, workflow). The canvas is not in scope; answer directly and end with {"done":true,"summary":…}.',
 }
 
 /** Free heuristic pre-classifier — runs before any model call.
@@ -129,14 +129,14 @@ export function heuristicMode(message: string): { mode: AgentMode; confidence: '
   // requests and must stay conversations even though improve/update
   // are now first-class write verbs for DESIGNS. Product nouns and
   // artifact nouns never overlap (app/code/repo vs poster/logo…),
-  // the brand may sit between article and noun ("fix the Canvix
+  // the brand may sit between article and noun ("fix the Smmem
   // agent"), and a product noun followed by a DESIGN noun ("change
   // the app icon") is an element edit, not product talk.
-  const productWords = /\b(canvix|the (app|editor|product|repo|codebase)|your (architecture|agent|tools?|code)|this project|github)\b/
+  const productWords = /\b(canvix|smmem|the (app|editor|product|repo|codebase)|your (architecture|agent|tools?|code)|this project|github)\b/
   const asksAboutProduct = productWords.test(lower) && /\b(how (does|do|is|are)|why|bug|broken|error|architecture|implemented|feature|work)s?\b/.test(lower)
   const fixTheProduct =
-    /\b(fix|improve|update|redo|rework|revamp|change) (the|your|my|this|that) (canvix )?(agent|editor|app|code|codebase|bug|repo|product|backend|frontend|server|api|site)(?! (icon|image|images?|logo|title|titles?|texts?|elements?|buttons?|cards?|photos?|pictures?|shapes?|stickers?|badges?|labels?|backgrounds?|banners?|headers?|illustrations?))\b/.test(lower) ||
-    /\bfix (the|your) (canvix )?(agent|editor|app|code|bug)\b/.test(lower) ||
+    /\b(fix|improve|update|redo|rework|revamp|change) (the|your|my|this|that) (canvix |smmem )?(agent|editor|app|code|codebase|bug|repo|product|backend|frontend|server|api|site)(?! (icon|image|images?|logo|title|titles?|texts?|elements?|buttons?|cards?|photos?|pictures?|shapes?|stickers?|badges?|labels?|backgrounds?|banners?|headers?|illustrations?))\b/.test(lower) ||
+    /\bfix (the|your) (canvix |smmem )?(agent|editor|app|code|bug)\b/.test(lower) ||
     /\bagent'?s? (tool|loop|architecture)\b/.test(lower)
   if (asksAboutProduct || fixTheProduct) return { mode: 'discuss', confidence: 'high' }
 
@@ -261,7 +261,7 @@ export const ROUTER_SYSTEM =
   'improve = apply professional refinements to the existing design (make it professional, polish it, fix the layout).\n' +
   'explain = answer a question about the current design or the editor (what font is this, how many pages).\n' +
   'plan = produce a plan/spec without applying it (propose a redesign, outline a deck).\n' +
-  'discuss = conversation about Canvix the product (architecture, bugs, features) with no canvas work.\n' +
+  'discuss = conversation about Smmem the product (architecture, bugs, features) with no canvas work.\n' +
   'When unsure between create and edit, choose create only if the user asks for a new/rebuilt design; otherwise edit.'
 
 /** Parse the classifier reply. Unreadable → null (caller keeps the

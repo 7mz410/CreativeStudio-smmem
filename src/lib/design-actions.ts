@@ -1046,7 +1046,7 @@ export async function applyDesignAction(action: DesignAction, caller?: ActionCal
         const url = await captureStage({ pixelScale: 1, mimeType: format === 'png' ? 'image/png' : 'image/jpeg', quality: 0.92 })
         const a = document.createElement('a')
         a.href = url
-        a.download = `${(useEditorStore.getState().designName || 'canvix-design').replace(/[^a-z0-9-_]+/gi, '-')}.${format}`
+        a.download = `${(useEditorStore.getState().designName || 'smmem-design').replace(/[^a-z0-9-_]+/gi, '-')}.${format}`
         a.click()
         return `Exported the current page as ${format.toUpperCase()} (download started)`
       } catch {

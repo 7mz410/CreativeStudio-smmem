@@ -4,7 +4,7 @@
 # v0.23.3 (SEO): Sitemap line so crawlers discover /sitemap.xml; also
 # keeps crawlers out of the per-user share routes and the admin console.
 
-Sitemap: https://canvix.app/sitemap.xml
+Sitemap: https://smmem.studio.creative.ps/sitemap.xml
 
 User-agent: Googlebot
 Allow: /

@@ -8,26 +8,27 @@ import { I18nProvider } from "@/lib/i18n/react";
  * indexed — no og:image, twitter:card "summary" (text-only card), no
  * canonical, no sitemap. This block fixes all four. metadataBase makes
  * every generated URL (canonical, og:image, sitemap) absolute and correct
- * in production; SITE_URL is the deployed origin (canvix.app).
+ * in production; SITE_URL is the deployed origin (smmem.studio.creative.ps).
  */
 const SITE_URL =
-  process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://canvix.app";
+  process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://smmem.studio.creative.ps";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Canvix — Design anything, free forever",
-    template: "%s — Canvix",
+    default: "صمّم (Smmem) — Design anything, free for everyone",
+    template: "%s — صمّم",
   },
   description:
-    "Canvix is a free & open-source graphic design tool. Create social posts, presentations, posters, logos and more with a drag-and-drop editor that works on desktop, tablet and mobile.",
-  applicationName: "Canvix",
+    "صمّم (Smmem) is a free & open-source graphic design tool. Create social posts, presentations, posters, logos and more with a drag-and-drop editor that works on desktop, tablet and mobile.",
+  applicationName: "صمّم",
   keywords: [
-    "canvix",
+    "smmem",
+    "صمّم",
     "design tool",
     "open source",
-    "canva alternative",
-    "free canva alternative",
+    "design tool alternative",
+    "free design tool alternative",
     "graphic design",
     "templates",
     "drag and drop editor",
@@ -36,12 +37,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ashiq Hussain Mir" }],
   alternates: { canonical: "/" },
-  icons: { icon: "/canvix.svg" },
+  icons: { icon: "/smmem.svg" },
   openGraph: {
-    title: "Canvix — Design anything, free forever",
+    title: "صمّم (Smmem) — Design anything, free for everyone",
     description:
-      "Free & open-source graphic design tool. A community-built Canva alternative.",
-    siteName: "Canvix",
+      "Free & open-source graphic design tool. Built on Canvix.",
+    siteName: "صمّم",
     type: "website",
     url: "/",
     images: [
@@ -49,15 +50,15 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Canvix — design anything, free for everyone",
+        alt: "صمّم — design anything, free for everyone",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Canvix — Design anything, free forever",
+    title: "صمّم (Smmem) — Design anything, free for everyone",
     description:
-      "Free & open-source graphic design tool. A community-built Canva alternative.",
+      "Free & open-source graphic design tool. Built on Canvix.",
     images: ["/og.png"],
   },
   robots: {
@@ -107,14 +108,14 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Canvix",
+              name: "صمّم",
               url: SITE_URL,
               applicationCategory: "DesignApplication",
               operatingSystem: "Web",
               description:
                 "Free & open-source graphic design tool. Create social posts, presentations, posters, logos and more with a drag-and-drop editor that works on desktop, tablet and mobile.",
               image: `${SITE_URL}/og.png`,
-              logo: `${SITE_URL}/canvix.svg`,
+              logo: `${SITE_URL}/smmem.svg`,
               offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
               isAccessibleForFree: true,
               featureList:

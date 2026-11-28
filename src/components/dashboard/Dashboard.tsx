@@ -631,7 +631,7 @@ export function Dashboard() {
                         onClick={async () => {
                           const ok = window.confirm(
                             `Adopt ${legacyCount} legacy design${legacyCount === 1 ? '' : 's'} created before accounts existed?\n\n` +
-                              'Only do this if this Canvix instance (or its shared designs) is yours — ' +
+                              'Only do this if this Smmem instance (or its shared designs) is yours — ' +
                               'on a shared deployment, legacy designs may include other people\u2019s work.',
                           )
                           if (!ok) return

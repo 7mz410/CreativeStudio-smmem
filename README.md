@@ -1,25 +1,29 @@
 <div align="center">
 
-<img src="public/canvix.svg" width="72" alt="Canvix logo" />
+<img src="public/smmem.svg" width="72" alt="صمّم logo" />
 
-# Canvix
+# صمّم (Smmem)
+
+**صمّم أي شيء، مجاناً للجميع**
+
+أداة تصميم مفتوحة المصدر ومجانية بالكامل للمنشورات والعروض والملصقات والشعارات. تعمل في المتصفح، وتُشغَّل على خوادمك إن أردت.
+المتاحة على: https://smmem.studio.creative.ps
+
+---
+
+# Smmem (صمّم)
 
 **Design anything. Free for everyone.**
 
-Free & open-source graphic design tool — a community-built [Canva](https://canva.com) alternative.
+A free, open-source graphic design tool for social posts, presentations, posters, logos and more. It runs in the browser and can be self-hosted on your own server.
+Live at: https://smmem.studio.creative.ps
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-00C4CC.svg)](LICENSE)
-[![CI](https://github.com/mir-ashiq/canvix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mir-ashiq/canvix/actions/workflows/ci.yml)
-[![Next.js](https://img.shields.io/badge/Next.js%2016-black?logo=next.js)](https://nextjs.org)
-[![React 19](https://img.shields.io/badge/React%2019-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-7D2AE8.svg)](CONTRIBUTING.md)
-
-[Features](#-features) · [Quick start](#-quick-start) · [Self-hosting](#-self-hosting) · [Roadmap](#-roadmap) · [Contributing](#-contributing)
+Built on Canvix by Ashiq Hussain Mir (MIT). See [LICENSE](LICENSE).
 
 </div>
 
 ---
+
 
 ## ✨ What is Canvix?
 

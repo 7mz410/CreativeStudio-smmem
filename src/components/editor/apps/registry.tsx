@@ -3,7 +3,7 @@
 import { BarChart3, QrCode, Smile, Shapes, Palette, Type, ImageIcon, Bot } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
-/** ── Canvix app registry ─────────────────────────────────────
+/** ── Smmem app registry ─────────────────────────────────────
  *  Apps are self-contained panel modules. To add a new app:
  *  1. create a component in src/components/editor/apps/
  *  2. register it here with metadata.
@@ -45,7 +45,7 @@ export const CANVIX_APPS: CanvixApp[] = [
   // itself and runs the whole pipeline autonomously — map the
   // canvas (occupancy), plan the geometry into the free space,
   // build, check and fix overlap, verify against the brief, stop.
-  { id: 'ai', name: 'Canvix AI', desc: 'One agent — describe what you want; it maps, plans, builds, checks and verifies by itself', icon: Bot, color: '#7630D7', content: AssistantApp },
+  { id: 'ai', name: 'Smmem AI', desc: 'One agent — describe what you want; it maps, plans, builds, checks and verifies by itself', icon: Bot, color: '#7630D7', content: AssistantApp },
   { id: 'charts', name: t("elements-panel.charts"), desc: 'Bar, line & donut charts as editable shapes', icon: BarChart3, color: '#7630D7', content: ChartsApp },
   { id: 'qr', name: 'QR generator', desc: 'Turn any link or text into a QR code', icon: QrCode, color: '#3B82F6', content: QRApp },
   { id: 'icons', name: t("elements-panel.icons"), desc: '562 offline icons + the Iconify universe online', icon: Shapes, color: '#02C0CC', content: IconsApp },

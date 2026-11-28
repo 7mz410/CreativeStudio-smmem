@@ -1,7 +1,7 @@
 'use client'
 
 // ─────────────────────────────────────────────────────────────
-// ProfilePanel (v0.23) — the user's own corner of Canvix.
+// ProfilePanel (v0.23) — the user's own corner of Smmem.
 //
 // Opened from the dashboard's account menu. Shows the account
 // card (name, member since) and manages BYOK AI providers:
@@ -505,7 +505,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
-            Script against Canvix over REST: send <span className="font-mono text-white/75">Authorization: Bearer &lt;key&gt;</span> to{' '}
+            Script against Smmem over REST: send <span className="font-mono text-white/75">Authorization: Bearer &lt;key&gt;</span> to{' '}
             <span className="font-mono text-white/75">/api/v1/designs</span>. Keys are shown once at creation and can be revoked any
             time — see docs/API.md for the full surface.
           </p>

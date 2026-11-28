@@ -85,7 +85,7 @@ describe('placeholderReason — the §4.9 matrix', () => {
   it('off state → instance-level message', () => {
     setPluginSystemState('off')
     expect(placeholderReason(el())?.reason).toBe('off')
-    expect(placeholderReason(el())?.label).toMatch(/disabled on this Canvix instance/i)
+    expect(placeholderReason(el())?.label).toMatch(/disabled on this Smmem instance/i)
   })
 
   it('ready + plugin missing → install hint carrying the plugin id', () => {

@@ -5,7 +5,7 @@
   "description": "Turn any text into a seeded word-cloud graphic. Deterministic, offline, zero network.",
   "version": "1.0.2",
   "author": {
-    "name": "Canvix team",
+    "name": "Smmem team",
     "url": "https://github.com/mir-ashiq/canvix"
   },
   "engines": {
@@ -78,7 +78,7 @@
           "options": [
             {
               "value": "canvix",
-              "label": "Canvix"
+              "label": "Smmem"
             },
             {
               "value": "sunset",

@@ -158,7 +158,7 @@ export function placeholderReason(el: PluginElement): { reason: 'loading' | 'off
     return { reason: 'loading', label: 'Checking installed apps…' }
   }
   if (systemState.status === 'off') {
-    return { reason: 'off', label: 'Plugins are disabled on this Canvix instance' }
+    return { reason: 'off', label: 'Plugins are disabled on this Smmem instance' }
   }
   const install = systemState.installs.get(el.pluginId)
   if (!install) {

@@ -207,7 +207,7 @@ export function loopSystemPrompt(deps: {
   const H = design.height ?? 1080
   const margin = 0.06
   const lines: string[] = [
-    'You are the Canvix design agent — an autonomous design assistant working inside a graphic editor.',
+    'You are the Smmem design agent — an autonomous design assistant working inside a graphic editor.',
     'You see the CURRENT design state below. You act ONLY through tools, one per turn.',
     '',
     MODE_PROMPTS[mode],
@@ -708,7 +708,7 @@ export async function runAgentLoop(deps: LoopDeps): Promise<LoopResult> {
       }
       // BRIEF GATE (Phase 5): create/improve runs must validate
       // against real client state before completion is accepted.
-      // v0.32 (Unified Canvix AI): an EDIT run that carries a brief
+      // v0.32 (Unified Smmem AI): an EDIT run that carries a brief
       // (the design's stored provenance merged with this message) is
       // gated too — a refinement may not finish while a requirement
       // the design was verified against has gone missing.
