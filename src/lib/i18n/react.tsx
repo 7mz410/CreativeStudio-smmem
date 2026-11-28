@@ -9,14 +9,13 @@ const I18nContext = createContext<Ctx>({ locale: DEFAULT_LOCALE, setLocale: () =
 
 /** Keeps <html lang/dir> in step with the active locale and exposes a switch. */
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
+  // currentLocale() is the cookie choice in the browser, the default on the server.
+  const [locale] = useState<Locale>(currentLocale);
 
   useEffect(() => {
-    const active = currentLocale();
-    setLocaleState(active);
-    document.documentElement.lang = active;
-    document.documentElement.dir = active === "ar" ? "rtl" : "ltr";
-  }, []);
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  }, [locale]);
 
   // Switching reloads so every module-level string is re-read in the new locale.
   const setLocale = useCallback((l: Locale) => {

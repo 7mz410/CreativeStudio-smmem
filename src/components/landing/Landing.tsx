@@ -227,10 +227,9 @@ export function Landing() {
             <a href="#collab" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.collaborate")}</a>
             <a href="#templates" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.templates")}</a>
             <a href="#faq" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">FAQ</a>
-            <a href="#opensource" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.open_source")}</a>
           </div>
           <div className="flex items-center gap-2">
-            <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
+            <a href="https://github.com/7mz410/CreativeStudio-smmem" target="_blank" rel="noreferrer">
               <Button variant="ghost" size="sm" className="rounded-full gap-1.5">
                 <Github size={16} /> <span className="hidden sm:inline">GitHub</span>
               </Button>
@@ -272,7 +271,7 @@ export function Landing() {
               <Button size="lg" className="btn-brand-gradient rounded-full px-8 text-base h-12 gap-2" onClick={goDashboard}>
                 {t("landing.cta_start_free")} <ArrowRight size={18} className="rtl:-scale-x-100" />
               </Button>
-              <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
+              <a href="https://github.com/7mz410/CreativeStudio-smmem" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" variant="outline" className="rounded-full px-8 text-base h-12 gap-2 w-full sm:w-auto">
                   <Github size={18} /> {t("landing.star_on_github")}
                 </Button>
@@ -420,55 +419,6 @@ export function Landing() {
           </div>
         </section>
 
-        {/* ── Open source ── */}
-        <section id="opensource" className="mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#7D2AE8] shadow-sm">
-                <Star size={14} /> {t("landing.built_in_the_open")}
-              </div>
-              <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                {t("landing.design_tool_that")} <span className="text-brand-gradient">{t("landing.belongs_to_you")}</span>
-              </h2>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                {t("landing.commercial_design_tools_lock_your_creati")}
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
-                  <Button size="lg" className="btn-brand-gradient rounded-full px-8 gap-2 h-12 w-full sm:w-auto">
-                    <Github size={18} /> {t("landing.view_the_source")}
-                  </Button>
-                </a>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-8 h-12 w-full sm:w-auto"
-                  onClick={goDashboard}
-                >
-                  {t("landing.try_it_now")}
-                </Button>
-              </div>
-            </div>
-            {/* terminal framed like the editor mockup above — same window-chrome motif */}
-            <div className="rounded-2xl border border-black/10 bg-white shadow-2xl shadow-violet-900/10 overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-2.5 bg-[#F4F5F7] border-b border-black/5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FF5C8A]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FFD166]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#34C77B]" />
-                <span className="ms-2 text-xs font-medium text-muted-foreground">{t("landing.terminal_canvix")}</span>
-              </div>
-              <div className="font-mono text-xs sm:text-sm leading-relaxed bg-[#17181D] p-5 overflow-x-auto">
-                <div className="text-white/40"># clone &amp; run your own Smmem</div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">git clone https://github.com/mir-ashiq/canvix</span></div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">cd canvix &amp;&amp; bun install</span></div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">bun run db:push &amp;&amp; bun run db:seed</span></div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">{t("landing.bun_run_dev")}</span></div>
-                <div className="mt-3 text-[#34C77B]">✓ ready on http://localhost:3000</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* ── Final CTA (v0.26) ── */}
         <section className="relative overflow-hidden border-t border-black/5">
           <div className="absolute inset-0 bg-brand-gradient-soft" aria-hidden="true" />
@@ -496,7 +446,7 @@ export function Landing() {
             </span>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted-foreground">
-            <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
+            <a href="https://github.com/7mz410/CreativeStudio-smmem" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1.5">
               <Github size={15} /> GitHub
             </a>
             <a href="https://github.com/mir-ashiq/canvix#-ai--development-disclosure" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">{t("landing.ai_disclosure")}</a>
