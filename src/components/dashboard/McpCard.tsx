@@ -5,6 +5,7 @@ import { Bot, Copy, Check, Plug, KeyRound, Info, User, Server, Loader2 } from 'l
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 /**
  * v0.25 — "AI agents (MCP)" dashboard card, BYO-MCP edition.
@@ -88,10 +89,10 @@ export function McpCard() {
         body: JSON.stringify({ label: `MCP agent ${new Date().toLocaleDateString()}`, scopes: ['mcp'] }),
       })
       const data = (await res.json()) as { key?: string; error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not create the token.')
+      if (!res.ok) throw new Error(data.error ?? t("mcp-card.could_not_create_the_token"))
       setToken(data.key ?? null)
     } catch (err) {
-      setCreateError(err instanceof Error ? err.message : 'Could not create the token.')
+      setCreateError(err instanceof Error ? err.message : t("mcp-card.could_not_create_the_token"))
     } finally {
       setCreating(false)
     }
@@ -99,11 +100,11 @@ export function McpCard() {
 
   const statusLabel =
     status === 'enabled'
-      ? 'Enabled'
+      ? t("mcp-card.enabled")
       : status === 'user-tokens'
-        ? 'Personal tokens'
+        ? t("mcp-card.personal_tokens")
         : status === 'disabled'
-          ? 'Off'
+          ? t("mcp-card.off")
           : 'Checking…'
 
   return (
@@ -160,10 +161,10 @@ export function McpCard() {
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
                 <div className="flex items-center gap-2 text-[13px] font-medium">
                   <User size={14} className="text-[#00C4CC]" /> Personal token{' '}
-                  <span className="text-[10px] font-bold uppercase tracking-wide rounded-full bg-sky-500/15 text-sky-300 px-2 py-0.5">Recommended</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wide rounded-full bg-sky-500/15 text-sky-300 px-2 py-0.5">{t("mcp-card.recommended")}</span>
                 </div>
                 <p className="text-[12px] text-white/50 mt-1">
-                  Works for any signed-in account — no server setup. The agent sees <span className="text-white/70">your designs only</span>, and AI generation
+                  Works for any signed-in account — no server setup. The agent sees <span className="text-white/70">{t("mcp-card.your_designs_only")}</span>, and AI generation
                   uses <span className="text-white/70">your saved AI providers</span> first (bring your own key).
                 </p>
 
@@ -180,7 +181,7 @@ export function McpCard() {
                       {creating ? 'Creating…' : 'Create my MCP token'}
                     </Button>
                     {signedIn === false && (
-                      <p className="text-[11px] text-amber-300/80 mt-1.5">Sign in first — personal tokens need an account.</p>
+                      <p className="text-[11px] text-amber-300/80 mt-1.5">{t("mcp-card.sign_in_first_personal_tokens")}</p>
                     )}
                     {createError && <p className="text-[11px] text-red-300 mt-1.5">{createError}</p>}
                   </div>
@@ -192,7 +193,7 @@ export function McpCard() {
                         <button
                           className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white"
                           onClick={() => void copy('token', token)}
-                          aria-label="Copy token"
+                          aria-label={t("mcp-card.copy_token")}
                         >
                           {copied === 'token' ? <Check size={12} /> : <Copy size={12} />} Copy
                         </button>
@@ -207,7 +208,7 @@ export function McpCard() {
                         <button
                           className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white"
                           onClick={() => void copy('config', clientConfig)}
-                          aria-label="Copy client config"
+                          aria-label={t("mcp-card.copy_client_config")}
                         >
                           {copied === 'config' ? <Check size={12} /> : <Copy size={12} />} Copy JSON
                         </button>

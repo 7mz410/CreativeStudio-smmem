@@ -39,6 +39,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 export interface ProfileUser {
   id: string
@@ -74,11 +75,11 @@ const API_SCOPE_OPTIONS = [
 ] as const
 
 const SLOT_OPTIONS = [
-  { id: 'text', label: 'Text', icon: Bot, hint: 'Magic Write, Assistant, Translate, Plan, Notes, Theme' },
-  { id: 'vision', label: 'Vision', icon: Eye, hint: 'Alt text, Magic Layers' },
-  { id: 'image', label: 'Image', icon: ImageIcon, hint: 'Image generation' },
-  { id: 'imageEdit', label: 'Image edit', icon: PenLine, hint: 'Magic Eraser / Enhance' },
-  { id: 'video', label: 'Video', icon: Clapperboard, hint: 'Text-to-video' },
+  { id: 'text', label: t("ai-config.text"), icon: Bot, hint: t("profile-panel.magic_write_assistant_translate_plan") },
+  { id: 'vision', label: t("ai-config.vision"), icon: Eye, hint: t("profile-panel.alt_text_magic_layers") },
+  { id: 'image', label: t("profile-panel.image"), icon: ImageIcon, hint: t("ai-config.image_generation") },
+  { id: 'imageEdit', label: t("profile-panel.image_edit"), icon: PenLine, hint: 'Magic Eraser / Enhance' },
+  { id: 'video', label: t("profile-panel.video"), icon: Clapperboard, hint: 'Text-to-video' },
 ] as const
 
 const EMPTY_FORM = {
@@ -109,11 +110,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         return
       }
       const data = (await res.json()) as { providers?: ProviderRow[]; error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not load providers.')
+      if (!res.ok) throw new Error(data.error ?? t("profile-panel.could_not_load_providers"))
       setProviders(data.providers ?? [])
       setLoadError(null)
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Could not load providers.')
+      setLoadError(err instanceof Error ? err.message : t("profile-panel.could_not_load_providers"))
       setProviders([])
     }
   }, [])
@@ -172,12 +173,12 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         body: JSON.stringify(body),
       })
       const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not save the provider.')
-      toast({ title: editing ? 'Provider updated' : 'Provider saved' })
+      if (!res.ok) throw new Error(data.error ?? t("profile-panel.could_not_save_the_provider"))
+      toast({ title: editing ? t("profile-panel.provider_updated") : t("profile-panel.provider_saved") })
       setFormOpen(false)
       await load()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not save the provider.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : t("profile-panel.could_not_save_the_provider"), variant: 'destructive' })
     } finally {
       setSaving(false)
     }
@@ -188,11 +189,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
     try {
       const res = await fetch(`/api/profile/ai-providers?id=${encodeURIComponent(p.id)}`, { method: 'DELETE' })
       const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not remove the provider.')
-      toast({ title: 'Provider removed' })
+      if (!res.ok) throw new Error(data.error ?? t("profile-panel.could_not_remove_the_provider"))
+      toast({ title: t("profile-panel.provider_removed") })
       await load()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not remove the provider.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : t("profile-panel.could_not_remove_the_provider"), variant: 'destructive' })
     }
   }
 
@@ -209,7 +210,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         ...r,
         [p.id]: res.ok && data.ok
           ? { ok: true, msg: `Connection ok — model answered “${(data.sample ?? 'ok').slice(0, 24)}”` }
-          : { ok: false, msg: data.error ?? 'Test failed.' },
+          : { ok: false, msg: data.error ?? t("profile-panel.test_failed") },
       }))
     } catch {
       setTestResult((r) => ({ ...r, [p.id]: { ok: false, msg: 'Test failed — network error.' } }))
@@ -259,14 +260,14 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         body: JSON.stringify({ label: keyLabel, scopes: keyScopes }),
       })
       const data = (await res.json()) as { key?: string; error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not create the key.')
+      if (!res.ok) throw new Error(data.error ?? t("profile-panel.could_not_create_the_key"))
       setFreshKey(data.key ?? null)
       setKeyLabel('')
       setKeyScopes(['designs:read'])
       setKeyFormOpen(false)
       await loadKeys()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not create the key.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : t("profile-panel.could_not_create_the_key"), variant: 'destructive' })
     } finally {
       setKeySaving(false)
     }
@@ -277,11 +278,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
     try {
       const res = await fetch(`/api/keys/${encodeURIComponent(k.id)}`, { method: 'DELETE' })
       const data = (await res.json()) as { error?: string }
-      if (!res.ok) throw new Error(data.error ?? 'Could not revoke the key.')
-      toast({ title: 'Key revoked' })
+      if (!res.ok) throw new Error(data.error ?? t("profile-panel.could_not_revoke_the_key"))
+      toast({ title: t("profile-panel.key_revoked") })
       await loadKeys()
     } catch (err) {
-      toast({ title: err instanceof Error ? err.message : 'Could not revoke the key.', variant: 'destructive' })
+      toast({ title: err instanceof Error ? err.message : t("profile-panel.could_not_revoke_the_key"), variant: 'destructive' })
     }
   }
 
@@ -303,7 +304,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#16181D] border-white/10 text-white">
         <DialogHeader>
-          <DialogTitle>Your profile</DialogTitle>
+          <DialogTitle>{t("profile-panel.your_profile")}</DialogTitle>
           <DialogDescription>Your account and your own AI provider keys (used before this instance&apos;s providers).</DialogDescription>
         </DialogHeader>
 
@@ -336,7 +337,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
-            Bring your own key: providers you save here answer the AI features <span className="text-white/75 font-medium">before</span> the
+            Bring your own key: providers you save here answer the AI features <span className="text-white/75 font-medium">{t("profile-panel.before")}</span> the
             instance-wide ones — your work never spends the operator&apos;s quota. Keys stay on the server and are never shown back.
           </p>
 
@@ -364,13 +365,13 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Test connection" disabled={testingId === p.id} onClick={() => void test(p)}>
+                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title={t("profile-panel.test_connection")} disabled={testingId === p.id} onClick={() => void test(p)}>
                         {testingId === p.id ? <Loader2 size={14} className="animate-spin" /> : <PlugZap size={14} />}
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title="Edit" onClick={() => openEdit(p)}>
+                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-white" title={t("profile-panel.edit")} onClick={() => openEdit(p)}>
                         <Pencil size={14} />
                       </Button>
-                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-red-300" title="Remove" onClick={() => void remove(p)}>
+                      <Button size="sm" variant="ghost" className="h-8 w-8 p-0 text-white/70 hover:text-red-300" title={t("profile-panel.remove")} onClick={() => void remove(p)}>
                         <Trash2 size={14} />
                       </Button>
                     </div>
@@ -403,10 +404,10 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
             <div className="mt-3 rounded-lg border border-white/10 bg-[#0F1115] p-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Label</label>
+                  <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("ai-config.label")}</label>
                   <Input
                     className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
-                    placeholder="My OpenAI key"
+                    placeholder={t("profile-panel.my_openai_key")}
                     value={form.label}
                     maxLength={60}
                     onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))}
@@ -433,7 +434,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Capability slots</label>
+                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("profile-panel.capability_slots")}</label>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {SLOT_OPTIONS.map((o) => {
                     const active = form.slots.includes(o.id)
@@ -466,7 +467,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                       </label>
                       <Input
                         className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px] font-mono"
-                        placeholder="provider default"
+                        placeholder={t("ai-config.provider_default")}
                         maxLength={120}
                         value={form.models[slot] ?? ''}
                         onChange={(e) => setForm((f) => ({ ...f, models: { ...f.models, [slot]: e.target.value } }))}
@@ -477,10 +478,10 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               )}
               <div className="flex items-center justify-end gap-2 pt-1">
                 <Button size="sm" variant="ghost" className="h-8 text-white/70" onClick={() => setFormOpen(false)}>
-                  Cancel
+                  {t("profile-panel.cancel")}
                 </Button>
                 <Button size="sm" className="btn-cv h-8 gap-1.5" disabled={saving || !form.label.trim() || !form.baseUrl.trim() || (!editing && !form.apiKey)} onClick={() => void save()}>
-                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {editing ? 'Save changes' : 'Save provider'}
+                  {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} {editing ? t("profile-panel.save_changes") : t("profile-panel.save_provider")}
                 </Button>
               </div>
             </div>
@@ -512,11 +513,11 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
           {/* the raw key, shown exactly once */}
           {freshKey && (
             <div className="mb-3 rounded-lg border border-[#00C4CC]/30 bg-[#00C4CC]/10 p-3">
-              <div className="text-[12px] text-[#8fe8ef] font-semibold mb-1.5">Copy this key now — it will not be shown again.</div>
+              <div className="text-[12px] text-[#8fe8ef] font-semibold mb-1.5">{t("profile-panel.copy_this_key_now_it")}</div>
               <div className="flex items-center gap-2">
                 <code className="flex-1 min-w-0 break-all font-mono text-[12px] text-white/90 bg-black/30 rounded px-2 py-1.5">{freshKey}</code>
                 <Button size="sm" className="btn-cv h-8 px-3 gap-1.5 shrink-0" onClick={() => void copyFreshKey()}>
-                  {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+                  {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? t("profile-panel.copied") : t("profile-panel.copy")}
                 </Button>
               </div>
             </div>
@@ -525,7 +526,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
           {keyFormOpen && (
             <div className="mb-3 rounded-lg border border-white/10 bg-[#0F1115] p-4 space-y-3" data-testid="api-key-form">
               <div>
-                <label htmlFor="api-key-label" className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Label</label>
+                <label htmlFor="api-key-label" className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("ai-config.label")}</label>
                 <Input
                   id="api-key-label"
                   className="mt-1 bg-white/[0.05] border-white/10 text-white placeholder:text-white/30 h-9 text-[13px]"
@@ -536,7 +537,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 />
               </div>
               <div>
-                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">Scopes</label>
+                <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("profile-panel.scopes")}</label>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {API_SCOPE_OPTIONS.map((o) => {
                     const active = keyScopes.includes(o.id)
@@ -561,7 +562,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               </div>
               <div className="flex items-center justify-end gap-2 pt-1">
                 <Button size="sm" variant="ghost" className="h-8 text-white/70" onClick={() => setKeyFormOpen(false)}>
-                  Cancel
+                  {t("profile-panel.cancel")}
                 </Button>
                 <Button size="sm" className="btn-cv h-8 gap-1.5" disabled={keySaving || !keyLabel.trim() || keyScopes.length === 0} onClick={() => void createKey()}>
                   {keySaving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Create key
@@ -601,7 +602,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                           size="sm"
                           variant="ghost"
                           className="h-8 w-8 p-0 text-white/70 hover:text-red-300 shrink-0"
-                          title="Revoke key"
+                          title={t("profile-panel.revoke_key")}
                           aria-label={`Revoke API key ${k.label}`}
                           onClick={() => void revokeKey(k)}
                         >

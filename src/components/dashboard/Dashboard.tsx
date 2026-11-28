@@ -95,6 +95,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { toast } from '@/hooks/use-toast'
 import { useIsMobile } from '@/hooks/use-mobile'
+import { t } from "@/lib/i18n";
 
 const CATEGORY_ICONS: Record<string, typeof Presentation> = {
   social: Instagram,
@@ -237,7 +238,7 @@ export function Dashboard() {
       setCsvText('')
       await refresh()
     } catch {
-      toast({ title: 'Bulk fill failed — try fewer rows', variant: 'destructive' })
+      toast({ title: t("dashboard.bulk_fill_failed_try_fewer"), variant: 'destructive' })
     } finally {
       setCsvBusy(false)
     }
@@ -274,7 +275,7 @@ export function Dashboard() {
       await Promise.all([refresh(), refreshTrash()])
       toast({ title: `“${name}” restored` })
     } catch {
-      toast({ title: 'Could not restore', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_restore"), variant: 'destructive' })
     }
   }
 
@@ -284,23 +285,23 @@ export function Dashboard() {
       await refreshTrash()
       toast({ title: `“${name}” deleted forever` })
     } catch {
-      toast({ title: 'Could not delete', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_delete"), variant: 'destructive' })
     }
   }
 
   const filteredTemplates = useMemo<TemplateRecord[]>(
     () =>
-      TEMPLATES.map((t) => ({
-        id: t.slug,
-        slug: t.slug,
-        name: t.name,
-        category: t.category,
-        width: t.width,
-        height: t.height,
-        accent: t.accent,
-        pages: t.pages,
-        ...(t.fields ? { fields: t.fields } : {}),
-      })).filter((t) => category === 'all' || t.category === category),
+      TEMPLATES.map((tpl) => ({
+        id: tpl.slug,
+        slug: tpl.slug,
+        name: tpl.name,
+        category: tpl.category,
+        width: tpl.width,
+        height: tpl.height,
+        accent: tpl.accent,
+        pages: tpl.pages,
+        ...(tpl.fields ? { fields: tpl.fields } : {}),
+      })).filter((tpl) => category === 'all' || tpl.category === category),
     [category]
   )
 
@@ -323,7 +324,7 @@ export function Dashboard() {
     setCreating(true)
     try {
       const record = await createDesign({
-        name: name ?? 'Untitled design',
+        name: name ?? t("dashboard.untitled_design"),
         width: w,
         height: h,
         pages: newBlankPages(),
@@ -338,20 +339,20 @@ export function Dashboard() {
     }
   }
 
-  const startFromTemplate = async (t: TemplateRecord) => {
+  const startFromTemplate = async (tpl: TemplateRecord) => {
     setCreating(true)
     try {
       // v0.17 (Wave 2): smart templates open with their EXAMPLE values —
       // raw {{markers}} never reach the canvas from the dashboard (the
       // editor panel offers the guided fill dialog, CSV does bulk).
-      const exampleValues = Object.fromEntries((t.fields ?? []).map((f) => [f.key, f.example]))
-      const pages = t.fields?.length ? fillTemplateFields(t.pages, exampleValues) : t.pages
+      const exampleValues = Object.fromEntries((tpl.fields ?? []).map((f) => [f.key, f.example]))
+      const pages = tpl.fields?.length ? fillTemplateFields(tpl.pages, exampleValues) : tpl.pages
       const record = await createDesign({
-        name: t.name,
-        width: t.width,
-        height: t.height,
+        name: tpl.name,
+        width: tpl.width,
+        height: tpl.height,
         pages,
-        source: `template:${t.slug}`,
+        source: `template:${tpl.slug}`,
         folderId: activeFolder,
       })
       openEditor(record)
@@ -371,7 +372,7 @@ export function Dashboard() {
       openEditor(record)
       loadEditorDesign(record)
     } catch {
-      toast({ title: 'Could not open design', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_open_design"), variant: 'destructive' })
     }
   }
 
@@ -383,9 +384,9 @@ export function Dashboard() {
         d.folderId && (folders ?? []).some((f) => f.id === d.folderId) ? d.folderId : null
       await duplicateDesign(d.id, mineFolder)
       await Promise.all([refresh(), refreshFolders()])
-      toast({ title: 'Design duplicated' })
+      toast({ title: t("dashboard.design_duplicated") })
     } catch {
-      toast({ title: 'Could not duplicate', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_duplicate"), variant: 'destructive' })
     }
   }
 
@@ -394,9 +395,9 @@ export function Dashboard() {
     try {
       await deleteDesign(id)
       await refresh()
-      toast({ title: 'Design deleted' })
+      toast({ title: t("dashboard.design_deleted") })
     } catch {
-      toast({ title: 'Could not delete', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_delete"), variant: 'destructive' })
     }
   }
 
@@ -409,7 +410,7 @@ export function Dashboard() {
       await renameDesign(target.id, renameValue.trim())
       await refresh()
     } catch {
-      toast({ title: 'Could not rename', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_rename"), variant: 'destructive' })
     }
   }
 
@@ -438,7 +439,7 @@ export function Dashboard() {
       } else {
         await renameFolder(dialog.id, name)
         await refreshFolders()
-        toast({ title: 'Folder renamed' })
+        toast({ title: t("dashboard.folder_renamed") })
       }
     } catch (error) {
       apiErrorToast(error, 'Could not save the folder')
@@ -456,7 +457,7 @@ export function Dashboard() {
       await Promise.all([refreshFolders(), refresh()])
       toast({ title: `Folder “${name}” deleted — its designs are in All designs` })
     } catch {
-      toast({ title: 'Could not delete the folder', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_delete_the_folder"), variant: 'destructive' })
     }
   }
 
@@ -477,21 +478,21 @@ export function Dashboard() {
   return (
     <div className="min-h-screen flex bg-[#1F142E] text-[#EDEEF2]">
       {/* ── Canva-style left rail (desktop) ── */}
-      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229] border-r border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label="Primary">
+      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229] border-r border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label={t("dashboard.primary")}>
         <button
           onClick={() => setCustomOpen(true)}
           className="h-9 w-9 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg shadow-[#7630D7]/40 transition-colors"
-          aria-label="Create a design"
-          title="Create a design"
+          aria-label={t("dashboard.create_a_design")}
+          title={t("dashboard.create_a_design")}
         >
           <Plus size={20} />
         </button>
         <div className="h-3" />
         {[
-          { label: 'Home', icon: LayoutGrid, active: true },
-          { label: 'Templates', icon: LayoutTemplate, target: 'templates' },
-          { label: 'Projects', icon: FolderOpen, target: 'recents' },
-          { label: 'Brand', icon: BookMarked, target: 'brand' },
+          { label: t("dashboard.home"), icon: LayoutGrid, active: true },
+          { label: t("landing.templates"), icon: LayoutTemplate, target: 'templates' },
+          { label: t("dashboard.projects"), icon: FolderOpen, target: 'recents' },
+          { label: t("dashboard.brand"), icon: BookMarked, target: 'brand' },
         ].map((item) => (
           <button
             key={item.label}
@@ -512,8 +513,8 @@ export function Dashboard() {
             <a
               href="/admin"
               className="w-9 h-9 rounded-full text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-              aria-label="Admin console"
-              title="Admin console"
+              aria-label={t("admin-shell.admin_console")}
+              title={t("admin-shell.admin_console")}
             >
               <Shield size={18} />
             </a>
@@ -523,16 +524,16 @@ export function Dashboard() {
             target="_blank"
             rel="noreferrer"
             className="w-9 h-9 rounded-full text-white/50 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors"
-            aria-label="GitHub repository"
-            title="GitHub repository"
+            aria-label={t("dashboard.github_repository")}
+            title={t("dashboard.github_repository")}
           >
             <Github size={18} />
           </a>
           <button
             onClick={goLanding}
             className="h-9 w-9 rounded-full cv-topbar-gradient text-white text-[13px] font-bold flex items-center justify-center"
-            aria-label="About Canvix"
-            title="About Canvix"
+            aria-label={t("dashboard.about_canvix")}
+            title={t("dashboard.about_canvix")}
           >
             C
           </button>
@@ -543,7 +544,7 @@ export function Dashboard() {
       {/* ── Header ── */}
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#1F142E]/90 backdrop-blur-lg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center gap-3">
-          <button onClick={goLanding} aria-label="Canvix home" className="shrink-0 md:hidden">
+          <button onClick={goLanding} aria-label={t("landing.canvix_home")} className="shrink-0 md:hidden">
             <Logo size={26} />
           </button>
           <div className="relative flex-1 max-w-md">
@@ -551,9 +552,9 @@ export function Dashboard() {
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search your designs"
+              placeholder={t("dashboard.search_your_designs")}
               className="pl-10 h-10 rounded-full bg-white/[0.06] border-white/10 text-white placeholder:text-white/35 focus-visible:ring-[#7630D7]/50 focus-visible:border-[#7630D7]/60"
-              aria-label="Search designs"
+              aria-label={t("dashboard.search_designs")}
             />
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -562,14 +563,14 @@ export function Dashboard() {
               className="btn-cv rounded-full px-4 gap-1.5 h-10"
               onClick={() => setCustomOpen(true)}
             >
-              <Plus size={16} /> <span className="hidden sm:inline">Custom size</span>
+              <Plus size={16} /> <span className="hidden sm:inline">{t("dashboard.custom_size")}</span>
             </Button>
             {/* ── account area (v0.9: real accounts, free forever) ── */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   className="h-10 w-10 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-[13px] font-extrabold flex items-center justify-center shrink-0 hover:brightness-110 transition-all"
-                  aria-label="Account menu"
+                  aria-label={t("dashboard.account_menu")}
                   title={user ? `Signed in as ${user.username}` : 'Sign in — free forever'}
                   // v0.26 perf: warm the profile dialog's two API calls the
                   // moment the user shows intent (menu open) — the dialog
@@ -590,12 +591,12 @@ export function Dashboard() {
                   {user ? (
                     <>
                       <div className="text-[13px] font-semibold text-[#00C4CC]">@{user.username}</div>
-                      <div className="text-[11px] text-white/45">Your designs are private to your account</div>
+                      <div className="text-[11px] text-white/45">{t("dashboard.your_designs_are_private_to")}</div>
                     </>
                   ) : (
                     <>
-                      <div className="text-[13px] font-semibold">You are browsing anonymously</div>
-                      <div className="text-[11px] text-white/45">Free account — keep your designs yours</div>
+                      <div className="text-[13px] font-semibold">{t("dashboard.you_are_browsing_anonymously")}</div>
+                      <div className="text-[11px] text-white/45">{t("dashboard.free_account_keep_your_designs")}</div>
                     </>
                   )}
                 </div>
@@ -612,7 +613,7 @@ export function Dashboard() {
                             await refresh()
                             toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
                           } catch {
-                            toast({ title: 'Could not adopt designs', variant: 'destructive' })
+                            toast({ title: t("dashboard.could_not_adopt_designs"), variant: 'destructive' })
                           } finally {
                             setAdopting(false)
                           }
@@ -638,7 +639,7 @@ export function Dashboard() {
                             await Promise.all([refreshAuth(), refresh()])
                             toast({ title: `${adopted} design${adopted === 1 ? '' : 's'} moved into your account` })
                           } catch {
-                            toast({ title: 'Could not adopt designs', variant: 'destructive' })
+                            toast({ title: t("dashboard.could_not_adopt_designs"), variant: 'destructive' })
                           } finally {
                             setAdopting(false)
                           }
@@ -691,15 +692,15 @@ export function Dashboard() {
         {/* ── Hero — canva “What will you design today?” ── */}
         <section className="pt-8 pb-2">
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">
-            What will you <span className="text-brand-gradient">design</span> today?
+            What will you <span className="text-brand-gradient">{t("dashboard.design")}</span> today?
           </h1>
-          <p className="mt-2 text-center text-sm text-white/50">Free, open-source, and yours forever.</p>
+          <p className="mt-2 text-center text-sm text-white/50">{t("dashboard.free_open_source_and_yours")}</p>
         </section>
 
         {/* ── Start a new design ── */}
         <section className="pt-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">Start a new design</h2>
+            <h2 className="text-xl font-bold">{t("dashboard.start_a_new_design")}</h2>
           </div>
           <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-3">
             {PRESET_SIZES.map((preset, i) => {
@@ -724,13 +725,13 @@ export function Dashboard() {
               onClick={() => { setSizesOpen(true); setSizeQuery('') }}
               disabled={creating}
               className="group flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/20 bg-transparent p-4 hover:border-[#7630D7]/60 hover:bg-[#1C1E28] transition-all disabled:opacity-50"
-              aria-label="Browse all design sizes"
+              aria-label={t("dashboard.browse_all_design_sizes")}
             >
               <span className="h-10 w-10 rounded-xl bg-brand-gradient-soft text-[#A78BFA] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Maximize size={19} />
               </span>
-              <span className="text-[13px] font-semibold text-center leading-tight">More sizes</span>
-              <span className="text-[11px] text-white/40">60+ presets</span>
+              <span className="text-[13px] font-semibold text-center leading-tight">{t("dashboard.more_sizes")}</span>
+              <span className="text-[11px] text-white/40">{t("dashboard.60_presets")}</span>
             </button>
           </div>
         </section>
@@ -738,7 +739,7 @@ export function Dashboard() {
         {/* ── Templates ── */}
         <section id="cv-templates" className="pt-12 scroll-mt-20">
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <h2 className="text-xl font-bold">Templates</h2>
+            <h2 className="text-xl font-bold">{t("landing.templates")}</h2>
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={() => setCategory('all')}
@@ -771,30 +772,30 @@ export function Dashboard() {
             </div>
           </div>
           <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {filteredTemplates.map((t) => (
-              <LazyCard key={t.slug}>
+            {filteredTemplates.map((tpl) => (
+              <LazyCard key={tpl.slug}>
                 <button
-                  onClick={() => startFromTemplate(t)}
+                  onClick={() => startFromTemplate(tpl)}
                   disabled={creating}
                   className="group text-left w-full"
-                  aria-label={`Open template ${t.name}`}
+                  aria-label={`Open template ${tpl.name}`}
                 >
                   <div
                     className="relative rounded-xl overflow-hidden border border-white/10 shadow-lg shadow-black/30 group-hover:shadow-xl group-hover:-translate-y-0.5 transition-all bg-[#0F1015]"
-                    style={{ aspectRatio: `${t.width} / ${t.height}` }}
+                    style={{ aspectRatio: `${tpl.width} / ${tpl.height}` }}
                   >
-                    <DesignPreview page={t.pages[0]} width={t.width} height={t.height} />
+                    <DesignPreview page={tpl.pages[0]} width={tpl.width} height={tpl.height} />
                     <div className="absolute inset-0 bg-[#7630D7]/0 group-hover:bg-[#7630D7]/15 transition-colors" />
                     <span className="absolute top-2 right-2 h-6 w-6 rounded-full bg-[#7630D7] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <Plus size={14} />
                     </span>
                     {/* v0.17 (Wave 2): smart templates offer CSV bulk fill */}
-                    {t.fields?.length ? (
+                    {tpl.fields?.length ? (
                       <span
                         role="button"
                         tabIndex={0}
-                        onClick={(e) => { e.stopPropagation(); setCsvTarget(t); setCsvText('') }}
-                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); setCsvTarget(t); setCsvText('') } }}
+                        onClick={(e) => { e.stopPropagation(); setCsvTarget(tpl); setCsvText('') }}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); setCsvTarget(tpl); setCsvText('') } }}
                         className="absolute top-2 left-2 h-7 px-2 rounded-full bg-[#02C0CC] text-[#083344] text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                         title="Bulk-fill with CSV"
                       >
@@ -802,8 +803,8 @@ export function Dashboard() {
                       </span>
                     ) : null}
                   </div>
-                  <div className="mt-2 text-sm font-medium truncate text-white/85 group-hover:text-[#A78BFA] transition-colors">{t.name}</div>
-                  <div className="text-xs text-white/40">{t.width} × {t.height}</div>
+                  <div className="mt-2 text-sm font-medium truncate text-white/85 group-hover:text-[#A78BFA] transition-colors">{tpl.name}</div>
+                  <div className="text-xs text-white/40">{tpl.width} × {tpl.height}</div>
                 </button>
               </LazyCard>
             ))}
@@ -812,7 +813,7 @@ export function Dashboard() {
 
         {/* ── Brand kit ── */}
         <section id="cv-brand" className="pt-12 scroll-mt-20">
-          <h2 className="text-xl font-bold">Brand kit</h2>
+          <h2 className="text-xl font-bold">{t("dashboard.brand_kit")}</h2>
           <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
             <div className="flex gap-2">
               {(['#7630D7', '#02C0CC', '#FF5C8A', '#1F142E', '#FFD166'] as const).map((c) => (
@@ -821,7 +822,7 @@ export function Dashboard() {
             </div>
             <div className="flex-1 text-center sm:text-left">
               <div className="text-sm font-semibold">Set your brand colors &amp; fonts in the editor</div>
-              <div className="text-xs text-white/40 mt-0.5">Open any design → Brand tab. Saved locally, applied anywhere.</div>
+              <div className="text-xs text-white/40 mt-0.5">{t("dashboard.open_any_design_brand_tab")}</div>
             </div>
             <Button
               variant="outline"
@@ -829,10 +830,10 @@ export function Dashboard() {
               onClick={() => {
                 const first = filteredDesigns[0] ?? null
                 if (first) void openDesign(first.id)
-                else toast({ title: 'Open a design first, then click the Brand tab' })
+                else toast({ title: t("dashboard.open_a_design_first_then") })
               }}
             >
-              Open editor
+              {t("dashboard.open_editor")}
             </Button>
           </div>
         </section>
@@ -845,10 +846,10 @@ export function Dashboard() {
           <section className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 flex items-start gap-3">
             <AlertTriangle className="size-5 text-amber-300 shrink-0 mt-0.5" />
             <div className="text-sm">
-              <p className="font-semibold text-amber-200">Database needs attention</p>
+              <p className="font-semibold text-amber-200">{t("dashboard.database_needs_attention")}</p>
               <p className="text-white/70 mt-1">
-                Designs and templates can’t be saved until the database is set up on this host.
-                Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">npm run db:setup</code> in the project
+                {t("dashboard.designs_and_templates_can_t")}
+                Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">{t("dashboard.npm_run_db_setup")}</code> in the project
                 (migrations + template seed), then reload. Full diagnosis:{' '}
                 <a href="/api/health" target="_blank" rel="noreferrer" className="underline text-amber-200 hover:text-amber-100">
                   /api/health
@@ -863,11 +864,11 @@ export function Dashboard() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <h2 className="text-xl font-bold">
               {activeFolder
-                ? (folders ?? []).find((f) => f.id === activeFolder)?.name ?? 'Folder'
-                : 'Recent designs'}
+                ? (folders ?? []).find((f) => f.id === activeFolder)?.name ?? t("dashboard.folder")
+                : t("dashboard.recent_designs")}
             </h2>
             {/* v0.4: canva-style sort control */}
-            <div className="flex items-center gap-1 rounded-full border border-white/10 p-0.5" role="group" aria-label="Sort designs">
+            <div className="flex items-center gap-1 rounded-full border border-white/10 p-0.5" role="group" aria-label={t("dashboard.sort_designs")}>
               {(['recent', 'name'] as const).map((mode) => (
                 <button
                   key={mode}
@@ -878,14 +879,14 @@ export function Dashboard() {
                   )}
                   aria-pressed={sort === mode}
                 >
-                  {mode === 'recent' ? 'Recent' : 'Name'}
+                  {mode === 'recent' ? t("dashboard.recent") : t("dashboard.name")}
                 </button>
               ))}
             </div>
           </div>
 
           {/* v0.14 (D6): folder chips — All designs + the caller's folders. */}
-          <div className="mt-3 flex items-center gap-2 flex-wrap" role="group" aria-label="Design folders">
+          <div className="mt-3 flex items-center gap-2 flex-wrap" role="group" aria-label={t("dashboard.design_folders")}>
             <button
               onClick={() => setActiveFolder(null)}
               className={cn(
@@ -942,7 +943,7 @@ export function Dashboard() {
             <button
               onClick={openCreateFolder}
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium border border-dashed border-white/20 text-white/50 hover:border-white/40 hover:text-white transition-colors"
-              aria-label="New folder"
+              aria-label={t("dashboard.new_folder")}
             >
               <FolderPlus size={14} /> New folder
             </button>
@@ -962,11 +963,11 @@ export function Dashboard() {
               <div className="mx-auto h-14 w-14 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA]">
                 {activeFolder ? <Folder size={24} /> : <Plus size={24} />}
               </div>
-              <p className="mt-4 font-semibold">{activeFolder ? 'This folder is empty' : 'No designs yet'}</p>
+              <p className="mt-4 font-semibold">{activeFolder ? t("dashboard.this_folder_is_empty") : t("dashboard.no_designs_yet")}</p>
               <p className="mt-1 text-sm text-white/45">
                 {activeFolder
                   ? 'Open a design’s ⋯ menu and “Move to folder”, or create something new — it lands here.'
-                  : 'Pick a preset or template above to get started.'}
+                  : t("dashboard.pick_a_preset_or_template")}
               </p>
             </div>
           ) : (
@@ -1010,7 +1011,7 @@ export function Dashboard() {
                                 await refresh()
                                 toast({ title: `“${d.name}” moved into your account` })
                               } else {
-                                toast({ title: r.error ?? 'Could not save this design', variant: 'destructive' })
+                                toast({ title: r.error ?? t("dashboard.could_not_save_this_design"), variant: 'destructive' })
                               }
                             }}
                           >
@@ -1075,7 +1076,7 @@ export function Dashboard() {
                 className="rounded-full px-6 gap-2 border-white/15 text-white/80 hover:bg-white/10 hover:text-white"
                 onClick={() => void loadMore()}
               >
-                Load more designs
+                {t("dashboard.load_more_designs")}
               </Button>
             </div>
           )}
@@ -1089,7 +1090,7 @@ export function Dashboard() {
             aria-controls="trash-list"
           >
             <ChevronDown size={18} className={cn('text-white/50 transition-transform', trashOpen ? '' : '-rotate-90')} />
-            <h2 className="text-xl font-bold group-hover:text-[#A78BFA] transition-colors">Trash</h2>
+            <h2 className="text-xl font-bold group-hover:text-[#A78BFA] transition-colors">{t("dashboard.trash")}</h2>
             {trash !== null && (
               <span className="text-xs text-white/40 font-medium">· {trash.length} item{trash.length === 1 ? '' : 's'}</span>
             )}
@@ -1140,7 +1141,7 @@ export function Dashboard() {
                             className="h-7 w-7 rounded-lg text-white/60 hover:bg-white/10 hover:text-white"
                             onClick={() => void doRestore(d.id, d.name)}
                             aria-label={`Restore ${d.name}`}
-                            title="Restore"
+                            title={t("dashboard.restore")}
                           >
                             <RotateCcw size={14} />
                           </Button>
@@ -1150,7 +1151,7 @@ export function Dashboard() {
                             className="h-7 w-7 rounded-lg text-white/60 hover:bg-red-500/15 hover:text-red-400"
                             onClick={() => void doDeleteForever(d.id, d.name)}
                             aria-label={`Delete ${d.name} forever`}
-                            title="Delete forever"
+                            title={t("dashboard.delete_forever")}
                           >
                             <Trash2 size={14} />
                           </Button>
@@ -1188,8 +1189,8 @@ export function Dashboard() {
       <button
         onClick={() => setHelpOpen(true)}
         className="fixed bottom-5 right-5 z-50 h-12 w-12 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-xl shadow-[#7630D7]/40 transition-colors"
-        aria-label="Get help"
-        title="Get help"
+        aria-label={t("dashboard.get_help")}
+        title={t("dashboard.get_help")}
       >
         <CircleHelp size={22} />
       </button>
@@ -1201,11 +1202,11 @@ export function Dashboard() {
             <DialogTitle className="flex items-center gap-2">
               <CircleHelp size={18} className="text-[#02C0CC]" /> Help &amp; shortcuts
             </DialogTitle>
-            <DialogDescription className="text-white/55">Everything you need to design faster.</DialogDescription>
+            <DialogDescription className="text-white/55">{t("dashboard.everything_you_need_to_design")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 max-h-[60vh] overflow-y-auto cv-scroll-dark">
             <div>
-              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Editor shortcuts</div>
+              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">{t("dashboard.editor_shortcuts")}</div>
               <div className="space-y-1.5">
                 {[
                   ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
@@ -1231,15 +1232,15 @@ export function Dashboard() {
               </div>
             </div>
             <div>
-              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">Where things live</div>
+              <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">{t("dashboard.where_things_live")}</div>
               <ul className="text-[12px] text-white/70 space-y-1.5 leading-relaxed">
-                <li>· <b className="text-white/90">Templates / Elements / Text</b> — left rail in the editor</li>
-                <li>· <b className="text-white/90">Brand</b> — colors, palettes, fonts &amp; logos (saved locally)</li>
-                <li>· <b className="text-white/90">Apps</b> — charts, QR codes, icons, palettes &amp; placeholder text</li>
-                <li>· <b className="text-white/90">Uploads</b> — drop images onto the canvas anytime</li>
-                <li>· <b className="text-white/90">Layers</b> — rename (double-click), reorder, lock &amp; hide</li>
-                <li>· <b className="text-white/90">File menu</b> — rulers, version history &amp; downloads</li>
-                <li>· <b className="text-white/90">Crop</b> — select an image → Crop button or right-click</li>
+                <li>· <b className="text-white/90">Templates / Elements / Text</b> {t("dashboard.left_rail_in_the_editor")}</li>
+                <li>· <b className="text-white/90">{t("dashboard.brand")}</b> — colors, palettes, fonts &amp; logos (saved locally)</li>
+                <li>· <b className="text-white/90">{t("dashboard.apps")}</b> — charts, QR codes, icons, palettes &amp; placeholder text</li>
+                <li>· <b className="text-white/90">{t("dashboard.uploads")}</b> {t("dashboard.drop_images_onto_the_canvas")}</li>
+                <li>· <b className="text-white/90">{t("dashboard.layers")}</b> — rename (double-click), reorder, lock &amp; hide</li>
+                <li>· <b className="text-white/90">{t("dashboard.file_menu")}</b> — rulers, version history &amp; downloads</li>
+                <li>· <b className="text-white/90">{t("dashboard.crop")}</b> {t("dashboard.select_an_image_crop_button")}</li>
               </ul>
             </div>
             <a
@@ -1258,8 +1259,8 @@ export function Dashboard() {
       <Dialog open={customOpen} onOpenChange={setCustomOpen}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>Create a custom design</DialogTitle>
-            <DialogDescription className="text-white/55">Pick any pixel size — you can resize later.</DialogDescription>
+            <DialogTitle>{t("dashboard.create_a_custom_design")}</DialogTitle>
+            <DialogDescription className="text-white/55">{t("dashboard.pick_any_pixel_size_you")}</DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -1272,7 +1273,7 @@ export function Dashboard() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setCustomOpen(false)}>Cancel</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setCustomOpen(false)}>{t("profile-panel.cancel")}</Button>
             <Button
               className="btn-cv"
               onClick={() => {
@@ -1286,7 +1287,7 @@ export function Dashboard() {
                 void startBlank(w, h)
               }}
             >
-              Create
+              {t("dashboard.create")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1296,11 +1297,11 @@ export function Dashboard() {
       <Dialog open={sizesOpen} onOpenChange={setSizesOpen}>
         <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>All design sizes</DialogTitle>
+            <DialogTitle>{t("dashboard.all_design_sizes")}</DialogTitle>
             <DialogDescription className="text-white/55">
               {PRESET_GROUPS.reduce((n, g) => n + g.presets.length, 0)} presets across five categories — or{' '}
               <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
-                create a custom size
+                {t("dashboard.create_a_custom_size")}
               </button>
               .
             </DialogDescription>
@@ -1311,8 +1312,8 @@ export function Dashboard() {
               value={sizeQuery}
               onChange={(e) => setSizeQuery(e.target.value)}
               className="bg-transparent outline-none text-sm text-white w-full placeholder:text-white/35"
-              placeholder="Search sizes — try “story”, “A4”, “logo”…"
-              aria-label="Search design sizes"
+              placeholder={t("dashboard.search_sizes_try_story_a4")}
+              aria-label={t("dashboard.search_design_sizes")}
             />
           </div>
           <div className="max-h-[52vh] overflow-y-auto cv-scroll pr-1 -mr-1">
@@ -1352,7 +1353,7 @@ export function Dashboard() {
               <p className="text-center text-sm text-white/40 py-6">
                 No size matches “{sizeQuery}” —{' '}
                 <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
-                  create a custom size
+                  {t("dashboard.create_a_custom_size")}
                 </button>
               </p>
             )}
@@ -1375,7 +1376,7 @@ export function Dashboard() {
           {csvTarget?.fields?.length ? (
             <>
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-                <div className="text-[11px] font-bold text-white/45 uppercase tracking-wide mb-1.5">Expected columns</div>
+                <div className="text-[11px] font-bold text-white/45 uppercase tracking-wide mb-1.5">{t("dashboard.expected_columns")}</div>
                 <div className="flex gap-1.5 flex-wrap">
                   {csvTarget.fields.map((f) => (
                     <code key={f.key} className="text-[11px] px-2 py-0.5 rounded-md bg-[#02C0CC]/10 border border-[#02C0CC]/25 text-[#7DE9E1]">{f.key}</code>
@@ -1428,7 +1429,7 @@ export function Dashboard() {
 
           <DialogFooter>
             <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setCsvTarget(null)}>
-              Cancel
+              {t("profile-panel.cancel")}
             </Button>
             <Button className="btn-cv" disabled={!csvParsed?.rows.length || csvBusy} onClick={() => void generateCsvDesigns()}>
               {csvBusy ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
@@ -1442,12 +1443,12 @@ export function Dashboard() {
       <Dialog open={!!renameTarget} onOpenChange={(open) => !open && setRenameTarget(null)}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>Rename design</DialogTitle>
+            <DialogTitle>{t("dashboard.rename_design")}</DialogTitle>
           </DialogHeader>
           <Input value={renameValue} onChange={(e) => setRenameValue(e.target.value)} autoFocus onKeyDown={(e) => e.key === 'Enter' && doRename()} className="bg-white/[0.06] border-white/10 text-white" />
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setRenameTarget(null)}>Cancel</Button>
-            <Button className="btn-cv" onClick={doRename}>Save</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setRenameTarget(null)}>{t("profile-panel.cancel")}</Button>
+            <Button className="btn-cv" onClick={doRename}>{t("dashboard.save")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1462,8 +1463,8 @@ export function Dashboard() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-            <Button variant="destructive" onClick={() => deleteTarget && doDelete(deleteTarget)}>Move to Trash</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setDeleteTarget(null)}>{t("profile-panel.cancel")}</Button>
+            <Button variant="destructive" onClick={() => deleteTarget && doDelete(deleteTarget)}>{t("dashboard.move_to_trash")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1472,7 +1473,7 @@ export function Dashboard() {
       <Dialog open={!!folderDialog} onOpenChange={(open) => !open && setFolderDialog(null)}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>{folderDialog?.mode === 'rename' ? 'Rename folder' : 'New folder'}</DialogTitle>
+            <DialogTitle>{folderDialog?.mode === 'rename' ? t("dashboard.rename_folder") : t("dashboard.new_folder")}</DialogTitle>
             {folderDialog?.mode === 'create' && (
               <DialogDescription className="text-white/55">
                 Folders organize your designs — deleting one never deletes the designs inside.
@@ -1484,15 +1485,15 @@ export function Dashboard() {
             onChange={(e) => setFolderValue(e.target.value)}
             autoFocus
             maxLength={60}
-            placeholder="Folder name"
+            placeholder={t("dashboard.folder_name")}
             onKeyDown={(e) => e.key === 'Enter' && void doFolderSubmit()}
             className="bg-white/[0.06] border-white/10 text-white"
-            aria-label="Folder name"
+            aria-label={t("dashboard.folder_name")}
           />
           <DialogFooter>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setFolderDialog(null)}>Cancel</Button>
+            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => setFolderDialog(null)}>{t("profile-panel.cancel")}</Button>
             <Button className="btn-cv" onClick={() => void doFolderSubmit()}>
-              {folderDialog?.mode === 'rename' ? 'Save' : 'Create'}
+              {folderDialog?.mode === 'rename' ? t("dashboard.save") : t("dashboard.create")}
             </Button>
           </DialogFooter>
         </DialogContent>
