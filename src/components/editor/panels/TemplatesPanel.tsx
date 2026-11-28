@@ -252,7 +252,7 @@ export function TemplatesPanel() {
             <div className="flex items-center justify-between mt-4">
               <span className="text-[10px] text-white/35">Tip: fill with CSV in bulk from the dashboard</span>
               <button className="btn-cv h-9 px-4 text-[13px] flex items-center gap-1.5" onClick={applyFilled}>
-                <Check size={14} /> Use this template
+                <Check size={14} /> {tx("templates-panel.use_this_template")}
               </button>
             </div>
           </div>
@@ -269,7 +269,7 @@ export function TemplatesPanel() {
                 <span className="text-sm font-bold text-white truncate">{preview.name}</span>
                 {preview.badge === 'premium' && (
                   <span className="flex items-center gap-1 text-[10px] font-bold text-[#F5C518] bg-[#F5C518]/10 border border-[#F5C518]/25 rounded-full px-2 py-0.5 shrink-0">
-                    <Gem size={10} /> Premium · Free
+                    <Gem size={10} /> {tx("templates-panel.premium_free")}
                   </span>
                 )}
                 {preview.fields?.length ? (
@@ -291,7 +291,7 @@ export function TemplatesPanel() {
                 {designHasContent && ' · replaces current pages'}
               </span>
               <button className="btn-cv h-9 px-4 text-[13px] flex items-center gap-1.5" onClick={() => use(preview)}>
-                <Check size={14} /> Use this template
+                <Check size={14} /> {tx("templates-panel.use_this_template")}
               </button>
             </div>
           </div>

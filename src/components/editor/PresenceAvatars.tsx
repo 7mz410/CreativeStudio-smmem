@@ -36,7 +36,7 @@ export function PresenceAvatars() {
           className="hidden lg:flex items-center gap-1 text-[11px] font-semibold text-sky-300/90"
           title={t("presence-avatars.unsaved_local_changes_were_recovered")}
         >
-          <CloudUpload size={12} /> Recovered
+          <CloudUpload size={12} /> {t("presence-avatars.recovered")}
         </span>
       )}
       {/* connection status */}
@@ -47,12 +47,12 @@ export function PresenceAvatars() {
           </span>
         ) : (
           <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-emerald-300/90" title={t("presence-avatars.live_editing", { v1: collaborators.length + 1 })}>
-            <Wifi size={12} /> Live
+            <Wifi size={12} /> {t("presence-avatars.live")}
           </span>
         )
       ) : status === 'connecting' ? (
         <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-amber-300/90" title={t("presence-avatars.reconnecting")}>
-          <Loader2 size={12} className="animate-spin" /> Syncing
+          <Loader2 size={12} className="animate-spin" /> {t("presence-avatars.syncing")}
         </span>
       ) : (
         <span

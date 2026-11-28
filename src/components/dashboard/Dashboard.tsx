@@ -96,6 +96,7 @@ import {
 import { toast } from '@/hooks/use-toast'
 import { useIsMobile } from '@/hooks/use-mobile'
 import { t } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/react";
 
 const CATEGORY_ICONS: Record<string, typeof Presentation> = {
   social: Instagram,
@@ -175,6 +176,7 @@ function apiErrorToast(error: unknown, fallbackTitle: string) {
 }
 
 export function Dashboard() {
+  const { locale, setLocale } = useI18n()
   const goLanding = useAppStore((s) => s.goLanding)
   const openEditor = useAppStore((s) => s.openEditor)
   const loadEditorDesign = useEditorStore((s) => s.loadDesign)
@@ -652,16 +654,16 @@ export function Dashboard() {
                       <UserRound size={14} /> Profile &amp; AI keys
                     </DropdownMenuItem>
                     <DropdownMenuItem className="gap-2" onClick={() => void logout().then(() => { void refreshAuth(); void refresh() })}>
-                      <LogOut size={14} /> Sign out
+                      <LogOut size={14} /> {t("dashboard.sign_out")}
                     </DropdownMenuItem>
                   </>
                 ) : (
                   <>
                     <DropdownMenuItem className="gap-2" onClick={() => { setAuthMode('login'); setAuthOpen(true) }}>
-                      <LogIn size={14} /> Sign in
+                      <LogIn size={14} /> {t("auth-dialog.sign_in")}
                     </DropdownMenuItem>
                     <DropdownMenuItem className="gap-2" onClick={() => { setAuthMode('register'); setAuthOpen(true) }}>
-                      <LogIn size={14} /> Create a free account
+                      <LogIn size={14} /> {t("dashboard.create_a_free_account")}
                     </DropdownMenuItem>
                   </>
                 )}
@@ -670,17 +672,20 @@ export function Dashboard() {
                   <CircleHelp size={14} /> Help &amp; shortcuts
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" onClick={goLanding}>
-                  <Info size={14} /> About Canvix
+                  <Info size={14} /> {t("dashboard.about_canvix")}
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
                   <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
-                    <Github size={14} /> GitHub repository
+                    <Github size={14} /> {t("dashboard.github_repository")}
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" asChild>
                   <a href="https://github.com/mir-ashiq/canvix/stargazers" target="_blank" rel="noreferrer">
-                    <Heart size={14} /> Star the project
+                    <Heart size={14} /> {t("dashboard.star_the_project")}
                   </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="gap-2" onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}>
+                  {locale === 'ar' ? t("locale.en") : t("locale.ar")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -750,7 +755,7 @@ export function Dashboard() {
                     : 'bg-transparent border-white/12 text-white/60 hover:border-white/30 hover:text-white'
                 )}
               >
-                <LayoutGrid size={14} /> All
+                <LayoutGrid size={14} /> {t("audio-panel.all")}
               </button>
               {TEMPLATE_CATEGORIES.map((c) => {
                 const Icon = CATEGORY_ICONS[c.id] ?? LayoutGrid
@@ -897,7 +902,7 @@ export function Dashboard() {
               )}
               aria-pressed={activeFolder === null}
             >
-              <LayoutGrid size={14} /> All designs
+              <LayoutGrid size={14} /> {t("dashboard.all_designs")}
             </button>
             {(folders ?? []).map((f) => (
               <span
@@ -931,10 +936,10 @@ export function Dashboard() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-40 bg-[#16181D] border-white/10 text-white">
                     <DropdownMenuItem onClick={() => openRenameFolder(f.id, f.name)}>
-                      <Pencil size={14} className="mr-2" /> Rename
+                      <Pencil size={14} className="mr-2" /> {t("dashboard.rename")}
                     </DropdownMenuItem>
                     <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => void doDeleteFolder(f.id, f.name)}>
-                      <Trash2 size={14} className="mr-2" /> Delete folder
+                      <Trash2 size={14} className="mr-2" /> {t("dashboard.delete_folder")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -945,7 +950,7 @@ export function Dashboard() {
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium border border-dashed border-white/20 text-white/50 hover:border-white/40 hover:text-white transition-colors"
               aria-label={t("dashboard.new_folder")}
             >
-              <FolderPlus size={14} /> New folder
+              <FolderPlus size={14} /> {t("dashboard.new_folder")}
             </button>
           </div>
           {loading ? (
@@ -1001,7 +1006,7 @@ export function Dashboard() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-44 bg-[#16181D] border-white/10 text-white">
                         <DropdownMenuItem onClick={() => openDesign(d.id)}>
-                          <Pencil size={14} className="mr-2" /> Open
+                          <Pencil size={14} className="mr-2" /> {t("apps-panel.open")}
                         </DropdownMenuItem>
                         {user && d.ownerId === null && d.claimable && (
                           <DropdownMenuItem
@@ -1015,18 +1020,18 @@ export function Dashboard() {
                               }
                             }}
                           >
-                            <FolderInput size={14} className="mr-2" /> Save to my account
+                            <FolderInput size={14} className="mr-2" /> {t("dashboard.save_to_my_account")}
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuItem onClick={() => { setRenameTarget({ id: d.id, name: d.name }); setRenameValue(d.name) }}>
-                          <Pencil size={14} className="mr-2" /> Rename
+                          <Pencil size={14} className="mr-2" /> {t("dashboard.rename")}
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => void doDuplicate(d)}>
-                          <Copy size={14} className="mr-2" /> Duplicate
+                          <Copy size={14} className="mr-2" /> {t("context-menu.duplicate")}
                         </DropdownMenuItem>
                         <DropdownMenuSub>
                           <DropdownMenuSubTrigger className="gap-2">
-                            <Folder size={14} /> Move to folder
+                            <Folder size={14} /> {t("dashboard.move_to_folder")}
                           </DropdownMenuSubTrigger>
                           <DropdownMenuSubContent className="w-44 bg-[#16181D] border-white/10 text-white">
                             {(folders ?? []).length === 0 ? (
@@ -1053,7 +1058,7 @@ export function Dashboard() {
                               <>
                                 <DropdownMenuSeparator className="bg-white/10" />
                                 <DropdownMenuItem onClick={() => void doMoveDesign(d.id, null, d.name)}>
-                                  <FolderMinus size={14} className="mr-2" /> Remove from folder
+                                  <FolderMinus size={14} className="mr-2" /> {t("dashboard.remove_from_folder")}
                                 </DropdownMenuItem>
                               </>
                             )}

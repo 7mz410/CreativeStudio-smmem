@@ -95,7 +95,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Wand2 size={17} className="text-[#02C0CC]" /> Magic Resize
+            <Wand2 size={17} className="text-[#02C0CC]" /> {t("top-bar.magic_resize")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
             Resize this design for every channel. Pick sizes, then copy & resize — your elements are
@@ -182,7 +182,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             onClick={() => applyInPlace(selected[0].w, selected[0].h)}
             title={selected.length === 1 ? `Resize this design to ${selected[0].w}×${selected[0].h}` : t("resize-dialog.check_exactly_one_size_to")}
           >
-            <Square size={15} className="mr-1.5" /> Resize in place
+            <Square size={15} className="mr-1.5" /> {t("resize-dialog.resize_in_place")}
           </Button>
           <Button
             className="btn-cv h-11 flex-1 rounded-xl"

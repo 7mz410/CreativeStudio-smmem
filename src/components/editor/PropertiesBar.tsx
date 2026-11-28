@@ -247,7 +247,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </div>
             <label className="flex items-center justify-between text-[12px] text-white/80 mb-1 cursor-pointer" data-testid="autofit-toggle">
               <span className="flex items-center gap-1.5">
-                <Shrink size={13} /> Auto-fit
+                <Shrink size={13} /> {t("properties-bar.auto_fit")}
               </span>
               <input type="checkbox" checked={!!text.autoFit} onChange={(e) => update(ids, { autoFit: e.target.checked })} className="accent-[#7630D7]" />
             </label>
@@ -419,7 +419,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           )}
           {group && (
             <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-              <Layers size={13} /> Group
+              <Layers size={13} /> {t("context-menu.group")}
             </span>
           )}
           <ToolbarPopover trigger={(open) => (
@@ -485,7 +485,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : table ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <Table2 size={13} /> Table
+            <Table2 size={13} /> {t("properties-bar.table")}
           </span>
           <TableToolbar table={table} ids={ids} />
           <Divider />
@@ -494,7 +494,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : frame ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <SquareDashed size={13} /> Frame
+            <SquareDashed size={13} /> {t("layers-panel.frame")}
           </span>
           <FrameToolbar frame={frame} ids={ids} />
           <Divider />
@@ -540,7 +540,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : audio ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <Music size={13} /> Audio
+            <Music size={13} /> {t("editor.audio")}
           </span>
           <MediaToolbar
             ids={ids}
@@ -577,7 +577,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       ) : video ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
-            <Film size={13} /> Video
+            <Film size={13} /> {t("profile-panel.video")}
           </span>
           <MediaToolbar
             ids={ids}

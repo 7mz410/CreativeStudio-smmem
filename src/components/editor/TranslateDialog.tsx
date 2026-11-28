@@ -135,7 +135,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
       <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Languages size={17} className="text-[#02C0CC]" /> Translate design
+            <Languages size={17} className="text-[#02C0CC]" /> {tx("translate-dialog.translate_design")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
             {texts.length + cellEntries.length

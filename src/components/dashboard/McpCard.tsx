@@ -146,7 +146,7 @@ export function McpCard() {
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="outline" className="rounded-xl border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white shrink-0">
-              <Plug size={14} className="mr-1.5" /> Connect an agent
+              <Plug size={14} className="mr-1.5" /> {t("mcp-card.connect_an_agent")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-lg bg-[#16171D] border-white/10 text-white">

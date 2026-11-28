@@ -91,7 +91,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-4 pt-4 pb-3 shrink-0">
         <h2 className="font-bold text-sm text-white flex items-center gap-2">
-          <Zap size={15} className="text-[#02C0CC]" /> Animate
+          <Zap size={15} className="text-[#02C0CC]" /> {tx("top-bar.animate")}
         </h2>
         <Button
           variant="ghost"
@@ -251,7 +251,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 className="flex-1 btn-brand-gradient gap-1.5"
                 onClick={() => setPreviewOpen(true)}
               >
-                <Play size={12} /> Preview animations
+                <Play size={12} /> {tx("animate-panel.preview_animations")}
               </Button>
               <Button
                 size="sm"
@@ -260,7 +260,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 onClick={() => clearPageAnimations()}
                 title={tx("animate-panel.remove_all_animations_from_this")}
               >
-                <RotateCcw size={12} /> Clear
+                <RotateCcw size={12} /> {tx("image-ai.clear")}
               </Button>
             </div>
           </div>

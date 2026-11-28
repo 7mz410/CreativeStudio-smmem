@@ -916,7 +916,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {turn.appliedActions ? (
                   turn.baseline !== undefined && (
                     <button onClick={undoAgentWork} className="flex items-center gap-1 text-[11px] font-semibold text-white/50 hover:text-white transition-colors">
-                      <Undo2 size={11} /> Undo agent work
+                      <Undo2 size={11} /> {tx("assistant-app.undo_agent_work")}
                     </button>
                   )
                 ) : null}
@@ -974,7 +974,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                   </span>
                 )}
                 <button onClick={stop} className="ml-auto flex items-center gap-1 px-2 h-6 rounded-full bg-red-500/15 text-red-300 text-[10.5px] font-semibold hover:bg-red-500/25 transition-colors">
-                  <Square size={9} /> Stop
+                  <Square size={9} /> {tx("assistant-app.stop")}
                 </button>
               </div>
             </div>

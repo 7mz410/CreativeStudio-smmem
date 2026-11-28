@@ -91,34 +91,34 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-56 bg-[#16181D] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={goDashboard}>
-            <Home size={15} /> Home
+            <Home size={15} /> {t("dashboard.home")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => void onSave()}>
-            <Cloud size={15} /> Save changes
+            <Cloud size={15} /> {t("profile-panel.save_changes")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setResizeOpen(true)}>
-            <Play size={15} /> Magic Resize
+            <Play size={15} /> {t("top-bar.magic_resize")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setMagicLayersOpen(true)}>
-            <Wand2 size={15} /> Magic Layers — edit a flat design
+            <Wand2 size={15} /> {t("top-bar.magic_layers_edit_a_flat")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setTranslateOpen(true)}>
-            <Languages size={15} /> Translate design…
+            <Languages size={15} /> {t("top-bar.translate_design")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={toggleRulers}>
             <Ruler size={15} /> {showRulers ? t("top-bar.hide_rulers") : t("top-bar.show_rulers")}
             <span className="ml-auto text-[10px] text-white/40 font-semibold">⇧R</span>
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setVersionsOpen(true)}>
-            <History size={15} /> Version history
+            <History size={15} /> {t("top-bar.version_history")}
           </DropdownMenuItem>
           {/* v0.17 (Wave 2): save the open design as a reusable template */}
           <DropdownMenuItem className="gap-2" onClick={() => setSaveTplOpen(true)}>
-            <BookMarked size={15} /> Save as template…
+            <BookMarked size={15} /> {t("top-bar.save_as_template")}
           </DropdownMenuItem>
           <DropdownMenuSeparator className="bg-white/10" />
           <DropdownMenuItem className="gap-2" onClick={() => setExportOpen(true)}>
-            <Download size={15} /> Download
+            <Download size={15} /> {t("top-bar.download")}
           </DropdownMenuItem>
           <DropdownMenuSeparator className="bg-white/10" />
           <DropdownMenuItem className="gap-2" onClick={onShortcuts}>
@@ -126,7 +126,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" asChild>
             <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
-              <Github size={15} /> GitHub repository
+              <Github size={15} /> {t("dashboard.github_repository")}
             </a>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -134,7 +134,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
 
       {/* Magic Layers */}
       <button className={cn(item, 'hidden sm:flex')} onClick={() => setMagicLayersOpen(true)} aria-label={t("ai-config.magic_layers")}>
-        <Wand2 size={13} className="text-white/80" /> Magic Layers
+        <Wand2 size={13} className="text-white/80" /> {t("ai-config.magic_layers")}
       </button>
 
       {/* Magic Resize */}
@@ -154,13 +154,13 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-44 bg-[#16181D] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={() => { setEditingMode('editing'); setTool('select') }}>
-            <MousePointer2 size={15} /> Editing — select & edit
+            <MousePointer2 size={15} /> {t("top-bar.editing_select_edit")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => { setEditingMode('editing'); setTool('draw') }}>
-            <Brush size={15} /> Draw — freehand brush
+            <Brush size={15} /> {t("top-bar.draw_freehand_brush")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setEditingMode('viewing')}>
-            <Eye size={15} /> Viewing — read only
+            <Eye size={15} /> {t("top-bar.viewing_read_only")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -180,15 +180,15 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         <span className="hidden md:inline-flex items-center gap-1 text-xs text-white/85 shrink-0">
           {saving ? (
             <>
-              <Loader2 size={12} className="animate-spin" /> Saving…
+              <Loader2 size={12} className="animate-spin" /> {t("editor.saving")}
             </>
           ) : dirty ? (
             <>
-              <Cloud size={12} /> Unsaved
+              <Cloud size={12} /> {t("top-bar.unsaved")}
             </>
           ) : savedAt ? (
             <>
-              <Check size={12} /> All changes saved
+              <Check size={12} /> {t("top-bar.all_changes_saved")}
             </>
           ) : null}
         </span>
@@ -214,7 +214,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           )}
         </Button>
         <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label={t("top-bar.animate")}>
-          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> Animate
+          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> {t("top-bar.animate")}
         </button>
         <button className={cn(item, 'hidden sm:flex')} onClick={() => setPreviewOpen(true)} aria-label={t("top-bar.preview_design")}>
           <Play size={14} /> Preview
@@ -227,7 +227,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           title={t("top-bar.present_with_speaker_notes")}
           data-testid="present-notes-button"
         >
-          <Presentation size={14} /> Present
+          <Presentation size={14} /> {t("top-bar.present")}
         </button>
         <Button size="sm" className="btn-cv-white h-10 px-4 sm:px-5 gap-1.5 font-semibold" onClick={() => setShareOpen(true)}>
           <Share2 size={15} /> <span className="hidden sm:inline">{t("top-bar.share")}</span>

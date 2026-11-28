@@ -159,7 +159,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
               {tx("profile-panel.cancel")}
             </Button>
             <Button size="sm" className="h-7 px-3 text-[11px] btn-brand-gradient gap-1" disabled={!draftText.trim() || busy} onClick={() => void postDraft()}>
-              <Send size={10} /> Post
+              <Send size={10} /> {tx("comment-pins.post")}
             </Button>
           </div>
         </div>

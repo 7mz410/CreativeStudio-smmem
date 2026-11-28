@@ -331,7 +331,7 @@ export function BrandPanel() {
         </span>
       </div>
       <h4 className="mt-4 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-        <BookMarked size={13} /> Brand colours
+        <BookMarked size={13} /> {tx("brand-panel.brand_colours")}
       </h4>
       <div className="grid grid-cols-5 gap-2">
         {local.colors.map((c, i) => (
@@ -361,13 +361,13 @@ export function BrandPanel() {
         ))}
       </div>
       <button onClick={savePalette} className="mt-2 text-[11px] text-white/50 hover:text-white inline-flex items-center gap-1">
-        <Palette size={11} /> Save current colours as palette
+        <Palette size={11} /> {tx("brand-panel.save_current_colours_as_palette")}
       </button>
 
       {(local.palettes?.length ?? 0) > 0 && (
         <>
           <h4 className="mt-5 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-            <Layers size={13} /> Palettes
+            <Layers size={13} /> {tx("brand-panel.palettes")}
           </h4>
           <div className="space-y-1.5">
             {local.palettes!.map((pal, pi) => (
@@ -398,7 +398,7 @@ export function BrandPanel() {
       )}
 
       <h4 className="mt-6 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-        <Type size={13} /> Brand fonts
+        <Type size={13} /> {tx("brand-panel.brand_fonts")}
       </h4>
       <div className="space-y-2">
         <FontRow
@@ -416,7 +416,7 @@ export function BrandPanel() {
       </div>
 
       <h4 className="mt-6 mb-2 text-xs font-semibold text-white/50 uppercase tracking-wide flex items-center gap-1.5">
-        <ImagePlus size={13} /> Logos
+        <ImagePlus size={13} /> {tx("brand-panel.logos")}
       </h4>
       <div className="grid grid-cols-4 gap-2">
         {(local.logos ?? []).map((src, i) => (

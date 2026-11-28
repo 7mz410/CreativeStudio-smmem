@@ -389,7 +389,7 @@ export function AdminAiConfig() {
               disabled={busy}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-600/40 bg-amber-500/20 px-3 py-1.5 text-sm font-medium text-amber-900 transition-colors hover:bg-amber-500/30 disabled:opacity-50"
             >
-              <Import size={14} /> Import into providers
+              <Import size={14} /> {t("ai-config.import_into_providers")}
             </button>
           </div>
         )}
@@ -444,7 +444,7 @@ export function AdminAiConfig() {
                       title={saved ? t("ai-config.send_a_minimal_chat_completion") : t("ai-config.save_first_then_test")}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                     >
-                      <Zap size={14} /> Test
+                      <Zap size={14} /> {t("ai-config.test")}
                     </button>
                     <button
                       onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
@@ -475,7 +475,7 @@ export function AdminAiConfig() {
             disabled={busy || rows.length >= 8}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            <Plus size={14} /> Add provider
+            <Plus size={14} /> {t("ai-config.add_provider")}
           </button>
           <button
             onClick={() => void saveProviders()}
@@ -660,7 +660,7 @@ export function AdminAiConfig() {
                       title={state?.set ? `One minimal real search through ${s.label}` : t("ai-config.save_a_key_first_then")}
                       className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                     >
-                      <Zap size={14} /> Test
+                      <Zap size={14} /> {t("ai-config.test")}
                     </button>
                     <button
                       onClick={() => void clearStockKey(s.key)}

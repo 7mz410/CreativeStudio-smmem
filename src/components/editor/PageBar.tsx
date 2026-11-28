@@ -226,7 +226,7 @@ export function PageBar() {
                 className="flex-1 h-8 rounded-lg bg-[#02C0CC] text-[#0B0C10] text-xs font-semibold flex items-center justify-center gap-1 hover:bg-[#02C0CC]/85"
                 data-testid="page-size-apply"
               >
-                <Check size={13} /> Apply
+                <Check size={13} /> {t("templates-panel.apply")}
               </button>
               {page.width || page.height ? (
                 <button
@@ -234,7 +234,7 @@ export function PageBar() {
                   className="h-8 px-2.5 rounded-lg border border-white/15 text-white/60 text-xs flex items-center gap-1 hover:border-white/35"
                   title={t("page-bar.back_to_the_design_size")}
                 >
-                  <RotateCcw size={12} /> Reset
+                  <RotateCcw size={12} /> {t("properties-bar.reset")}
                 </button>
               ) : null}
             </div>

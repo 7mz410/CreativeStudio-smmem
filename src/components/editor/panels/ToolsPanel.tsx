@@ -83,7 +83,7 @@ function DrawTab() {
           )}
           aria-pressed={tool === 'draw'}
         >
-          <Brush size={15} /> Draw
+          <Brush size={15} /> {tx("top-bar.draw")}
         </button>
         <button
           onClick={() => setTool('select')}
@@ -93,7 +93,7 @@ function DrawTab() {
           )}
           aria-pressed={tool === 'select'}
         >
-          <MousePointer2 size={15} /> Select
+          <MousePointer2 size={15} /> {tx("tools-panel.select")}
         </button>
       </div>
 
@@ -143,7 +143,7 @@ function DrawTab() {
         Drag on the canvas to sketch. Each stroke becomes an editable path element — recolor, resize or layer it like any element.
       </p>
       <p className="text-[11px] text-white/40 flex items-center gap-1.5">
-        <Eraser size={12} /> Use Select then Delete to erase strokes.
+        <Eraser size={12} /> {tx("tools-panel.use_select_then_delete_to")}
       </p>
     </div>
   )
@@ -240,10 +240,10 @@ function PositionTab() {
         <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">{tx("tools-panel.flip")}</h4>
         <div className="grid grid-cols-2 gap-2">
           <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('x')}>
-            <FlipHorizontal2 size={15} /> Horizontal
+            <FlipHorizontal2 size={15} /> {tx("tools-panel.horizontal")}
           </button>
           <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('y')}>
-            <FlipVertical2 size={15} /> Vertical
+            <FlipVertical2 size={15} /> {tx("tools-panel.vertical")}
           </button>
         </div>
       </div>

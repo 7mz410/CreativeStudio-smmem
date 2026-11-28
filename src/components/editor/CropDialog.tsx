@@ -250,7 +250,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
     <div className="flex flex-col items-center gap-3">
       <DialogHeader className="text-left w-full">
         <DialogTitle className="flex items-center gap-2">
-          <Crop size={18} className="text-[#02C0CC]" /> Crop image
+          <Crop size={18} className="text-[#02C0CC]" /> {t("context-menu.crop_image")}
         </DialogTitle>
         <DialogDescription className="text-white/55">
           Drag the handles, or draw a brand-new area anywhere outside the current one — aspect presets lock the shape.
@@ -332,10 +332,10 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
               className="text-white/80 hover:bg-white/10 hover:text-white rounded-xl"
               onClick={reset}
             >
-              <RotateCcw size={14} /> Reset
+              <RotateCcw size={14} /> {t("properties-bar.reset")}
             </Button>
             <Button size="sm" className="btn-cv-white h-9 px-5 rounded-xl font-semibold" onClick={apply} disabled={!image}>
-              <Check size={15} /> Apply crop
+              <Check size={15} /> {t("crop-dialog.apply_crop")}
             </Button>
           </div>
         </div>

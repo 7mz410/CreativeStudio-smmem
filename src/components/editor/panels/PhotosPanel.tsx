@@ -355,7 +355,7 @@ export function PhotosPanel() {
               <span className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
               <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
                 <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
-                  <Plus size={12} /> Add
+                  <Plus size={12} /> {tx("elements-panel.add")}
                 </span>
               </span>
             </button>

@@ -133,7 +133,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           aria-pressed={source === 'online'}
         >
-          <Globe size={12} /> Online · Iconify
+          <Globe size={12} /> {t("icons-app.online_iconify")}
         </button>
       </div>
 

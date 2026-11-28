@@ -334,7 +334,7 @@ export function AdminLogs() {
             disabled={busy}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> Refresh
+            <RefreshCw size={14} className={busy ? 'animate-spin' : ''} /> {t("logs.refresh")}
           </button>
           {paused && <Chip>{t("realtime.paused_tab_hidden")}</Chip>}
           {stale && <Chip tone="bad">{t("realtime.reconnecting")}</Chip>}

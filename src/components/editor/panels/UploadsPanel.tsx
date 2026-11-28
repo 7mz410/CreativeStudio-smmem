@@ -200,7 +200,7 @@ export function UploadsPanel() {
         </p>
         {hasImageSelected && (
           <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2.5 py-1">
-            <Replace size={11} /> Replace mode
+            <Replace size={11} /> {t("uploads-panel.replace_mode")}
           </div>
         )}
       </div>

@@ -274,7 +274,7 @@ export function Landing() {
               </Button>
               <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
                 <Button size="lg" variant="outline" className="rounded-full px-8 text-base h-12 gap-2 w-full sm:w-auto">
-                  <Github size={18} /> Star on GitHub
+                  <Github size={18} /> {t("landing.star_on_github")}
                 </Button>
               </a>
             </div>
@@ -427,7 +427,7 @@ export function Landing() {
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#7D2AE8] shadow-sm">
-                <Star size={14} /> Built in the open
+                <Star size={14} /> {t("landing.built_in_the_open")}
               </div>
               <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
                 The design tool that <span className="text-brand-gradient">{t("landing.belongs_to_you")}</span>
@@ -440,7 +440,7 @@ export function Landing() {
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
                   <Button size="lg" className="btn-brand-gradient rounded-full px-8 gap-2 h-12 w-full sm:w-auto">
-                    <Github size={18} /> View the source
+                    <Github size={18} /> {t("landing.view_the_source")}
                   </Button>
                 </a>
                 <Button

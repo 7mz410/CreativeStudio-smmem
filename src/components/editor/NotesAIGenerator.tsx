@@ -86,7 +86,7 @@ export function NotesAIGenerator() {
         <DialogContent className="max-w-[560px] max-h-[80vh] overflow-y-auto rounded-2xl bg-[#14161B] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-1.5 text-[15px]">
-              <NotebookPen size={15} className="text-[#02C0CC]" /> Speaker notes — review & edit
+              <NotebookPen size={15} className="text-[#02C0CC]" /> {t("notes-aigenerator.speaker_notes_review_edit")}
             </DialogTitle>
           </DialogHeader>
           <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">

@@ -18,7 +18,7 @@ export function TextPanel() {
         className="w-full h-11 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors mt-1 shadow-lg shadow-[#7630D7]/25"
         aria-label={t("text-panel.add_a_text_box")}
       >
-        <Plus size={16} /> Add a text box
+        <Plus size={16} /> {t("text-panel.add_a_text_box")}
       </button>
 
       <div className="flex gap-2 mt-2">
@@ -27,7 +27,7 @@ export function TextPanel() {
           onClick={() => addTextStyled({ text: t("text-panel.draft_magic_copy_with_canvix"), fontSize: 28, fontFamily: 'Poppins', width: 640 })}
           aria-label={t("ai-config.magic_write")}
         >
-          <Sparkles size={13} className="text-[#02C0CC]" /> Magic Write
+          <Sparkles size={13} className="text-[#02C0CC]" /> {t("ai-config.magic_write")}
         </button>
       </div>
 

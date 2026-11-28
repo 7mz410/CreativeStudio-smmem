@@ -436,7 +436,7 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Wand2 size={13} className="text-[#02C0CC]" /> Magic eraser
+          <Wand2 size={13} className="text-[#02C0CC]" /> {tx("image-ai.magic_eraser")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           Remove an unwanted object from this photo. Describe it — e.g. &quot;the person in the
@@ -760,7 +760,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Maximize2 size={13} className="text-[#02C0CC]" /> Upscale
+          <Maximize2 size={13} className="text-[#02C0CC]" /> {tx("image-ai.upscale")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           Enlarge to {target}px with alpha discipline. Now {el.naturalWidth}×{el.naturalHeight}px.
@@ -965,7 +965,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
       <DialogContent className="max-w-[720px] rounded-2xl bg-[#14161B] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-1.5 text-[15px]">
-            <Brush size={15} className="text-[#02C0CC]" /> Brush eraser
+            <Brush size={15} className="text-[#02C0CC]" /> {tx("image-ai.brush_eraser")}
           </DialogTitle>
         </DialogHeader>
         <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
@@ -1006,7 +1006,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
           />
           {!disp && !decodeError && (
             <div className="flex items-center justify-center h-56 text-[12px] text-white/45">
-              <Loader2 size={13} className="animate-spin mr-2" /> Decoding image…
+              <Loader2 size={13} className="animate-spin mr-2" /> {tx("image-ai.decoding_image")}
             </div>
           )}
           {decodeError && (
@@ -1120,7 +1120,7 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Accessibility size={13} className="text-[#02C0CC]" /> Alt text
+          <Accessibility size={13} className="text-[#02C0CC]" /> {tx("ai-config.alt_text")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           One sentence describing what is in the image — read aloud by screen readers, required for accessible

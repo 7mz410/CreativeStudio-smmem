@@ -230,7 +230,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#16181D] border-white/10 text-white max-h-[88vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-            <Wand2 size={18} className="text-[#02C0CC]" /> Magic Layers
+            <Wand2 size={18} className="text-[#02C0CC]" /> {t("ai-config.magic_layers")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
             Turn a flat design image into an editable layout — text, images and shapes become real layers you can move, restyle and edit.
@@ -306,7 +306,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
             <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-xs text-white/55 space-y-1.5">
               <div className="font-semibold text-white/75 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-[#02C0CC]" /> How it works
+                <Sparkles size={12} className="text-[#02C0CC]" /> {t("magic-layers-dialog.how_it_works")}
               </div>
               <p>
                 {t("magic-layers-dialog.a_vision_model_detects_text")}
@@ -396,7 +396,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                     className="h-7 text-xs text-white/70 hover:bg-white/10 hover:text-white"
                     onClick={() => setDiscarded(new Set())}
                   >
-                    <RefreshCw size={11} className="mr-1" /> Keep all
+                    <RefreshCw size={11} className="mr-1" /> {t("magic-layers-dialog.keep_all")}
                   </Button>
                 </div>
                 <div className="max-h-64 overflow-y-auto pr-1 space-y-1.5">
@@ -444,7 +444,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           {stage === 'review' && (
             <>
               <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => reset()}>
-                <RefreshCw size={14} className="mr-1.5" /> Start over
+                <RefreshCw size={14} className="mr-1.5" /> {t("magic-layers-dialog.start_over")}
               </Button>
               <Button className="btn-brand-gradient gap-2 px-5" onClick={() => void createLayers()} disabled={keptCount === 0}>
                 <Layers size={15} />
@@ -454,12 +454,12 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           )}
           {stage === 'upload' && imageUrl === null && (
             <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => close(false)}>
-              <X size={14} className="mr-1.5" /> Close
+              <X size={14} className="mr-1.5" /> {t("installed-apps.close")}
             </Button>
           )}
           {(stage === 'upload' || stage === 'review') && imageUrl && (
             <Button variant="ghost" className="text-white/70 hover:bg-white/10 hover:text-white" onClick={insertAsImage}>
-              <ImageIcon size={14} className="mr-1.5" /> Place flat instead
+              <ImageIcon size={14} className="mr-1.5" /> {t("magic-layers-dialog.place_flat_instead")}
             </Button>
           )}
         </div>

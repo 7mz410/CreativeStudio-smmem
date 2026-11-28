@@ -345,7 +345,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
             rel="noreferrer"
             className="text-[10px] text-white/35 hover:text-white/60 flex items-center gap-1"
           >
-            <ExternalLink size={10} /> How plugins work
+            <ExternalLink size={10} /> {t("installed-apps.how_plugins_work")}
           </a>
           <div className="flex-1" />
           <button

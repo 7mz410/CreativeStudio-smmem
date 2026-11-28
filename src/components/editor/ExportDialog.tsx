@@ -360,7 +360,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       <DialogContent className="max-h-[calc(100vh-4rem)] overflow-y-auto rounded-[28px] sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileImage size={18} className="text-[#7D2AE8]" /> Download your design
+            <FileImage size={18} className="text-[#7D2AE8]" /> {t("export-dialog.download_your_design")}
           </DialogTitle>
           <DialogDescription>{t("export-dialog.no_watermarks_files_are_generated")}</DialogDescription>
         </DialogHeader>

@@ -70,7 +70,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
               aria-label="Generate with AI"
               title="Generate with AI (open-source roadmap)"
             >
-              <Sparkles size={14} className="text-[#02C0CC]" /> Generate
+              <Sparkles size={14} className="text-[#02C0CC]" /> {t("image-ai.generate")}
             </button>
             <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t("panel-shell.search")}>
               {t("panel-shell.search")}

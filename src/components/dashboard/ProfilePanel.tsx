@@ -333,7 +333,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               <KeyRound size={15} className="text-[#00C4CC]" /> Your AI providers
             </div>
             <Button size="sm" className="btn-cv rounded-full px-3 h-8 gap-1.5" onClick={openAdd}>
-              <Plus size={14} /> Add provider
+              <Plus size={14} /> {t("ai-config.add_provider")}
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
@@ -343,7 +343,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
           {providers === null ? (
             <div className="flex items-center justify-center gap-2 py-8 text-white/50 text-sm">
-              <Loader2 size={15} className="animate-spin" /> Loading…
+              <Loader2 size={15} className="animate-spin" /> {t("profile-panel.loading")}
             </div>
           ) : loadError ? (
             <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-[13px] text-red-200">
@@ -501,7 +501,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                 setKeyFormOpen((v) => !v)
               }}
             >
-              <Plus size={14} /> Create key
+              <Plus size={14} /> {t("profile-panel.create_key")}
             </Button>
           </div>
           <p className="text-[12px] text-white/50 leading-relaxed mb-3">
@@ -573,7 +573,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
           {apiKeys === null ? (
             <div className="flex items-center justify-center gap-2 py-6 text-white/50 text-sm">
-              <Loader2 size={15} className="animate-spin" /> Loading…
+              <Loader2 size={15} className="animate-spin" /> {t("profile-panel.loading")}
             </div>
           ) : apiKeys.length === 0 ? (
             <div className="text-center py-6 text-white/45 text-[13px]">No API keys yet.</div>

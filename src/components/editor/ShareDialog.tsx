@@ -91,7 +91,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
             is handed out — this is the contract the server actually enforces */}
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5 space-y-2">
           <div className="text-xs font-semibold text-white/75 flex items-center gap-1.5">
-            <Info size={13} className="text-[#02C0CC] shrink-0" /> Who can open this link
+            <Info size={13} className="text-[#02C0CC] shrink-0" /> {t("share-dialog.who_can_open_this_link")}
           </div>
           <ul className="text-[11px] leading-relaxed text-white/55 space-y-1.5 list-none">
             <li className="flex gap-2">
@@ -128,7 +128,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
         </div>
 
         <p className="text-[11px] text-white/40 flex items-center gap-1.5">
-          <QrCode size={13} /> In the open-source spirit — access control lives in your deployment, not our cloud.
+          <QrCode size={13} /> {t("share-dialog.in_the_open_source_spirit")}
         </p>
       </div>
     </>

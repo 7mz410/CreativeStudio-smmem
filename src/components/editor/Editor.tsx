@@ -522,7 +522,7 @@ export default function Editor() {
       <TopBar onSave={() => save(true)} onShortcuts={() => setShortcutsOpen(true)} />
       {readOnly && (
         <div className="flex items-center justify-center gap-2 bg-[#3B2A00] border-b border-[#F59E0B]/25 px-4 py-1.5 text-[12px] text-[#FBBF24]" role="status">
-          <Eye size={13} /> View-only — this design belongs to another account. Sign in as its owner to edit it.
+          <Eye size={13} /> {tx("editor.view_only_this_design_belongs")}
         </div>
       )}
 
@@ -617,7 +617,7 @@ export default function Editor() {
         <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-              <Keyboard size={18} className="text-[#02C0CC]" /> Keyboard shortcuts
+              <Keyboard size={18} className="text-[#02C0CC]" /> {tx("top-bar.keyboard_shortcuts")}
             </DialogTitle>
           </DialogHeader>
           <div className="divide-y divide-white/[0.07]">

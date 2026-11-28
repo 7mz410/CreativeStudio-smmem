@@ -69,6 +69,9 @@ for (const dir of SCAN_DIRS) {
         const txt = m[1].trim();
         if (txt && !CODE_CHARS.test(txt) && isEnglishText(txt)) hits.add(txt);
       }
+      // 1b. Text right after a self-closing icon: <Icon /> Sign out
+      const afterIcon = line.match(/\/>\s+([A-Z][^<>{}]*?)\s*$/);
+      if (afterIcon && !CODE_CHARS.test(afterIcon[1]) && isEnglishText(afterIcon[1].replace(/&amp;/g, "&"))) hits.add(afterIcon[1]);
       // 2. JSX text on its own line (multi-line element content)
       const own = line.trim();
       if (
