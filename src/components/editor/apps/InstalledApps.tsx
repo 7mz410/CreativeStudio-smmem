@@ -187,7 +187,7 @@ export function InstalledApps() {
             if (e.key === 'Enter') void install(url)
           }}
           placeholder="https://example.com/plugin/manifest.json"
-          aria-label="Plugin manifest URL"
+          aria-label={t("installed-apps.plugin_manifest_url")}
           className="flex-1 min-w-0 h-8 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 text-[11px] text-white placeholder:text-white/25 focus:outline-none focus:border-[#7630D7]"
         />
         <button
@@ -225,7 +225,7 @@ export function InstalledApps() {
 
       {installs.length === 0 ? (
         <p className="text-[11px] text-white/35 leading-relaxed rounded-xl border border-dashed border-white/10 p-3">
-          No apps installed yet. Paste a plugin manifest URL above — you&apos;ll see exactly what it may access
+          {t("installed-apps.no_apps_yet")}
           {t("installed-apps.before_anything_runs")}
         </p>
       ) : (
@@ -266,7 +266,7 @@ export function InstalledApps() {
                 </button>
                 <button
                   onClick={() => void uninstall(row)}
-                  title="Remove (your design is never touched)"
+                  title={t("installed-apps.remove_your_design_is_never_touched")}
                   aria-label={t("installed-apps.remove", { v1: row.name })}
                   className="w-6 h-6 rounded-md flex items-center justify-center text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-colors"
                 >
@@ -310,7 +310,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
               {row.name} <span className="font-mono text-[10px] text-white/40">v{row.version}</span>
             </h2>
             <p className="text-[11px] text-white/50">
-              by {row.author ?? 'unknown author'} · wants to join this Smmem
+              {t("installed-apps.by_author", { author: row.author ?? t("installed-apps.unknown_author") })}
             </p>
           </div>
           <button onClick={onClose} aria-label={t("installed-apps.close")} className="text-white/40 hover:text-white">
@@ -320,8 +320,8 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
 
         <div className="p-4">
           <p className="text-[12px] text-white/70 leading-relaxed mb-3">
-            This app is third-party code. It runs in a sandbox and can only do the things listed below —
-            <span className="text-white/90 font-semibold"> {t("installed-apps.nothing_else_ever")}</span>. Review carefully.
+            {t("installed-apps.third_party_help")}
+            <span className="text-white/90 font-semibold"> {t("installed-apps.nothing_else_ever")}</span>{t("installed-apps.review_carefully")}
           </p>
           <ul className="space-y-2">
             {row.permissions.map((p) => (

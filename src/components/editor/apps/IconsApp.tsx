@@ -94,7 +94,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-            placeholder={source === 'offline' ? 'Search 562 icons…' : t("icons-app.search_all_of_iconify")}
+            placeholder={source === 'offline' ? t("icons-app.search_562_icons") : t("icons-app.search_all_of_iconify")}
             aria-label={t("icons-app.search_icons")}
           />
           {onlineLoading && <Loader2 size={12} className="text-white/40 animate-spin shrink-0" />}
@@ -121,7 +121,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           aria-pressed={source === 'offline'}
         >
-          <HardDriveDownload size={12} /> Offline · 562
+          <HardDriveDownload size={12} /> {t("icons-app.offline_count", { count: 562 })}
         </button>
         <button
           onClick={() => switchSource('online')}
@@ -163,12 +163,12 @@ export function IconsApp({ onClose }: AppPanelProps) {
               onClick={() => setShown((s) => s + PAGE_SIZE * 2)}
               className="w-full h-9 mt-3 rounded-xl border border-white/12 hover:bg-white/[0.06] text-white/70 text-[12px] font-semibold transition-colors"
             >
-              Show more ({offlineIcons.length - shown} left)
+              {t("icons-app.show_more", { count: offlineIcons.length - shown })}
             </button>
           )}
           {!offlineIcons.length && (
             <p className="text-center text-[12px] text-white/40 py-6">
-              No icons match “{query}” — try the <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>{t("icons-app.online_search")}</button>
+              {t("icons-app.no_icons_try", { query })} <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>{t("icons-app.online_search")}</button>
             </p>
           )}
         </>
@@ -177,7 +177,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           {onlineError && <p className="text-[11px] text-amber-300/80 mb-2">{onlineError}</p>}
           {!query.trim() ? (
             <p className="text-center text-[12px] text-white/40 py-6">
-              Type to search the full Iconify universe — 200,000+ icons from 150+ sets (Tabler, Material, Phosphor…).
+              {t("icons-app.type_to_search_the_full_iconify_universe")}
             </p>
           ) : (
             <div className="grid grid-cols-4 gap-2">
@@ -199,7 +199,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
             </div>
           )}
           {!onlineLoading && query.trim() && !online.length && !onlineError && (
-            <p className="text-center text-[12px] text-white/40 py-6">No icons match “{query}”</p>
+            <p className="text-center text-[12px] text-white/40 py-6">{t("icons-app.no_icons_match", { query })}</p>
           )}
         </>
       )}

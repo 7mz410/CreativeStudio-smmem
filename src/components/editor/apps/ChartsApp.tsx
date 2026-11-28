@@ -29,7 +29,7 @@ export function ChartsApp({ onClose }: AppPanelProps) {
     <div>
       <AppHeader icon={BarChart3} title={t("elements-panel.charts")} onClose={onClose} />
       <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-        Charts are native data-bound elements — select one on the canvas and hit <span className="text-white/70">{t("properties-bar.edit_data")}</span> in the toolbar to change labels, values and colours.
+        {t("charts-app.help_before")} <span className="text-white/70">{t("properties-bar.edit_data")}</span>{t("charts-app.help_after")}
       </p>
       <div className="space-y-2">
         {ROWS.map((r) => (
