@@ -248,7 +248,7 @@ export function PhotosPanel() {
       {showWeb && (
         <div className="mb-4">
           <div className="flex items-center gap-1.5 mb-2">
-            <Camera size={12} className="text-[#02C0CC]" />
+            <Camera size={12} className="text-[#EB1B3C]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
               {t("photos-panel.stock_photos")} {results ? `(${results.length})` : ''}
             </span>
@@ -294,7 +294,7 @@ export function PhotosPanel() {
                     key={t.id}
                     onClick={() => void addStock(t)}
                     disabled={busyTile !== null}
-                    className="group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
+                    className="group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10 hover:border-[#0D2D3F] transition-colors bg-[#081D29] disabled:opacity-60"
                     aria-label={tx("photos-panel.add_stock_photo_by", { v1: t.credit.author })}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
                   >
@@ -312,7 +312,7 @@ export function PhotosPanel() {
                     </span>
 
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
-                      <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
+                      <span className="h-8 px-3 rounded-full bg-[#0D2D3F] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                         {isBusy ? 'Adding…' : tx("elements-panel.add")}
                       </span>
@@ -337,7 +337,7 @@ export function PhotosPanel() {
               onClick={() => add(p)}
               className={cn(
                 'group relative aspect-[7/5] rounded-xl overflow-hidden border border-white/10',
-                'hover:border-[#7630D7] transition-colors'
+                'hover:border-[#0D2D3F] transition-colors'
               )}
               aria-label={tx("photos-panel.add_photo", { v1: p.cat })}
             >
@@ -350,7 +350,7 @@ export function PhotosPanel() {
               />
               <span className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
               <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
-                <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
+                <span className="h-8 px-3 rounded-full bg-[#0D2D3F] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                   <Plus size={12} /> {tx("elements-panel.add")}
                 </span>
               </span>

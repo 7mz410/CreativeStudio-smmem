@@ -92,10 +92,10 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-lg">
+      <DialogContent className="rounded-[28px] bg-[#0E2F42] border-white/10 text-white sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Wand2 size={17} className="text-[#02C0CC]" /> {t("top-bar.magic_resize")}
+            <Wand2 size={17} className="text-[#EB1B3C]" /> {t("top-bar.magic_resize")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
             {t("resize-dialog.resize_help_before")}
@@ -118,7 +118,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       aria-pressed={active}
                       className={cn(
                         'flex items-center gap-2.5 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5  text-start transition-colors group',
-                        active ? 'bg-[#7630D7] border-transparent' : 'hover:bg-white/10'
+                        active ? 'bg-[#0D2D3F] border-transparent' : 'hover:bg-white/10'
                       )}
                     >
                       <span
@@ -129,7 +129,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       >
                         {active && (
                           <svg viewBox="0 0 12 12" className="w-3 h-3">
-                            <path d="M2 6l2.5 2.5L10 3" fill="none" stroke="#7630D7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M2 6l2.5 2.5L10 3" fill="none" stroke="#0D2D3F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                         )}
                       </span>

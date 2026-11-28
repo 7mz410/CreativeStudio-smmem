@@ -39,7 +39,7 @@ export function AuthDialog({ open, onOpenChange, onAuthed, initialMode = 'login'
   // renders — flagged by react-hooks/set-state-in-effect).
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[400px] bg-[#16181D] border-white/10 text-white p-0 overflow-hidden">
+      <DialogContent className="sm:max-w-[400px] bg-[#0E2F42] border-white/10 text-white p-0 overflow-hidden">
         <AuthDialogForm onOpenChange={onOpenChange} onAuthed={onAuthed} initialMode={initialMode} />
       </DialogContent>
     </Dialog>
@@ -113,7 +113,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="e.g. ashiq_designs"
-                className="h-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
+                className="h-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#0D2D3F]/50"
               />
             </div>
             <div className="space-y-1.5">
@@ -128,7 +128,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={mode === 'login' ? t("auth-dialog.your_password") : t("auth-dialog.at_least_8_characters")}
-                  className="h-10 pe-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
+                  className="h-10 pe-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#0D2D3F]/50"
                 />
                 <button
                   type="button"
@@ -160,7 +160,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                 setMode(mode === 'login' ? 'register' : 'login')
                 setError(null)
               }}
-              className={cn('font-semibold text-[#00C4CC] hover:text-[#00C4CC]/80 underline-offset-2 hover:underline')}
+              className={cn('font-semibold text-[#EB1B3C] hover:text-[#EB1B3C]/80 underline-offset-2 hover:underline')}
             >
               {mode === 'login' ? t("auth-dialog.create_one_its_free") : t("auth-dialog.sign_in")}
             </button>

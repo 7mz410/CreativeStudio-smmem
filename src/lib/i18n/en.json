@@ -1775,5 +1775,9 @@
   "font-dropdown.cat_serif": "Serif",
   "font-dropdown.cat_display": "Display",
   "font-dropdown.cat_handwriting": "Handwriting",
-  "font-dropdown.cat_mono": "Mono"
+  "font-dropdown.cat_mono": "Mono",
+  "landing.perk_no_card": "No credit card, ever",
+  "landing.perk_no_watermark": "No watermarks, ever",
+  "landing.perk_8_formats": "Export in 8 formats",
+  "landing.perk_self_host": "Runs on your server too"
 }

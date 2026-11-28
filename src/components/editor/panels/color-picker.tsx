@@ -92,7 +92,7 @@ export function SwatchGrid({ value, onPick, swatches }: { value?: string; onPick
         <button
           key={c}
           onClick={() => onPick(c)}
-          className={cn('h-6 w-6 rounded-md border border-black/10 hover:scale-110 transition-transform', value === c && 'ring-2 ring-[#00C4CC] ring-offset-1')}
+          className={cn('h-6 w-6 rounded-md border border-black/10 hover:scale-110 transition-transform', value === c && 'ring-2 ring-[#EB1B3C] ring-offset-1')}
           style={{ background: c }}
           aria-label={t("properties-bar.background", { v1: c })}
         />

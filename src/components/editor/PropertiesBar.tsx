@@ -46,9 +46,9 @@ const EFFECT_PREVIEW: Record<string, React.CSSProperties> = {
   glow: { textShadow: '0 0 10px rgba(255,255,255,0.9)' },
   hollow: { color: 'transparent', WebkitTextStroke: '0.8px #fff' },
   outline: { WebkitTextStroke: '0.7px #fff' },
-  background: { background: '#EFEFEF', color: '#7630D7', padding: '2px 6px', borderRadius: 4 },
+  background: { background: '#EFEFEF', color: '#0D2D3F', padding: '2px 6px', borderRadius: 4 },
   splice: { textShadow: '0 -2px 0 rgba(255,255,255,0.4), 0 2px 0 rgba(255,255,255,0.4)' },
-  neon: { textShadow: '0 0 6px #7630D7, 0 0 14px #7630D7, 0 0 22px #9954FF' },
+  neon: { textShadow: '0 0 6px #0D2D3F, 0 0 14px #0D2D3F, 0 0 22px #9954FF' },
   echo: { textShadow: '4px 4px 0 rgba(255,255,255,0.35)' },
 }
 
@@ -89,7 +89,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
     <div
       className={cn(
         'flex items-center gap-0.5 min-w-0 overflow-x-auto cv-scroll-dark',
-        isTopbar ? 'h-14 items-center px-1' : 'h-14 items-center px-2 bg-[#16181D] border-t border-white/[0.09]'
+        isTopbar ? 'h-14 items-center px-1' : 'h-14 items-center px-2 bg-[#0E2F42] border-t border-white/[0.09]'
       )}
       aria-label={t("properties-bar.selected_element_common_controls")}
       style={{ scrollbarWidth: 'none' }}
@@ -129,7 +129,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               max={400}
               onChange={(e) => { const v = Number(e.target.value); if (v >= 6 && v <= 400) updateLive(ids, { fontSize: v }) }}
               onBlur={() => update(ids, { fontSize: text.fontSize })}
-              className="h-8 w-10 bg-white/[0.06] border-y border-white/10 text-white text-[12px] text-center outline-none focus:border-[#7630D7] [color-scheme:dark]"
+              className="h-8 w-10 bg-white/[0.06] border-y border-white/10 text-white text-[12px] text-center outline-none focus:border-[#0D2D3F] [color-scheme:dark]"
               aria-label={t("properties-bar.font_size")}
             />
             <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title={t("properties-bar.increase_font_size")} ariaLabel="Increase font size" className="! rounded-s-none">
@@ -249,7 +249,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <span className="flex items-center gap-1.5">
                 <Shrink size={13} /> {t("properties-bar.auto_fit")}
               </span>
-              <input type="checkbox" checked={!!text.autoFit} onChange={(e) => update(ids, { autoFit: e.target.checked })} className="accent-[#7630D7]" />
+              <input type="checkbox" checked={!!text.autoFit} onChange={(e) => update(ids, { autoFit: e.target.checked })} className="accent-[#0D2D3F]" />
             </label>
             <div className="text-[11px] text-white/40 leading-snug">
               {t("properties-bar.shrinks_the_font_so_the_text_fits_its_bo")}
@@ -318,7 +318,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <div className="mt-2.5 border-t border-white/[0.08] pt-2.5">
                 <div className="text-[11px] text-white/60 mb-1.5 font-medium">{t("properties-bar.background_block")}</div>
                 <div className="flex flex-wrap gap-1.5">
-                  {['#EFEFEF', '#7630D7', '#00C4CC', '#FF5C8A', '#1F2226', '#FFE066'].map((c) => (
+                  {['#EFEFEF', '#0D2D3F', '#EB1B3C', '#EB1B3C', '#123850', '#FFE066'].map((c) => (
                     <button key={c} className="cv-swatch h-6 w-6" style={{ background: c }} onClick={() => update(ids, { effectBackground: c })} data-selected={text.effectBackground === c} aria-label={t("properties-bar.background", { v1: c })} />
                   ))}
                 </div>
@@ -405,7 +405,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                 <SliderRow label={t("properties-bar.thickness")} value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
                 <label className="flex items-center justify-between text-[12px] text-white/80 mb-2.5 cursor-pointer">
                   {t("properties-bar.dashed")}
-                  <input type="checkbox" checked={line.dashed} onChange={(e) => update(ids, { dashed: e.target.checked })} className="accent-[#7630D7]" />
+                  <input type="checkbox" checked={line.dashed} onChange={(e) => update(ids, { dashed: e.target.checked })} className="accent-[#0D2D3F]" />
                 </label>
                 <div className="flex gap-1.5">
                   <TBtn onClick={() => update(ids, { arrowEnd: !line.arrowEnd })} dataActive={line.arrowEnd} title={t("properties-bar.arrow_end")} ariaLabel="Arrow end">→</TBtn>
@@ -472,7 +472,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               href={image.credit.url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
+              className="text-[11px] font-semibold text-[#EB1B3C] bg-[#EB1B3C]/10 border border-[#EB1B3C]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${image.credit.license}${image.credit.url ? ` — ${image.credit.url}` : ''}`}
               aria-label={t("properties-bar.stock_photo_by_on", { v1: image.credit.author, v2: image.credit.provider })}
             >
@@ -553,7 +553,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             trim={undefined}
           />
           {audio.bpm ? (
-            <span className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title={t("properties-bar.detected_tempo_beat_sync_grid")}>
+            <span className="text-[11px] font-semibold text-[#EB1B3C] bg-[#EB1B3C]/10 border border-[#EB1B3C]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title={t("properties-bar.detected_tempo_beat_sync_grid")}>
               {Math.round(audio.bpm)} BPM
             </span>
           ) : null}
@@ -564,7 +564,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               href={audio.credit.url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
+              className="text-[11px] font-semibold text-[#EB1B3C] bg-[#EB1B3C]/10 border border-[#EB1B3C]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${audio.credit.license}${audio.credit.url ? ` — ${audio.credit.url}` : ''}`}
               aria-label={t("properties-bar.audio_by_on", { v1: audio.credit.author, v2: audio.credit.provider })}
             >
@@ -597,7 +597,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               href={video.credit.url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
+              className="text-[11px] font-semibold text-[#EB1B3C] bg-[#EB1B3C]/10 border border-[#EB1B3C]/25 rounded-full px-2 py-0.5 shrink-0 max-w-[190px] truncate"
               title={`${video.credit.license}${video.credit.url ? ` — ${video.credit.url}` : ''}`}
               aria-label={t("properties-bar.stock_video_by_on", { v1: video.credit.author, v2: video.credit.provider })}
             >
@@ -850,7 +850,7 @@ function EmbedToolbar({ embed, ids }: { embed: EmbedElement; ids: string[] }) {
           onKeyDown={(e) => {
             if (e.key === 'Enter' && editingUrl.trim()) update(ids, { url: editingUrl.trim(), title: undefined })
           }}
-          className="w-full h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white outline-none focus:border-[#7630D7]"
+          className="w-full h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white outline-none focus:border-[#0D2D3F]"
           aria-label={t("properties-bar.embed_url")}
         />
         <div className="flex gap-1.5 mt-2">
@@ -926,7 +926,7 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
               onClick={() => setRatio(!ratio)}
               title={t("properties-bar.lock_aspect_ratio")}
             >
-              <Lock size={12} className={ratio ? 'text-[#7630D7]' : 'opacity-50'} />
+              <Lock size={12} className={ratio ? 'text-[#0D2D3F]' : 'opacity-50'} />
               {t("properties-bar.ratio")}
             </button>
           </div>
@@ -950,12 +950,12 @@ function MaskThumb({ shape, sides, innerRatio, active }: { shape: string; sides?
       {pts ? (
         <polygon
           points={pts.map(([x, y]) => `${x},${y}`).join(' ')}
-          fill={active ? '#02C0CC33' : '#FFFFFF22'}
-          stroke={active ? '#02C0CC' : '#FFFFFF66'}
+          fill={active ? '#EB1B3C33' : '#FFFFFF22'}
+          stroke={active ? '#EB1B3C' : '#FFFFFF66'}
           strokeWidth={4}
         />
       ) : (
-        <rect x={10} y={10} width={80} height={80} rx={10} fill="none" stroke={active ? '#02C0CC' : '#FFFFFF66'} strokeWidth={4} strokeDasharray="10 8" />
+        <rect x={10} y={10} width={80} height={80} rx={10} fill="none" stroke={active ? '#EB1B3C' : '#FFFFFF66'} strokeWidth={4} strokeDasharray="10 8" />
       )}
     </svg>
   )
@@ -989,7 +989,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
             aria-label={MASK_SHAPE_LABELS[m]}
             className={cn(
               'h-[38px] rounded-lg border flex items-center justify-center p-1 transition-colors',
-              current === m ? 'border-[#02C0CC] bg-[#02C0CC]/10' : 'border-white/10 hover:border-white/30'
+              current === m ? 'border-[#EB1B3C] bg-[#EB1B3C]/10' : 'border-white/10 hover:border-white/30'
             )}
           >
             <MaskThumb shape={m} sides={el.maskSides} innerRatio={el.maskInnerRatio} active={current === m} />
@@ -1082,7 +1082,7 @@ function ImageFilterPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
             onClick={() => update(ids, { filter: p.id, filterIntensity: p.id === 'none' ? 100 : intensity })}
             className={cn(
               'rounded-lg overflow-hidden border transition-colors',
-              active === p.id ? 'border-[#7630D7] bg-white/[0.13]' : 'border-white/10 hover:border-white/25'
+              active === p.id ? 'border-[#0D2D3F] bg-white/[0.13]' : 'border-white/10 hover:border-white/25'
             )}
           >
             <FilterThumb image={image} preset={p.id} intensity={intensity} />
@@ -1143,7 +1143,7 @@ function SliderRowMini({ label, value, min, max, onChange, onCommit }: { label: 
       <input
         type="range"
         className="cv-slider w-full"
-        style={{ background: `linear-gradient(to right, #7630D7 ${((value - min) / (max - min)) * 100}%, rgba(255,255,255,0.14) ${((value - min) / (max - min)) * 100}%)` }}
+        style={{ background: `linear-gradient(to right, #0D2D3F ${((value - min) / (max - min)) * 100}%, rgba(255,255,255,0.14) ${((value - min) / (max - min)) * 100}%)` }}
         min={min}
         max={max}
         value={value}
@@ -1169,7 +1169,7 @@ function NumField({ label, value, onCommit, suffix }: { label: string; value: nu
           onChange={(e) => setV(e.target.value)}
           onBlur={() => { setEditing(false); const n = Number(v); if (!Number.isNaN(n)) onCommit(n) }}
           onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}
-          className="h-7 w-full rounded-lg bg-white/[0.07] border border-white/10 px-1 text-[11px] text-white text-center outline-none focus:border-[#7630D7] [color-scheme:dark]"
+          className="h-7 w-full rounded-lg bg-white/[0.07] border border-white/10 px-1 text-[11px] text-white text-center outline-none focus:border-[#0D2D3F] [color-scheme:dark]"
           aria-label={label}
         />
         {suffix && <span className="absolute end-1.5 top-1/2 -translate-y-1/2 text-[9px] text-white/35 pointer-events-none">{suffix}</span>}
@@ -1232,7 +1232,7 @@ function PluginToolbar({ plugin, ids }: { plugin: PluginElement; ids: string[] }
         spec.schema.slice(0, 5).map((raw) => {
           const f = raw as { key: string; type: string; label: string; min?: number; max?: number; step?: number; maxLength?: number; options?: { value: string; label: string }[] }
           const value = plugin.data[f.key]
-          const inputCls = 'h-7 rounded-lg bg-white/[0.07] border border-white/10 px-1.5 text-[11px] text-white outline-none focus:border-[#7630D7] [color-scheme:dark]'
+          const inputCls = 'h-7 rounded-lg bg-white/[0.07] border border-white/10 px-1.5 text-[11px] text-white outline-none focus:border-[#0D2D3F] [color-scheme:dark]'
           return (
             <label key={f.key} className="flex items-center gap-1.5 shrink-0" title={f.label}>
               <span className="text-[10px] text-white/45">{f.label}</span>
@@ -1264,7 +1264,7 @@ function PluginToolbar({ plugin, ids }: { plugin: PluginElement; ids: string[] }
               {f.type === 'color' && (
                 <input
                   type="color"
-                  defaultValue={typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : '#7630D7'}
+                  defaultValue={typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : '#0D2D3F'}
                   onBlur={(e) => { const v = e.target.value; if (v !== plugin.data[f.key]) void patchData({ [f.key]: v }) }}
                   className="h-7 w-8 rounded-lg border border-white/10 bg-transparent cursor-pointer"
                   aria-label={f.label}
@@ -1421,7 +1421,7 @@ function ChartToggle({ label, active, onClick }: { label: string; active: boolea
       aria-pressed={active}
       className={cn(
         'h-7 rounded-md px-2.5 text-[11px] border transition-colors shrink-0',
-        active ? 'bg-[#7630D7] border-[#7630D7] text-white' : 'bg-white/[0.05] border-white/10 text-white/60 hover:text-white'
+        active ? 'bg-[#0D2D3F] border-[#0D2D3F] text-white' : 'bg-white/[0.05] border-white/10 text-white/60 hover:text-white'
       )}
     >
       {label}
@@ -1450,12 +1450,12 @@ function ChartNumInput({ value, onCommit, ariaLabel, className }: { value: numbe
       onKeyDown={(e) => {
         if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
       }}
-      className={cn('w-14 bg-white/[0.06] rounded-md px-1.5 py-1 text-[12px] text-white/90 border border-white/10 focus:border-[#7630D7] outline-none tabular-nums', className)}
+      className={cn('w-14 bg-white/[0.06] rounded-md px-1.5 py-1 text-[12px] text-white/90 border border-white/10 focus:border-[#0D2D3F] outline-none tabular-nums', className)}
     />
   )
 }
 
-const CV_INPUT_CLS = 'bg-white/[0.06] rounded-md px-1.5 py-1 text-[12px] text-white/90 border border-white/10 focus:border-[#7630D7] outline-none'
+const CV_INPUT_CLS = 'bg-white/[0.06] rounded-md px-1.5 py-1 text-[12px] text-white/90 border border-white/10 focus:border-[#0D2D3F] outline-none'
 
 function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] }) {
   const update = useEditorStore((s) => s.updateElements)
@@ -1558,7 +1558,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
             <table className="border-collapse text-[12px]">
               <thead>
                 <tr>
-                  <th className="sticky start-0 bg-[#1B1D24] z-10 pe-2 pb-2  text-start text-white/40 font-medium text-[10px] w-[128px]">Series \ Labels</th>
+                  <th className="sticky start-0 bg-[#0E2F42] z-10 pe-2 pb-2  text-start text-white/40 font-medium text-[10px] w-[128px]">Series \ Labels</th>
                   {chart.labels.map((l, i) => (
                     <th key={i} className="px-1 pb-2">
                       <input value={l} onChange={(e) => setLabel(i, e.target.value)} aria-label={t("properties-bar.label", { v1: i + 1 })} className={cn(CV_INPUT_CLS, 'w-16')} />
@@ -1579,7 +1579,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
               <tbody>
                 {chart.series.map((sr, si) => (
                   <tr key={si}>
-                    <td className="sticky start-0 bg-[#1B1D24] z-10 pe-2 pb-2">
+                    <td className="sticky start-0 bg-[#0E2F42] z-10 pe-2 pb-2">
                       <div className="flex items-center gap-1">
                         <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={t("properties-bar.series_colour", { v1: si + 1 })} />
                         <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={t("properties-bar.series_name", { v1: si + 1 })} className={cn(CV_INPUT_CLS, 'w-16')} />

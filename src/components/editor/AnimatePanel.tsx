@@ -92,7 +92,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-4 pt-4 pb-3 shrink-0">
         <h2 className="font-bold text-sm text-white flex items-center gap-2">
-          <Zap size={15} className="text-[#02C0CC]" /> {tx("top-bar.animate")}
+          <Zap size={15} className="text-[#EB1B3C]" /> {tx("top-bar.animate")}
         </h2>
         <Button
           variant="ghost"
@@ -129,14 +129,14 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
           <div className="space-y-4">
             {/* Magic Animate */}
             <button
-              className="w-full rounded-xl bg-gradient-to-r from-[#00C4CC] to-[#7630D7] p-[1px] cursor-pointer group"
+              className="w-full rounded-xl bg-gradient-to-r from-[#EB1B3C] to-[#0D2D3F] p-[1px] cursor-pointer group"
               onClick={() => {
                 magicAnimateCurrentPage(speed)
                 toast({ title: tx("animate-panel.magic_animate_applied"), description: tx("animate-panel.every_element_got_a_fitting") })
               }}
             >
-              <div className="rounded-[11px] bg-[#16181D] px-3 py-3 flex items-center gap-2.5 group-hover:bg-transparent transition-colors">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center shrink-0">
+              <div className="rounded-[11px] bg-[#0E2F42] px-3 py-3 flex items-center gap-2.5 group-hover:bg-transparent transition-colors">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#EB1B3C] to-[#0D2D3F] flex items-center justify-center shrink-0">
                   <Sparkles size={16} className="text-white" />
                 </div>
                 <div className=" text-start">
@@ -151,7 +151,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[11px] font-semibold text-white/60">{tx("animate-panel.animation_speed")}</span>
                 <button
-                  className="text-[10px] text-[#02C0CC] font-semibold cursor-pointer"
+                  className="text-[10px] text-[#EB1B3C] font-semibold cursor-pointer"
                   onClick={() => setShowSpeed((v) => !v)}
                 >
                   {showSpeed ? t("animate-panel.hide_presets") : t("animate-panel.show_presets")}
@@ -165,7 +165,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                       onClick={() => setSpeed(s)}
                       className={cn(
                         'rounded-lg border px-2 py-1.5 text-[11px] font-semibold capitalize cursor-pointer transition-colors',
-                        speed === s ? 'border-[#02C0CC] bg-[#02C0CC]/10 text-white' : 'border-white/10 text-white/60 hover:border-white/25'
+                        speed === s ? 'border-[#EB1B3C] bg-[#EB1B3C]/10 text-white' : 'border-white/10 text-white/60 hover:border-white/25'
                       )}
                     >
                       {s}
@@ -187,7 +187,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     className={cn(
                       'rounded-lg border px-2.5 py-2  text-start cursor-pointer transition-colors',
                       pageTransition?.kind === t.kind
-                        ? 'border-[#02C0CC] bg-[#02C0CC]/10'
+                        ? 'border-[#EB1B3C] bg-[#EB1B3C]/10'
                         : 'border-white/10 hover:border-white/25'
                     )}
                   >
@@ -212,7 +212,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     onChange={(e) =>
                       setPageTransition({ ...pageTransition, duration: Number(e.target.value) })
                     }
-                    className="w-full accent-[#02C0CC]"
+                    className="w-full accent-[#EB1B3C]"
                     aria-label={tx("animate-panel.transition_duration")}
                   />
                   {(pageTransition.kind === 'slide') && (
@@ -225,7 +225,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                           className={cn(
                             'flex-1 rounded-md border py-1.5 flex items-center justify-center cursor-pointer',
                             (pageTransition.direction ?? 'left') === d.id
-                              ? 'border-[#02C0CC] bg-[#02C0CC]/10 text-white'
+                              ? 'border-[#EB1B3C] bg-[#EB1B3C]/10 text-white'
                               : 'border-white/10 text-white/50 hover:border-white/25'
                           )}
                         >
@@ -293,7 +293,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                       className={cn(
                         'rounded-lg border px-2 py-2 text-center cursor-pointer transition-colors',
                         (selectedAnim?.kind ?? 'none') === k.kind
-                          ? 'border-[#02C0CC] bg-[#02C0CC]/10'
+                          ? 'border-[#EB1B3C] bg-[#EB1B3C]/10'
                           : 'border-white/10 hover:border-white/25'
                       )}
                     >
@@ -318,7 +318,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                         step={0.1}
                         value={selectedAnim.duration}
                         onChange={(e) => patchAnim({ duration: Number(e.target.value) })}
-                        className="w-full accent-[#02C0CC]"
+                        className="w-full accent-[#EB1B3C]"
                         aria-label={tx("animate-panel.animation_duration")}
                       />
                     </div>
@@ -334,7 +334,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                         step={0.1}
                         value={selectedAnim.delay}
                         onChange={(e) => patchAnim({ delay: Number(e.target.value) })}
-                        className="w-full accent-[#02C0CC]"
+                        className="w-full accent-[#EB1B3C]"
                         aria-label={tx("animate-panel.animation_delay")}
                       />
                     </div>
@@ -348,7 +348,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                             className={cn(
                               'rounded-md border py-1 text-[10px] font-semibold cursor-pointer',
                               (selectedAnim.easing ?? 'easeOut') === e.id
-                                ? 'border-[#02C0CC] bg-[#02C0CC]/10 text-white'
+                                ? 'border-[#EB1B3C] bg-[#EB1B3C]/10 text-white'
                                 : 'border-white/10 text-white/50 hover:border-white/25'
                             )}
                           >
@@ -369,7 +369,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                               className={cn(
                                 'flex-1 rounded-md border py-1.5 flex items-center justify-center cursor-pointer',
                                 (selectedAnim.direction ?? 'up') === d.id
-                                  ? 'border-[#02C0CC] bg-[#02C0CC]/10 text-white'
+                                  ? 'border-[#EB1B3C] bg-[#EB1B3C]/10 text-white'
                                   : 'border-white/10 text-white/50 hover:border-white/25'
                               )}
                             >
@@ -398,7 +398,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
 }
 
 function AnimationGlyph({ kind }: { kind: AnimationKind }) {
-  const cls = 'mx-auto w-7 h-7 rounded-md bg-white/[0.06] flex items-center justify-center text-[#02C0CC]'
+  const cls = 'mx-auto w-7 h-7 rounded-md bg-white/[0.06] flex items-center justify-center text-[#EB1B3C]'
   switch (kind) {
     case 'none':
       return <div className={cls}><RotateCcw size={12} /></div>
@@ -437,7 +437,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
         <select
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value || undefined)}
-          className="min-w-0 flex-1 rounded-md border border-white/10 bg-[#16181D] px-2 py-1.5 text-[11px] text-white/85 outline-none focus:border-[#02C0CC]"
+          className="min-w-0 flex-1 rounded-md border border-white/10 bg-[#0E2F42] px-2 py-1.5 text-[11px] text-white/85 outline-none focus:border-[#EB1B3C]"
           aria-label={label}
         >
           <option value="">{tx("animate-panel.none")}</option>

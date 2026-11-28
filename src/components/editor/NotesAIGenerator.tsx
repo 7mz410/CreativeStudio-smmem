@@ -71,7 +71,7 @@ export function NotesAIGenerator() {
   return (
     <>
       <button
-        className="flex items-center gap-1 text-[11px] text-[#02C0CC] hover:text-[#4de0e8] px-1.5 h-7 rounded-md hover:bg-[#02C0CC]/10 font-semibold"
+        className="flex items-center gap-1 text-[11px] text-[#EB1B3C] hover:text-[#4de0e8] px-1.5 h-7 rounded-md hover:bg-[#EB1B3C]/10 font-semibold"
         onClick={() => void generate()}
         disabled={busy}
         title={t("notes-aigenerator.generate_speaker_notes_for_every_page_wi")}
@@ -86,7 +86,7 @@ export function NotesAIGenerator() {
         <DialogContent className="max-w-[560px] max-h-[80vh] overflow-y-auto rounded-2xl bg-[#14161B] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-1.5 text-[15px]">
-              <NotebookPen size={15} className="text-[#02C0CC]" /> {t("notes-aigenerator.speaker_notes_review_edit")}
+              <NotebookPen size={15} className="text-[#EB1B3C]" /> {t("notes-aigenerator.speaker_notes_review_edit")}
             </DialogTitle>
           </DialogHeader>
           <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
@@ -111,7 +111,7 @@ export function NotesAIGenerator() {
                   onChange={(e) =>
                     setDraft((d) => d.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))
                   }
-                  className="w-full h-20 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[12.5px] text-white/85 focus:outline-none focus:border-[#02C0CC]"
+                  className="w-full h-20 resize-none rounded-lg bg-black/30 border border-white/10 px-2.5 py-2 text-[12.5px] text-white/85 focus:outline-none focus:border-[#EB1B3C]"
                   aria-label={t("notes-aigenerator.notes_for_page", { v1: n.page })}
                   maxLength={600}
                 />

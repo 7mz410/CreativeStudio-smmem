@@ -225,7 +225,7 @@ export function AudioPanel() {
                 onClick={() => setCat(c)}
                 className={cn(
                   'rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors',
-                  cat === c ? 'bg-[#7630D7] text-white' : 'bg-white/5 text-white/60 hover:bg-white/10',
+                  cat === c ? 'bg-[#0D2D3F] text-white' : 'bg-white/5 text-white/60 hover:bg-white/10',
                 )}
                 aria-pressed={cat === c}
               >
@@ -237,13 +237,13 @@ export function AudioPanel() {
             {pack.map((s) => (
               <div
                 key={s.id}
-                className="group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2 hover:border-[#7630D7]/60"
+                className="group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2 hover:border-[#0D2D3F]/60"
               >
                 <button
                   onClick={() => playSfx(s.id)}
                   title={`Play ${s.label}`}
                   aria-label={`Play ${s.label}`}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/70 transition-colors hover:bg-[#7630D7]/40 hover:text-white"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/70 transition-colors hover:bg-[#0D2D3F]/40 hover:text-white"
                 >
                   <Volume2 size={14} />
                 </button>
@@ -308,7 +308,7 @@ export function AudioPanel() {
               {results.map((tile) => (
                 <div
                   key={tile.id}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2 hover:border-[#7630D7]/60"
+                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2 hover:border-[#0D2D3F]/60"
                 >
                   <button
                     onClick={() => {
@@ -317,7 +317,7 @@ export function AudioPanel() {
                     }}
                     title={`Play ${tile.name}`}
                     aria-label={`Play ${tile.name}`}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/70 transition-colors hover:bg-[#7630D7]/40 hover:text-white"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-white/70 transition-colors hover:bg-[#0D2D3F]/40 hover:text-white"
                   >
                     <Volume2 size={14} />
                   </button>
@@ -354,7 +354,7 @@ export function AudioPanel() {
               'mt-2 flex w-full items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-semibold transition-colors',
               recording
                 ? 'border-red-400/40 bg-red-500/20 text-red-200 hover:bg-red-500/30'
-                : 'border-white/10 bg-white/[0.03] text-white/80 hover:border-[#7630D7]/60 hover:bg-[#7630D7]/15',
+                : 'border-white/10 bg-white/[0.03] text-white/80 hover:border-[#0D2D3F]/60 hover:bg-[#0D2D3F]/15',
             )}
             data-testid="voiceover-button"
             aria-pressed={recording}

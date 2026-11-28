@@ -15,7 +15,7 @@ export function TextPanel() {
       {/* canva signature purple pill */}
       <button
         onClick={() => addText('body')}
-        className="w-full h-11 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors mt-1 shadow-lg shadow-[#7630D7]/25"
+        className="w-full h-11 rounded-full bg-[#0D2D3F] hover:bg-[#8B5CF6] text-white text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors mt-1 shadow-lg shadow-[#0D2D3F]/25"
         aria-label={t("text-panel.add_a_text_box")}
       >
         <Plus size={16} /> {t("text-panel.add_a_text_box")}
@@ -27,14 +27,14 @@ export function TextPanel() {
           onClick={() => addTextStyled({ text: t("text-panel.draft_magic_copy_with_canvix"), fontSize: 28, fontFamily: 'Poppins', width: 640 })}
           aria-label={t("ai-config.magic_write")}
         >
-          <Sparkles size={13} className="text-[#02C0CC]" /> {t("ai-config.magic_write")}
+          <Sparkles size={13} className="text-[#EB1B3C]" /> {t("ai-config.magic_write")}
         </button>
       </div>
 
       <div className="space-y-2 mt-5">
         <button
           onClick={() => addText('heading')}
-          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all flex items-center gap-3"
           aria-label={t("text-panel.add_a_heading")}
         >
           <Heading1 size={20} className="text-white/50" />
@@ -42,7 +42,7 @@ export function TextPanel() {
         </button>
         <button
           onClick={() => addText('subheading')}
-          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all flex items-center gap-3"
           aria-label={t("text-panel.add_a_subheading")}
         >
           <Heading2 size={18} className="text-white/50" />
@@ -50,7 +50,7 @@ export function TextPanel() {
         </button>
         <button
           onClick={() => addText('body')}
-          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
+          className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all flex items-center gap-3"
           aria-label={t("text-panel.add_body_text")}
         >
           <TypeIcon size={16} className="text-white/50" />
@@ -80,7 +80,7 @@ export function TextPanel() {
                 y: undefined,
               })
             }}
-            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all  text-start"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all  text-start"
             aria-label={t("text-panel.add_font_pairing", { v1: style.name })}
           >
             <div
@@ -114,7 +114,7 @@ export function TextPanel() {
           </span>
           <span className="text-white/40 text-[11px]">{t("text-panel.body_font")}</span>
           <button
-            className="ms-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#7630D7] text-[11px] font-semibold text-white transition-colors shrink-0"
+            className="ms-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#0D2D3F] text-[11px] font-semibold text-white transition-colors shrink-0"
             onClick={() => {
               addTextStyled({ text: t("text-panel.brand_heading_sample"), fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
               addTextStyled({ text: t("text-panel.and_its_matching_brand_body"), fontFamily: brand.bodyFont, fontSize: 26, width: 620 })

@@ -111,7 +111,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                   onKeyDown={(e) => { if (e.key === 'Enter') tryHex() }}
                   onBlur={tryHex}
                   className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-                  placeholder="Try “blue” or “#00c4cc”"
+                  placeholder="Try “blue” or “#eb1b3c”"
                   maxLength={9}
                 />
               </div>
@@ -125,7 +125,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                   style={{ background: 'conic-gradient(from 0deg, #ff004c, #ff7a00, #ffe600, #4dff00, #00ffc8, #00c2ff, #4d00ff, #ff00d4, #ff004c)' }}
                 >
                   <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="h-5 w-5 rounded-full bg-[#1a1b22] flex items-center justify-center">
+                    <span className="h-5 w-5 rounded-full bg-[#16405A] flex items-center justify-center">
                       <Plus size={12} className="text-white" />
                     </span>
                   </span>
@@ -184,8 +184,8 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                   ))}
                   <button
                     className="cv-swatch h-7 w-7"
-                    style={{ background: `radial-gradient(circle, ${gradient?.from ?? '#7D2AE8'}, ${gradient?.to ?? '#00C4CC'})` }}
-                    onClick={() => onGradient({ type: 'radial', from: gradient?.from ?? '#7D2AE8', to: gradient?.to ?? '#00C4CC', angle: 0 }, true)}
+                    style={{ background: `radial-gradient(circle, ${gradient?.from ?? '#0D2D3F'}, ${gradient?.to ?? '#EB1B3C'})` }}
+                    onClick={() => onGradient({ type: 'radial', from: gradient?.from ?? '#0D2D3F', to: gradient?.to ?? '#EB1B3C', angle: 0 }, true)}
                     aria-label={t("color-menu.radial_gradient")}
                     title={t("color-menu.radial_gradient")}
                   />
@@ -201,7 +201,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                           onClick={() => onGradient({ ...gradient, type: kind }, true)}
                           className={cn(
                             'flex-1 h-7 rounded-lg text-[11px] font-semibold capitalize transition-colors',
-                            gradient.type === kind ? 'bg-[#7630D7] text-white' : 'bg-white/[0.08] text-white/70 hover:bg-white/[0.14]'
+                            gradient.type === kind ? 'bg-[#0D2D3F] text-white' : 'bg-white/[0.08] text-white/70 hover:bg-white/[0.14]'
                           )}
                         >
                           {kind === 'linear' ? t('color-menu.linear') : t('color-menu.radial')}
@@ -220,7 +220,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
                           value={gradient.angle}
                           onChange={(e) => onGradient({ ...gradient, angle: Number(e.target.value) }, false)}
                           onPointerUp={() => onGradient(gradient, true)}
-                          className="flex-1 accent-[#7630D7] h-1.5"
+                          className="flex-1 accent-[#0D2D3F] h-1.5"
                           aria-label={t("color-menu.gradient_angle")}
                         />
                         <span className="text-[10px] text-white/70 w-8  text-end tabular-nums">{gradient.angle}°</span>

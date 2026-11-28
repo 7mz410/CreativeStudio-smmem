@@ -32,7 +32,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
   const submit = () => onSearch?.(q.trim())
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#0E2F42] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">{title}</h3>
@@ -47,7 +47,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
 
       {searchPlaceholder && (
         <div className="px-4 pt-3 pb-2 shrink-0">
-          <div className="flex rounded-xl border border-white/10 bg-white/[0.05] focus-within:border-[#7630D7] transition-colors h-10 items-center px-3 gap-2">
+          <div className="flex rounded-xl border border-white/10 bg-white/[0.05] focus-within:border-[#0D2D3F] transition-colors h-10 items-center px-3 gap-2">
             <Search size={15} className="text-white/40 shrink-0" />
             <input
               value={q}
@@ -70,9 +70,9 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
               aria-label={t("aivideo-card.generate_with_ai")}
               title={t("panel-shell.generate_with_ai_open_source_roadmap")}
             >
-              <Sparkles size={14} className="text-[#02C0CC]" /> {t("image-ai.generate")}
+              <Sparkles size={14} className="text-[#EB1B3C]" /> {t("image-ai.generate")}
             </button>
-            <button className="w-[104px] h-10  rounded-e-xl  rounded-s-none bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t("panel-shell.search")}>
+            <button className="w-[104px] h-10  rounded-e-xl  rounded-s-none bg-[#0D2D3F] hover:bg-[#8B5CF6] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t("panel-shell.search")}>
               {t("panel-shell.search")}
             </button>
           </div>

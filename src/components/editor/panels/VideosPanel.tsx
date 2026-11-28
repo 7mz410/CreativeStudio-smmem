@@ -167,7 +167,7 @@ export function VideosPanel() {
       {showResults ? (
         <div className="mb-2">
           <div className="flex items-center gap-1.5 mb-2">
-            <Clapperboard size={12} className="text-[#02C0CC]" />
+            <Clapperboard size={12} className="text-[#EB1B3C]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
               {t("videos-panel.stock_videos")} {results ? `(${results.length})` : ''}
             </span>
@@ -201,7 +201,7 @@ export function VideosPanel() {
                     onMouseEnter={() => setHovered(t.id)}
                     onMouseLeave={() => setHovered((h) => (h === t.id ? null : h))}
                     disabled={busyTile !== null}
-                    className="group relative rounded-xl overflow-hidden border border-white/10 hover:border-[#7630D7] transition-colors bg-[#0F1015] disabled:opacity-60"
+                    className="group relative rounded-xl overflow-hidden border border-white/10 hover:border-[#0D2D3F] transition-colors bg-[#081D29] disabled:opacity-60"
                     style={{ aspectRatio: aspect }}
                     aria-label={tx("videos-panel.add_stock_video_by", { v1: t.credit.author })}
                     title={`${t.credit.provider} · ${t.credit.author} — ${t.credit.license}`}
@@ -242,7 +242,7 @@ export function VideosPanel() {
                     ) : null}
 
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
-                      <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
+                      <span className="h-8 px-3 rounded-full bg-[#0D2D3F] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                         {isBusy ? 'Adding…' : tx("elements-panel.add")}
                       </span>

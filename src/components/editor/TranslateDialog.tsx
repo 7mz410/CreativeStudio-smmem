@@ -132,10 +132,10 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
+      <DialogContent className="rounded-[28px] bg-[#0E2F42] border-white/10 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-lg font-bold flex items-center gap-2">
-            <Languages size={17} className="text-[#02C0CC]" /> {tx("translate-dialog.translate_design")}
+            <Languages size={17} className="text-[#EB1B3C]" /> {tx("translate-dialog.translate_design")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
             {texts.length + cellEntries.length
@@ -156,7 +156,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
                   className={cn(
                     'flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 border  text-start transition-colors',
                     active
-                      ? 'bg-[#7630D7] border-transparent'
+                      ? 'bg-[#0D2D3F] border-transparent'
                       : 'bg-white/5 border-white/10 hover:bg-white/10'
                   )}
                 >

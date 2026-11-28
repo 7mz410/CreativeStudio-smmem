@@ -44,7 +44,7 @@ export function LeftRail({ vertical = true }: { vertical?: boolean }) {
   return (
     <nav
       className={cn(
-        'bg-[#1D1F26] shrink-0 z-30  border-e border-white/[0.06]',
+        'bg-[#0A2433] shrink-0 z-30  border-e border-white/[0.06]',
         vertical ? 'w-[72px] flex flex-col items-center pt-1 gap-0.5' : 'flex items-center justify-around px-2 h-14 overflow-x-auto cv-scroll-dark'
       )}
       aria-label={t("left-rail.editor_tools")}
@@ -58,7 +58,7 @@ export function LeftRail({ vertical = true }: { vertical?: boolean }) {
               className={cn(
                 'flex flex-col items-center justify-center gap-1 transition-colors text-white/60 hover:text-white',
                 vertical ? 'w-[72px] h-[72px] rounded-2xl' : 'w-16 h-11 shrink-0 rounded-xl',
-                active && 'bg-[#2A2C35] text-white'
+                active && 'bg-[#16405A] text-white'
               )}
               aria-label={p.label}
               aria-pressed={active}

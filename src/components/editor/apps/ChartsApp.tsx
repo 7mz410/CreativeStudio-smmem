@@ -53,9 +53,9 @@ function ChartRow({ icon: Icon, name, desc, onAdd }: { icon: typeof BarChart3; n
           onAdd()
         }
       }}
-      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 hover:border-[#7630D7] transition-colors cursor-pointer focus:outline-none focus-visible:border-[#7630D7]"
+      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 hover:border-[#0D2D3F] transition-colors cursor-pointer focus:outline-none focus-visible:border-[#0D2D3F]"
     >
-      <Icon size={18} className="text-[#02C0CC] shrink-0" />
+      <Icon size={18} className="text-[#EB1B3C] shrink-0" />
       <div className="min-w-0 flex-1">
         <div className="text-[13px] font-semibold text-white">{name}</div>
         <div className="text-[11px] text-white/45 truncate">{desc}</div>

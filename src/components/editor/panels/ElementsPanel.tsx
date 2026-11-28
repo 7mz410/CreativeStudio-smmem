@@ -81,9 +81,9 @@ const GRAPHIC_GROUPS: { name: string; ids: string[] }[] = [
 
 const TABLE_STYLES: { id: TableStyle; label: string; swatch: React.CSSProperties }[] = [
   { id: 'classic', label: tx("elements-panel.classic"), swatch: { background: '#FFFFFF', border: '1px solid #E0E1E6' } },
-  { id: 'minimal', label: tx("elements-panel.minimal"), swatch: { background: '#FFFFFF', borderTop: '2px solid #7630D7' } },
-  { id: 'bold', label: tx("canvas-stage.bold"), swatch: { background: '#F6F2FC', border: '2px solid #7630D7' } },
-  { id: 'soft', label: tx("elements-panel.soft"), swatch: { background: '#F2FBFC', border: '1px solid #02C0CC' } },
+  { id: 'minimal', label: tx("elements-panel.minimal"), swatch: { background: '#FFFFFF', borderTop: '2px solid #0D2D3F' } },
+  { id: 'bold', label: tx("canvas-stage.bold"), swatch: { background: '#F6F2FC', border: '2px solid #0D2D3F' } },
+  { id: 'soft', label: tx("elements-panel.soft"), swatch: { background: '#F2FBFC', border: '1px solid #EB1B3C' } },
 ]
 
 /** v0.11.3: category strip config — one source of truth so every tab shares metrics. */
@@ -105,9 +105,9 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
     label: tx("elements-panel.bar"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
-        <rect x="4" y="14" width="8" height="22" rx="2" fill="#7630D7" />
-        <rect x="16" y="8" width="8" height="28" rx="2" fill="#02C0CC" />
-        <rect x="28" y="18" width="8" height="18" rx="2" fill="#FF5C8A" />
+        <rect x="4" y="14" width="8" height="22" rx="2" fill="#0D2D3F" />
+        <rect x="16" y="8" width="8" height="28" rx="2" fill="#EB1B3C" />
+        <rect x="28" y="18" width="8" height="18" rx="2" fill="#EB1B3C" />
         <rect x="40" y="4" width="8" height="32" rx="2" fill="#FFD166" />
       </svg>
     ),
@@ -117,12 +117,12 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
     label: tx("properties-bar.line"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
-        <polyline points="4,30 18,22 30,26 44,10 52,14" fill="none" stroke="#7630D7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="4" cy="30" r="3" fill="#7630D7" />
-        <circle cx="18" cy="22" r="3" fill="#7630D7" />
-        <circle cx="30" cy="26" r="3" fill="#7630D7" />
-        <circle cx="44" cy="10" r="3" fill="#7630D7" />
-        <circle cx="52" cy="14" r="3" fill="#7630D7" />
+        <polyline points="4,30 18,22 30,26 44,10 52,14" fill="none" stroke="#0D2D3F" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="4" cy="30" r="3" fill="#0D2D3F" />
+        <circle cx="18" cy="22" r="3" fill="#0D2D3F" />
+        <circle cx="30" cy="26" r="3" fill="#0D2D3F" />
+        <circle cx="44" cy="10" r="3" fill="#0D2D3F" />
+        <circle cx="52" cy="14" r="3" fill="#0D2D3F" />
       </svg>
     ),
   },
@@ -131,8 +131,8 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
     label: tx("elements-panel.donut"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
-        <circle cx="28" cy="20" r="14" fill="none" stroke="#7630D7" strokeWidth="8" strokeDasharray="44 88" transform="rotate(-90 28 20)" />
-        <circle cx="28" cy="20" r="14" fill="none" stroke="#02C0CC" strokeWidth="8" strokeDasharray="30 88" strokeDashoffset="-44" transform="rotate(-90 28 20)" />
+        <circle cx="28" cy="20" r="14" fill="none" stroke="#0D2D3F" strokeWidth="8" strokeDasharray="44 88" transform="rotate(-90 28 20)" />
+        <circle cx="28" cy="20" r="14" fill="none" stroke="#EB1B3C" strokeWidth="8" strokeDasharray="30 88" strokeDashoffset="-44" transform="rotate(-90 28 20)" />
         <circle cx="28" cy="20" r="14" fill="none" stroke="#FFD166" strokeWidth="8" strokeDasharray="14 88" strokeDashoffset="-74" transform="rotate(-90 28 20)" />
       </svg>
     ),
@@ -142,13 +142,13 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
     label: tx("elements-panel.scatter"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
-        <circle cx="8" cy="32" r="3" fill="#02C0CC" />
-        <circle cx="16" cy="24" r="3" fill="#02C0CC" />
-        <circle cx="22" cy="30" r="3" fill="#02C0CC" />
-        <circle cx="30" cy="16" r="3" fill="#02C0CC" />
-        <circle cx="38" cy="22" r="3" fill="#02C0CC" />
-        <circle cx="46" cy="8" r="3" fill="#02C0CC" />
-        <circle cx="50" cy="18" r="3" fill="#02C0CC" />
+        <circle cx="8" cy="32" r="3" fill="#EB1B3C" />
+        <circle cx="16" cy="24" r="3" fill="#EB1B3C" />
+        <circle cx="22" cy="30" r="3" fill="#EB1B3C" />
+        <circle cx="30" cy="16" r="3" fill="#EB1B3C" />
+        <circle cx="38" cy="22" r="3" fill="#EB1B3C" />
+        <circle cx="46" cy="8" r="3" fill="#EB1B3C" />
+        <circle cx="50" cy="18" r="3" fill="#EB1B3C" />
       </svg>
     ),
   },
@@ -157,7 +157,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
 /** One shared class ⇒ identical height, padding, type size and states on every tab.
  *  text-white/65 on the white@5% bar = 7.38:1 (WCAG AA, was ~1.3:1 via text-foreground). */
 const CATEGORY_TAB_CLS =
-  'h-7 flex-none whitespace-nowrap rounded-md px-3 text-xs text-white/65 hover:text-white/90 transition-colors data-[state=active]:bg-[#7630D7] data-[state=active]:text-white'
+  'h-7 flex-none whitespace-nowrap rounded-md px-3 text-xs text-white/65 hover:text-white/90 transition-colors data-[state=active]:bg-[#0D2D3F] data-[state=active]:text-white'
 
 export function ElementsPanel() {
   const [tab, setTab] = useState('shapes')
@@ -172,7 +172,7 @@ export function ElementsPanel() {
   const searchPlaceholder = 'Search shapes & graphics'
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-full bg-[#0E2F42] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">{tx("editor.elements")}</h3>
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mt-2.5">
@@ -241,7 +241,7 @@ export function ElementsPanel() {
             <button
               key={l.id}
               onClick={() => addLine(l.id as 'solid')}
-              className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
+              className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all"
               aria-label={tx("charts-app.add", { v1: l.label })}
             >
               <l.icon size={24} strokeWidth={1.6} className="text-white/80" />
@@ -286,7 +286,7 @@ export function ElementsPanel() {
             <button
               key={s.id}
               onClick={() => addPackSticker(s)}
-              className="aspect-square rounded-xl bg-white/[0.04] hover:bg-[#7630D7]/25 border border-white/10 hover:border-[#7630D7] hover:scale-105 transition-all flex items-center justify-center p-1"
+              className="aspect-square rounded-xl bg-white/[0.04] hover:bg-[#0D2D3F]/25 border border-white/10 hover:border-[#0D2D3F] hover:scale-105 transition-all flex items-center justify-center p-1"
               aria-label={tx("stickers-app.add_sticker", { v1: s.name })}
               title={tx("elements-panel.from_the_pack", { v1: s.name, v2: s.packName })}
             >
@@ -300,7 +300,7 @@ export function ElementsPanel() {
         </div>
         <button
           onClick={() => useEditorStore.getState().setPanel('apps')}
-          className="w-full mb-5 h-9 rounded-lg border border-[#7630D7]/50 text-[12px] font-semibold text-white/85 hover:bg-[#7630D7]/25 transition-colors"
+          className="w-full mb-5 h-9 rounded-lg border border-[#0D2D3F]/50 text-[12px] font-semibold text-white/85 hover:bg-[#0D2D3F]/25 transition-colors"
         >
           {t("elements-panel.browse_all_stickers", { count: VECTOR_STICKER_COUNT + EMOJI_STICKERS.length })}
         </button>
@@ -313,7 +313,7 @@ export function ElementsPanel() {
                 <button
                   key={e}
                   onClick={() => addSticker(e)}
-                  className="h-9 w-9 rounded-lg text-xl leading-none flex items-center justify-center hover:bg-[#7630D7]/25 hover:scale-110 transition-all"
+                  className="h-9 w-9 rounded-lg text-xl leading-none flex items-center justify-center hover:bg-[#0D2D3F]/25 hover:scale-110 transition-all"
                   aria-label={tx("stickers-app.add_sticker", { v1: e })}
                 >
                   {e}
@@ -335,7 +335,7 @@ export function ElementsPanel() {
             <button
               key={t.kind}
               onClick={() => addChart(t.kind)}
-              className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
+              className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all"
               aria-label={tx("elements-panel.add_chart", { v1: t.label })}
             >
               {t.mini}
@@ -356,7 +356,7 @@ export function ElementsPanel() {
             <button
               key={t.id}
               onClick={() => addTable(t.id)}
-              className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
+              className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all"
               aria-label={tx("elements-panel.add_table", { v1: t.label })}
             >
               <span className="w-14 h-10 rounded-md grid grid-cols-3 grid-rows-2 gap-px overflow-hidden" style={t.swatch} aria-hidden="true">
@@ -402,7 +402,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 function FrameIconFor({ shape }: { shape: string }) {
   if (shape === 'ellipse') return <span className="h-6 w-6 rounded-full border-2 border-dashed border-white/80" aria-hidden="true" />
-  if (shape === 'circle') return <span className="h-6 w-6 rounded-full border-2 border-dashed border-[#7630D7]" aria-hidden="true" />
+  if (shape === 'circle') return <span className="h-6 w-6 rounded-full border-2 border-dashed border-[#0D2D3F]" aria-hidden="true" />
   if (shape === 'triangle') return <span className="w-0 h-0  border-s-[14px]  border-e-[14px] border-b-[24px]  border-s-transparent  border-e-transparent border-b-white/60" aria-hidden="true" />
   if (shape === 'hexagon') return <Hexagon size={26} strokeWidth={1.8} className="text-white/80" />
   return <Frame size={26} strokeWidth={1.8} className="text-white/80" />
@@ -460,7 +460,7 @@ function QuickEmbed({ icon: Icon, label, placeholder }: { icon: typeof Youtube; 
   return (
     <button
       onClick={() => addEmbed(placeholder)}
-      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
+      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[92px] hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all"
       aria-label={tx("elements-panel.add_embed", { v1: label })}
     >
       <Icon size={24} strokeWidth={1.6} className="text-white/80" />
@@ -473,7 +473,7 @@ function ShapeTile({ label, children, onClick }: { label: string; children: Reac
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[84px] hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all"
+      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[84px] hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all"
       aria-label={tx("charts-app.add", { v1: label })}
     >
       <span className="h-7 flex items-center">{children}</span>
@@ -488,7 +488,7 @@ function GraphicTile({ g }: { g: { id: string; name: string; path: string } }) {
       onClick={() => addGraphic(g.id)}
       className={cn(
         'flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[84px] text-white/80',
-        'hover:border-[#7630D7] hover:bg-[#7630D7]/10 hover:text-white transition-all'
+        'hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 hover:text-white transition-all'
       )}
       aria-label={tx("charts-app.add", { v1: g.name })}
     >

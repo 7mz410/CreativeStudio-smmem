@@ -12,7 +12,7 @@ import { t } from "@/lib/i18n";
 export function QRApp({ onClose }: AppPanelProps) {
   const [text, setText] = useState('https://github.com/mir-ashiq/canvix')
   const [size, setSize] = useState(320)
-  const [dark, setDark] = useState('#1F2226')
+  const [dark, setDark] = useState('#123850')
   const [preview, setPreview] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -58,7 +58,7 @@ export function QRApp({ onClose }: AppPanelProps) {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="https://example.com"
-        className="w-full h-10 rounded-xl bg-white/[0.05] border border-white/10 px-3 text-[12px] text-white outline-none focus:border-[#7630D7] mb-3"
+        className="w-full h-10 rounded-xl bg-white/[0.05] border border-white/10 px-3 text-[12px] text-white outline-none focus:border-[#0D2D3F] mb-3"
         aria-label={t("qrapp.qr_content")}
       />
       <div className="grid grid-cols-2 gap-2 mb-3">

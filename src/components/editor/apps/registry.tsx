@@ -45,12 +45,12 @@ export const CANVIX_APPS: CanvixApp[] = [
   // itself and runs the whole pipeline autonomously — map the
   // canvas (occupancy), plan the geometry into the free space,
   // build, check and fix overlap, verify against the brief, stop.
-  { id: 'ai', name: 'Smmem AI', desc: 'One agent — describe what you want; it maps, plans, builds, checks and verifies by itself', icon: Bot, color: '#7630D7', content: AssistantApp },
-  { id: 'charts', name: t("elements-panel.charts"), desc: 'Bar, line & donut charts as editable shapes', icon: BarChart3, color: '#7630D7', content: ChartsApp },
+  { id: 'ai', name: 'Smmem AI', desc: 'One agent — describe what you want; it maps, plans, builds, checks and verifies by itself', icon: Bot, color: '#0D2D3F', content: AssistantApp },
+  { id: 'charts', name: t("elements-panel.charts"), desc: 'Bar, line & donut charts as editable shapes', icon: BarChart3, color: '#0D2D3F', content: ChartsApp },
   { id: 'qr', name: 'QR generator', desc: 'Turn any link or text into a QR code', icon: QrCode, color: '#3B82F6', content: QRApp },
-  { id: 'icons', name: t("elements-panel.icons"), desc: '562 offline icons + the Iconify universe online', icon: Shapes, color: '#02C0CC', content: IconsApp },
+  { id: 'icons', name: t("elements-panel.icons"), desc: '562 offline icons + the Iconify universe online', icon: Shapes, color: '#EB1B3C', content: IconsApp },
   { id: 'illustrations', name: t("illustrations-app.illustrations"), desc: 'Original flat-art pieces in six packs', icon: ImageIcon, color: '#34C77B', content: IllustrationsApp },
-  { id: 'palette', name: t("palette-app.colour_palette"), desc: t("registry.generate_harmonious_palettes_on_canvas"), icon: Palette, color: '#FF5C8A', content: PaletteApp },
+  { id: 'palette', name: t("palette-app.colour_palette"), desc: t("registry.generate_harmonious_palettes_on_canvas"), icon: Palette, color: '#EB1B3C', content: PaletteApp },
   { id: 'lorem', name: t("lorem-app.placeholder_text"), desc: 'Lorem ipsum & real-feel filler copy', icon: Type, color: '#FFD166', content: LoremApp },
   { id: 'stickers', name: t("elements-panel.stickers"), desc: '160+ stickers — 11 vector packs + emoji', icon: Smile, color: '#F97316', content: StickersApp },
 ]
@@ -59,7 +59,7 @@ export const CANVIX_APPS: CanvixApp[] = [
 export function AppHeader({ icon: Icon, title, onClose, children }: { icon: LucideIcon; title: string; onClose: () => void; children?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2 mb-3.5">
-      <Icon size={15} className="text-[#02C0CC] shrink-0" />
+      <Icon size={15} className="text-[#EB1B3C] shrink-0" />
       <span className="text-[13px] font-bold text-white">{title}</span>
       <button className="ms-auto text-[11px] text-white/50 hover:text-white" onClick={onClose}>
         {t("registry.back_to_apps")}

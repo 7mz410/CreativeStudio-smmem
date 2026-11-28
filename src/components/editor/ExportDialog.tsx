@@ -360,7 +360,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       <DialogContent className="max-h-[calc(100vh-4rem)] overflow-y-auto rounded-[28px] sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FileImage size={18} className="text-[#7D2AE8]" /> {t("export-dialog.download_your_design")}
+            <FileImage size={18} className="text-[#0D2D3F]" /> {t("export-dialog.download_your_design")}
           </DialogTitle>
           <DialogDescription>{t("export-dialog.no_watermarks_files_are_generated")}</DialogDescription>
         </DialogHeader>
@@ -377,11 +377,11 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                     onClick={() => setFormat(f.id)}
                     className={cn(
                       'rounded-xl border-2 p-3  text-start transition-all',
-                      format === f.id ? 'border-[#00C4CC] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25'
+                      format === f.id ? 'border-[#EB1B3C] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25'
                     )}
                   >
                     <div className="font-bold text-sm flex items-center gap-1.5">
-                      <Ico size={13} className="text-[#7D2AE8]" /> {f.label}
+                      <Ico size={13} className="text-[#0D2D3F]" /> {f.label}
                     </div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">{f.hint}</div>
                   </button>
@@ -424,7 +424,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                         onClick={() => setGifSize(sz.id)}
                         className={cn(
                           'rounded-xl border-2 p-2.5 text-center transition-all',
-                          gifSize === sz.id ? 'border-[#00C4CC] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25',
+                          gifSize === sz.id ? 'border-[#EB1B3C] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25',
                         )}
                       >
                         <div className="font-bold text-sm">{sz.label}</div>
@@ -442,7 +442,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                         onClick={() => setGifFps(f.id)}
                         className={cn(
                           'rounded-xl border-2 p-2.5 text-center transition-all',
-                          gifFps === f.id ? 'border-[#00C4CC] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25',
+                          gifFps === f.id ? 'border-[#EB1B3C] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25',
                         )}
                       >
                         <div className="font-bold text-sm">{f.label}</div>
@@ -456,7 +456,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                     {t("export-dialog.dithering")}
                     <span className="block font-normal">{t("export-dialog.smoother_gradients_slightly_larger_file")}</span>
                   </span>
-                  <input type="checkbox" checked={gifDither} onChange={(e) => setGifDither(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
+                  <input type="checkbox" checked={gifDither} onChange={(e) => setGifDither(e.target.checked)} className="accent-[#EB1B3C] h-4 w-4" />
                 </label>
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-4">
@@ -467,7 +467,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                           name="gif-page-range"
                           checked={gifRangeMode === m}
                           onChange={() => setGifRangeMode(m)}
-                          className="accent-[#00C4CC]"
+                          className="accent-[#EB1B3C]"
                         />
                         {m === 'all' ? t("export-dialog.all_pages") : m === 'current' ? t("export-dialog.current_page") : t("export-dialog.range")}
                       </label>
@@ -538,7 +538,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                   onClick={() => setScale(s.id)}
                   className={cn(
                     'rounded-xl border-2 p-3 text-center transition-all',
-                    scale === s.id ? 'border-[#00C4CC] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25'
+                    scale === s.id ? 'border-[#EB1B3C] bg-[#F0FBFC]' : 'border-black/10 hover:border-black/25'
                   )}
                 >
                   <div className="font-bold text-sm">{s.label}</div>
@@ -559,7 +559,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 {format === 'pdf' || format === 'pptx' ? t("export-dialog.include_all_pages") : t("export-dialog.download_all_pages")}
                 <span className="block text-[11px] text-muted-foreground font-normal">{format === 'pdf' || format === 'pptx' ? `${pages.length} pages in one ${format.toUpperCase()} file` : `${pages.length} files, one per page`}</span>
               </span>
-              <input type="checkbox" checked={allPages} onChange={(e) => setAllPages(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
+              <input type="checkbox" checked={allPages} onChange={(e) => setAllPages(e.target.checked)} className="accent-[#EB1B3C] h-4 w-4" />
             </label>
           )}
         </div>

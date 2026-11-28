@@ -792,7 +792,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
       <div ref={scrollRef} className="flex-1 overflow-y-auto min-h-0 space-y-3 pe-0.5 px-3 py-3" data-testid="agent-thread">
         {turns.length === 0 && !busy && (
           <div className="pt-6 text-center">
-            <div className="mx-auto mb-3 w-11 h-11 rounded-2xl bg-[#7630D7]/15 flex items-center justify-center">
+            <div className="mx-auto mb-3 w-11 h-11 rounded-2xl bg-[#0D2D3F]/15 flex items-center justify-center">
               <Bot size={20} className="text-[#a78bfa]" />
             </div>
             <p className="text-[13px] font-bold text-white/90">{tx("assistant-app.your_design_agent")}</p>
@@ -812,7 +812,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
         {turns.map((turn, i) =>
           turn.role === 'user' ? (
             <div key={i} className="flex gap-2 justify-end">
-              <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#7630D7] px-3 py-2 text-[12.5px] text-white leading-relaxed">
+              <div className="max-w-[85%] rounded-2xl rounded-br-md bg-[#0D2D3F] px-3 py-2 text-[12.5px] text-white leading-relaxed">
                 {turn.content}
               </div>
               <div className="w-6 h-6 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
@@ -821,14 +821,14 @@ export function AssistantApp({ onClose }: AppPanelProps) {
             </div>
           ) : (
             <div key={i} className="flex gap-2">
-              <div className="w-6 h-6 shrink-0 rounded-full bg-[#7630D7]/20 flex items-center justify-center">
+              <div className="w-6 h-6 shrink-0 rounded-full bg-[#0D2D3F]/20 flex items-center justify-center">
                 <Bot size={12} className="text-[#a78bfa]" />
               </div>
               <div className="min-w-0 flex-1 space-y-2">
                 {turn.mode && (
                   <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-white/40">
                     <Scissors size={10} /> {turn.mode} mode
-                    {READ_ONLY_MODES.includes(turn.mode) && <span className="text-[#02C0CC]">{tx("assistant-app.read_only")}</span>}
+                    {READ_ONLY_MODES.includes(turn.mode) && <span className="text-[#EB1B3C]">{tx("assistant-app.read_only")}</span>}
                   </div>
                 )}
                 {turn.steps && turn.steps.length > 0 && (
@@ -848,8 +848,8 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                   </details>
                 )}
                 {turn.plan && turn.plan.length > 0 && (
-                  <div className="rounded-xl border border-[#02C0CC]/25 bg-[#02C0CC]/8 px-3 py-2">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#02C0CC] mb-1">{tx("assistant-app.proposed_plan")}</p>
+                  <div className="rounded-xl border border-[#EB1B3C]/25 bg-[#EB1B3C]/8 px-3 py-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#EB1B3C] mb-1">{tx("assistant-app.proposed_plan")}</p>
                     <ol className="space-y-0.5">
                       {turn.plan.map((p, j) => (
                         <li key={j} className="text-[11.5px] text-white/75">{j + 1}. {p}</li>
@@ -929,7 +929,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
         {/* the live run */}
         {busy && (
           <div className="flex gap-2">
-            <div className="w-6 h-6 shrink-0 rounded-full bg-[#7630D7]/20 flex items-center justify-center animate-pulse">
+            <div className="w-6 h-6 shrink-0 rounded-full bg-[#0D2D3F]/20 flex items-center justify-center animate-pulse">
               <Bot size={12} className="text-[#a78bfa]" />
             </div>
             <div className="min-w-0 flex-1 space-y-2">
@@ -939,7 +939,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {liveMode} mode{liveIntent ? ` · ${liveIntent}` : ''}
               </span>
                   {liveSkills.map((s) => (
-                    <span key={s} className="px-1.5 rounded bg-[#02C0CC]/10 text-[#02C0CC] normal-case">{s}</span>
+                    <span key={s} className="px-1.5 rounded bg-[#EB1B3C]/10 text-[#EB1B3C] normal-case">{s}</span>
                   ))}
                 </div>
               )}
@@ -1019,13 +1019,13 @@ export function AssistantApp({ onClose }: AppPanelProps) {
             }}
             rows={1}
             placeholder={tx("assistant-app.describe_what_to_design_or")}
-            className="flex-1 resize-none max-h-28 rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2 text-[12.5px] text-white placeholder:text-white/30 outline-none focus:border-[#7630D7]"
+            className="flex-1 resize-none max-h-28 rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2 text-[12.5px] text-white placeholder:text-white/30 outline-none focus:border-[#0D2D3F]"
             data-testid="agent-input"
           />
           <button
             onClick={() => send(input)}
             disabled={busy || !input.trim()}
-            className="w-9 h-9 shrink-0 rounded-xl bg-[#7630D7] flex items-center justify-center text-white disabled:opacity-30 transition-opacity"
+            className="w-9 h-9 shrink-0 rounded-xl bg-[#0D2D3F] flex items-center justify-center text-white disabled:opacity-30 transition-opacity"
             aria-label={tx("comments-panel.send")}
             data-testid="agent-send"
           >

@@ -85,7 +85,7 @@ export function LayersPanel() {
               key={el.id}
               className={cn(
                 'group flex items-center gap-2 rounded-lg px-2 py-2 cursor-pointer text-sm',
-                selected ? 'bg-[#7630D7]/25 text-white' : 'text-white/75 hover:bg-white/[0.06]'
+                selected ? 'bg-[#0D2D3F]/25 text-white' : 'text-white/75 hover:bg-white/[0.06]'
               )}
               onClick={() => setSelection([el.id])}
             >
@@ -102,7 +102,7 @@ export function LayersPanel() {
                     if (e.key === 'Enter') commitRename()
                     if (e.key === 'Escape') setRenaming(null)
                   }}
-                  className="flex-1 min-w-0 bg-white/10 border border-[#7630D7] rounded-md px-1.5 py-0.5 text-[13px] outline-none"
+                  className="flex-1 min-w-0 bg-white/10 border border-[#0D2D3F] rounded-md px-1.5 py-0.5 text-[13px] outline-none"
                   aria-label={t("layers-panel.layer_name")}
                   maxLength={60}
                 />

@@ -50,7 +50,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
           onClick={() => setPack('all')}
           className={cn(
             'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-            pack === 'all' ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
+            pack === 'all' ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
           )}
         >
           {t("audio-panel.all")}
@@ -61,7 +61,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
             onClick={() => setPack(p.id)}
             className={cn(
               'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-              pack === p.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
+              pack === p.id ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
             )}
           >
             {p.icon} {p.name}
@@ -71,7 +71,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
           onClick={() => setPack('emoji')}
           className={cn(
             'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-            pack === 'emoji' ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
+            pack === 'emoji' ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
           )}
         >
           😀 Emoji
@@ -90,8 +90,8 @@ export function StickersApp({ onClose }: AppPanelProps) {
                 key={s.id}
                 onClick={() => addPackSticker(s)}
                 className={cn(
-                  'aspect-square rounded-xl bg-white/[0.04] hover:bg-[#7630D7]/25 border border-white/10',
-                  'hover:border-[#7630D7] hover:scale-105 transition-all flex items-center justify-center p-1',
+                  'aspect-square rounded-xl bg-white/[0.04] hover:bg-[#0D2D3F]/25 border border-white/10',
+                  'hover:border-[#0D2D3F] hover:scale-105 transition-all flex items-center justify-center p-1',
                 )}
                 aria-label={t("stickers-app.add_sticker", { v1: s.name })}
                 title={t("illustrations-app.pack", { v1: s.name, v2: p.name })}
@@ -117,7 +117,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
               <button
                 key={e}
                 onClick={() => addSticker(e)}
-                className="aspect-square rounded-lg text-xl leading-none flex items-center justify-center hover:bg-[#7630D7]/25 hover:scale-110 transition-all"
+                className="aspect-square rounded-lg text-xl leading-none flex items-center justify-center hover:bg-[#0D2D3F]/25 hover:scale-110 transition-all"
                 aria-label={t("stickers-app.add_sticker", { v1: e })}
               >
                 {e}

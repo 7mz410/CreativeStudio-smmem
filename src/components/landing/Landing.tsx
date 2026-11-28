@@ -39,14 +39,14 @@ function EditorMockup() {
     <div className="relative w-full aspect-[16/10] rounded-2xl border border-black/10 bg-white shadow-2xl shadow-violet-900/10 overflow-hidden">
       {/* window chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-[#F4F5F7] border-b border-black/5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#FF5C8A]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#EB1B3C]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#FFD166]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#34C77B]" />
         <span className="ms-3 flex-1 max-w-[280px] h-4 rounded bg-white border border-black/5" />
       </div>
       <div className="flex h-[calc(100%-37px)]">
         {/* dark rail */}
-        <div className="w-12 bg-[#17181D] flex flex-col items-center pt-3 gap-3">
+        <div className="w-12 bg-[#0E2F42] flex flex-col items-center pt-3 gap-3">
           {[Presentation, Shapes, Type, ImageIcon, Layers].map((Icon, i) => (
             <div
               key={i}
@@ -60,24 +60,24 @@ function EditorMockup() {
         </div>
         {/* panel */}
         <div className="w-16 sm:w-24 bg-white  border-e border-black/5 p-2 grid grid-cols-2 gap-2 content-start">
-          {['#FF5C8A', '#00C4CC', '#7D2AE8', '#FFD166', '#34C77B', '#0F4C4C'].map((c) => (
+          {['#EB1B3C', '#EB1B3C', '#0D2D3F', '#FFD166', '#34C77B', '#0F4C4C'].map((c) => (
             <div key={c} className="aspect-square rounded-md" style={{ background: c }} />
           ))}
         </div>
         {/* canvas workspace */}
         <div className="flex-1 bg-[#E9EAF0] flex items-center justify-center p-4">
-          <div className="relative w-52 h-40 sm:w-64 sm:h-48 rounded-lg overflow-hidden shadow-lg" style={{ background: 'linear-gradient(135deg,#FF5C8A,#FFB84C)' }}>
+          <div className="relative w-52 h-40 sm:w-64 sm:h-48 rounded-lg overflow-hidden shadow-lg" style={{ background: 'linear-gradient(135deg,#EB1B3C,#FFB84C)' }}>
             <div className="absolute top-3 start-3 w-8 h-8 rounded bg-white/80 animate-float" />
             <div className="absolute top-9 start-3 end-3">
               <div className="h-4 rounded bg-white/90 mb-1.5" style={{ width: '70%' }} />
               <div className="h-4 rounded bg-white/70" style={{ width: '45%' }} />
             </div>
-            <div className="absolute bottom-3 start-3 h-4 w-20 rounded-full bg-[#1F2226]" />
+            <div className="absolute bottom-3 start-3 h-4 w-20 rounded-full bg-[#123850]" />
             <div className="absolute -bottom-2 -end-2 text-4xl">✨</div>
             {/* selection handles */}
-            <div className="absolute inset-3 border-2 border-[#00C4CC] rounded">
+            <div className="absolute inset-3 border-2 border-[#EB1B3C] rounded">
               {['-top-1 -start-1', '-top-1 -end-1', '-bottom-1 -start-1', '-bottom-1 -end-1'].map((pos) => (
-                <span key={pos} className={`absolute ${pos} h-2.5 w-2.5 rounded-full bg-[#00C4CC] border-2 border-white`} />
+                <span key={pos} className={`absolute ${pos} h-2.5 w-2.5 rounded-full bg-[#EB1B3C] border-2 border-white`} />
               ))}
             </div>
           </div>
@@ -140,24 +140,24 @@ const BIG_FEATURES = [
     icon: Users,
     title: t("landing.real_time_collaboration"),
     text: 'Invite anyone with a link and design together live — cursors, selections and edits sync instantly. No seat pricing, no viewer limits, no “upgrade to invite more editors”.',
-    accent: 'from-[#02C0CC] to-[#0090AA]',
+    accent: 'from-[#EB1B3C] to-[#0D2D3F]',
   },
   {
     icon: Bot,
     title: t("landing.ai_that_works_for_you"),
     text: 'A design-aware assistant that fixes overlaps and balances layouts automatically, background remover, magic eraser, auto-adjust and more. Bring your own API key — or run the local on-device engines with zero setup.',
-    accent: 'from-[#7630D7] to-[#9B6BFF]',
+    accent: 'from-[#0D2D3F] to-[#0D2D3F]',
   },
   {
     icon: Server,
     title: t("landing.self_host_in_one_command"),
     text: 'Your designs live in your own Postgres. One docker compose command and the whole platform — editor, collab, templates — runs on your hardware, forever.',
-    accent: 'from-[#FF5C8A] to-[#FF8A5C]',
+    accent: 'from-[#EB1B3C] to-[#EB1B3C]',
   },
 ]
 
 const TEMPLATE_SHOWCASE = [
-  { label: t("landing.instagram_post"), from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: t("landing.mega_sale") },
+  { label: t("landing.instagram_post"), from: '#EB1B3C', to: '#FFB84C', icon: Instagram, title: t("landing.mega_sale") },
   { label: t("landing.story"), from: '#B8E986', to: '#7ED957', icon: Instagram, title: t("landing.new_drop") },
   { label: t("landing.presentation"), from: '#FFFFFF', to: '#E8F6F7', icon: Presentation, title: t("landing.nimbus"), dark: true },
   { label: t("landing.poster"), from: '#FFD166', to: '#FFC93C', icon: Printer, title: t("landing.live_music"), dark: true },
@@ -251,10 +251,8 @@ export function Landing() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 bg-brand-gradient-soft" aria-hidden="true" />
           {/* aurora blobs — subtle, GPU-cheap */}
-          <div className="absolute -top-32 -end-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#7D2AE8] animate-float" aria-hidden="true" />
-          <div className="absolute -bottom-40 -start-32 h-96 w-96 rounded-full blur-3xl opacity-20 bg-[#00C4CC] animate-float" style={{ animationDelay: '2s' }} aria-hidden="true" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#7D2AE8] shadow-sm animate-fade-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-[#0D2D3F] shadow-sm animate-fade-up">
               <Sparkles size={14} /> {t("landing.badge_free_forever")}
             </div>
             <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] animate-fade-up delay-100">
@@ -263,8 +261,7 @@ export function Landing() {
               <span className="text-brand-gradient">{t("landing.free_for_everyone")}</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground animate-fade-up delay-200">
-              {t("landing.canvix_is_the_open_source")}
-              {t("landing.open_more_text")}
+              {t("landing.canvix_is_the_open_source")}{" "}{t("landing.open_more_text")}
               {t("landing.drag_drop_export")}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-up delay-300">
@@ -279,7 +276,7 @@ export function Landing() {
             </div>
             {/* hero proof line */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground animate-fade-up delay-300">
-              {['No credit card, ever', 'No watermarks, ever', 'Export in 8 formats', 'Runs on your server too'].map((item) => (
+              {[t('landing.perk_no_card'), t('landing.perk_no_watermark'), t('landing.perk_8_formats'), t('landing.perk_self_host')].map((item) => (
                 <span key={item} className="inline-flex items-center gap-1.5">
                   <Check size={13} className="text-[#12A594]" /> {item}
                 </span>
@@ -349,9 +346,9 @@ export function Landing() {
               {FEATURES.map((f) => (
                 <div
                   key={f.title}
-                  className="group rounded-2xl border border-black/8 bg-white p-6 hover:shadow-lg hover:shadow-black/5 hover:border-[#00C4CC]/40 transition-all"
+                  className="group rounded-2xl border border-black/8 bg-white p-6 hover:shadow-lg hover:shadow-black/5 hover:border-[#EB1B3C]/40 transition-all"
                 >
-                  <div className="h-11 w-11 rounded-xl flex items-center justify-center bg-brand-gradient-soft text-[#7D2AE8] group-hover:scale-105 transition-transform">
+                  <div className="h-11 w-11 rounded-xl flex items-center justify-center bg-brand-gradient-soft text-[#0D2D3F] group-hover:scale-105 transition-transform">
                     <f.icon size={20} />
                   </div>
                   <h3 className="mt-4 font-bold">{f.title}</h3>
@@ -386,12 +383,12 @@ export function Landing() {
                     className="aspect-[4/5] rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-3 border border-black/5"
                     style={{ background: `linear-gradient(140deg, ${item.from}, ${item.to})` }}
                   >
-                    <item.icon size={22} className={item.dark ? 'text-[#1F2226]' : 'text-white'} />
-                    <div className={`text-sm font-extrabold tracking-wide ${item.dark ? 'text-[#1F2226]' : 'text-white'}`}>
+                    <item.icon size={22} className={item.dark ? 'text-[#123850]' : 'text-white'} />
+                    <div className={`text-sm font-extrabold tracking-wide ${item.dark ? 'text-[#123850]' : 'text-white'}`}>
                       {item.title}
                     </div>
                   </div>
-                  <div className="mt-2 text-sm font-medium text-center group-hover:text-[#7D2AE8] transition-colors">
+                  <div className="mt-2 text-sm font-medium text-center group-hover:text-[#0D2D3F] transition-colors">
                     {item.label}
                   </div>
                 </button>

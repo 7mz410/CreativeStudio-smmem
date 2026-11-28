@@ -9,7 +9,7 @@ import { t as tx } from "@/lib/i18n";
  * track the pointer position like Canva does.
  */
 
-const RULER_BG = '#17181D'
+const RULER_BG = '#0E2F42'
 const RULER_BORDER = 'rgba(255,255,255,0.10)'
 const TICK_COLOR = 'rgba(255,255,255,0.38)'
 const TICK_MINOR = 'rgba(255,255,255,0.16)'

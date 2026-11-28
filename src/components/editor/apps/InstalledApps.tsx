@@ -28,7 +28,7 @@ const PluginRuntime = dynamic(() => import('./PluginRuntime').then((m) => m.Plug
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center h-64">
-      <Loader2 size={18} className="text-[#02C0CC] animate-spin" />
+      <Loader2 size={18} className="text-[#EB1B3C] animate-spin" />
     </div>
   ),
 })
@@ -174,7 +174,7 @@ export function InstalledApps() {
   return (
     <section className="mt-4" aria-label={t("installed-apps.installed_plugin_apps")}>
       <div className="flex items-center gap-1.5 mb-2">
-        <Puzzle size={12} className="text-[#02C0CC]" />
+        <Puzzle size={12} className="text-[#EB1B3C]" />
         <span className="text-[11px] font-bold uppercase tracking-wider text-white/50">{t("installed-apps.installed")}</span>
         <span className="text-[10px] text-white/30">({installs.length})</span>
       </div>
@@ -188,12 +188,12 @@ export function InstalledApps() {
           }}
           placeholder="https://example.com/plugin/manifest.json"
           aria-label={t("installed-apps.plugin_manifest_url")}
-          className="flex-1 min-w-0 h-8 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 text-[11px] text-white placeholder:text-white/25 focus:outline-none focus:border-[#7630D7]"
+          className="flex-1 min-w-0 h-8 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 text-[11px] text-white placeholder:text-white/25 focus:outline-none focus:border-[#0D2D3F]"
         />
         <button
           onClick={() => void install(url)}
           disabled={installing || !url.trim()}
-          className="h-8 px-3 rounded-lg bg-[#7630D7] hover:bg-[#8B5CF6] disabled:opacity-40 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors"
+          className="h-8 px-3 rounded-lg bg-[#0D2D3F] hover:bg-[#8B5CF6] disabled:opacity-40 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors"
         >
           {installing ? <Loader2 size={11} className="animate-spin" /> : null}
           {t("installed-apps.install")}
@@ -207,12 +207,12 @@ export function InstalledApps() {
               key={b.slug}
               onClick={() => void install(bundledManifestUrl(b.slug))}
               disabled={installing}
-              className="w-full  text-start rounded-xl border border-[#7630D7]/30 bg-[#7630D7]/[0.08] hover:bg-[#7630D7]/[0.16] disabled:opacity-40 p-2.5 transition-colors group"
+              className="w-full  text-start rounded-xl border border-[#0D2D3F]/30 bg-[#0D2D3F]/[0.08] hover:bg-[#0D2D3F]/[0.16] disabled:opacity-40 p-2.5 transition-colors group"
               aria-label={`Install ${b.name} (bundled)`}
             >
               <div className="flex items-center gap-1.5">
-                <Plus size={11} className="text-[#02C0CC] shrink-0" />
-                <span className="text-[12px] font-semibold text-white group-hover:text-[#02C0CC] transition-colors">
+                <Plus size={11} className="text-[#EB1B3C] shrink-0" />
+                <span className="text-[12px] font-semibold text-white group-hover:text-[#EB1B3C] transition-colors">
                   {b.name}
                 </span>
                 <span className="text-[9px] font-mono text-white/30 shrink-0">{t("installed-apps.bundled")}</span>
@@ -246,7 +246,7 @@ export function InstalledApps() {
                   aria-label={t("dashboard.open", { v1: row.name })}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[12px] font-semibold text-white truncate group-hover:text-[#02C0CC] transition-colors">
+                    <span className="text-[12px] font-semibold text-white truncate group-hover:text-[#EB1B3C] transition-colors">
                       {row.name}
                     </span>
                     <span className="text-[9px] font-mono text-white/30 shrink-0">v{row.version}</span>
@@ -302,8 +302,8 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label={t("installed-apps.permissions_for", { v1: row.name })}>
       <div className="w-full max-w-md rounded-2xl border border-white/12 bg-[#14141A] shadow-2xl">
         <div className="flex items-start gap-3 p-4 border-b border-white/8">
-          <div className="w-9 h-9 rounded-xl bg-[#7630D7]/20 flex items-center justify-center shrink-0">
-            <ShieldCheck size={17} className="text-[#7630D7]" />
+          <div className="w-9 h-9 rounded-xl bg-[#0D2D3F]/20 flex items-center justify-center shrink-0">
+            <ShieldCheck size={17} className="text-[#0D2D3F]" />
           </div>
           <div className="flex-1 min-w-0">
             <h2 className="text-[14px] font-bold text-white">
@@ -326,7 +326,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
           <ul className="space-y-2">
             {row.permissions.map((p) => (
               <li key={p.permission} className="flex gap-2.5 rounded-xl bg-white/[0.04] border border-white/8 p-2.5">
-                <span className="text-[10px] font-mono text-[#02C0CC] bg-[#02C0CC]/10 rounded px-1.5 py-0.5 h-fit shrink-0">
+                <span className="text-[10px] font-mono text-[#EB1B3C] bg-[#EB1B3C]/10 rounded px-1.5 py-0.5 h-fit shrink-0">
                   {p.permission}
                 </span>
                 <span className="text-[11px] text-white/70 leading-relaxed">{p.description}</span>
@@ -358,7 +358,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
           </button>
           <button
             onClick={onClose}
-            className="h-9 px-4 rounded-lg bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[12px] font-semibold transition-colors"
+            className="h-9 px-4 rounded-lg bg-[#0D2D3F] hover:bg-[#8B5CF6] text-white text-[12px] font-semibold transition-colors"
           >
             {t("installed-apps.keep_installed")}
           </button>

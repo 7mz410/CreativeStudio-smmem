@@ -49,7 +49,7 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
             onClick={() => setPack(p.id)}
             className={cn(
               'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-              pack === p.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
+              pack === p.id ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
             )}
           >
             {p.label}
@@ -64,13 +64,13 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
             onClick={() => addIllustration(i.svg)}
             className={cn(
               'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5',
-              'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
+              'hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all'
             )}
             aria-label={tx("illustrations-app.add_illustration", { v1: i.name })}
             title={tx("illustrations-app.pack", { v1: i.name, v2: i.pack })}
           >
             <div
-              className="w-full aspect-square rounded-lg bg-[#0F1015] flex items-center justify-center [&>svg]:max-w-full [&>svg]:max-h-full"
+              className="w-full aspect-square rounded-lg bg-[#081D29] flex items-center justify-center [&>svg]:max-w-full [&>svg]:max-h-full"
               dangerouslySetInnerHTML={{ __html: i.svg }}
               aria-hidden="true"
             />

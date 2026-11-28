@@ -174,7 +174,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={this.reload}
-                className="rounded-lg bg-[#00C4CC] px-4 py-2 text-sm font-semibold text-black hover:bg-[#00b3ba]"
+                className="rounded-lg bg-[#EB1B3C] px-4 py-2 text-sm font-semibold text-black hover:bg-[#00b3ba]"
               >
                 {t("error-boundary.reload_editor")}
               </button>

@@ -192,14 +192,14 @@ export function UploadsPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#0E2F42] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">{t("dashboard.uploads")}</h3>
         <p className="text-xs text-white/50 mt-0.5">
           {hasImageSelected ? t("uploads-panel.click_a_file_to_replace") : t("uploads-panel.your_files_follow_your_account")}
         </p>
         {hasImageSelected && (
-          <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2.5 py-1">
+          <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#EB1B3C] bg-[#EB1B3C]/10 border border-[#EB1B3C]/25 rounded-full px-2.5 py-1">
             <Replace size={11} /> {t("uploads-panel.replace_mode")}
           </div>
         )}
@@ -214,7 +214,7 @@ export function UploadsPanel() {
       >
         <button
           onClick={() => fileRef.current?.click()}
-          className="w-full rounded-xl border-2 border-dashed border-white/15 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all py-8 flex flex-col items-center gap-2 text-white/50"
+          className="w-full rounded-xl border-2 border-dashed border-white/15 hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all py-8 flex flex-col items-center gap-2 text-white/50"
           aria-label={t("uploads-panel.upload_images_and_media")}
         >
           <Upload size={22} />
@@ -248,7 +248,7 @@ export function UploadsPanel() {
                 {u.failed ? (
                   <Film size={16} className="text-red-400 shrink-0" />
                 ) : (
-                  <Loader2 size={16} className="text-[#02C0CC] shrink-0 animate-spin" />
+                  <Loader2 size={16} className="text-[#EB1B3C] shrink-0 animate-spin" />
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
@@ -259,7 +259,7 @@ export function UploadsPanel() {
                   {!u.failed && (
                     <div className="mt-1.5 h-1 rounded-full bg-white/10 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#02C0CC] transition-all"
+                        className="h-full rounded-full bg-[#EB1B3C] transition-all"
                         style={{ width: `${Math.round(Math.max(0.04, u.ratio) * 100)}%` }}
                       />
                     </div>
@@ -302,17 +302,17 @@ export function UploadsPanel() {
                           if (e.key === 'Enter') void commitRename()
                           if (e.key === 'Escape') setRenaming(null)
                         }}
-                        className="w-full rounded-lg border border-[#02C0CC]/60 bg-[#0F1015] px-2 py-1.5 text-xs text-white outline-none"
+                        className="w-full rounded-lg border border-[#EB1B3C]/60 bg-[#081D29] px-2 py-1.5 text-xs text-white outline-none"
                         aria-label={t("uploads-panel.rename_file")}
                       />
                     ) : (
                       <button
                         onClick={() => void insertItem(item)}
                         className={cn(
-                          'w-full rounded-lg overflow-hidden border transition-all aspect-square bg-[#0F1015]',
+                          'w-full rounded-lg overflow-hidden border transition-all aspect-square bg-[#081D29]',
                           hasImageSelected
-                            ? 'border-[#02C0CC]/60 hover:border-[#02C0CC]'
-                            : 'border-white/10 hover:border-[#7630D7]'
+                            ? 'border-[#EB1B3C]/60 hover:border-[#EB1B3C]'
+                            : 'border-white/10 hover:border-[#0D2D3F]'
                         )}
                         title={item.name ?? undefined}
                         aria-label={hasImageSelected ? `Replace selected image with ${item.name ?? 'file'}` : `Add ${item.name ?? 'file'} to canvas`}

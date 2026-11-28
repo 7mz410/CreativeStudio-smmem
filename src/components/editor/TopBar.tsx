@@ -91,7 +91,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             {t("top-bar.file_menu_label")} <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-56 bg-[#16181D] border-white/10 text-white">
+        <DropdownMenuContent align="start" className="w-56 bg-[#0E2F42] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={goDashboard}>
             <Home size={15} /> {t("dashboard.home")}
           </DropdownMenuItem>
@@ -157,7 +157,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
             {mode === 'viewing' ? t("presence-avatars.viewing") : mode === 'draw' ? t("top-bar.draw") : t("presence-avatars.editing")} <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-44 bg-[#16181D] border-white/10 text-white">
+        <DropdownMenuContent align="start" className="w-44 bg-[#0E2F42] border-white/10 text-white">
           <DropdownMenuItem className="gap-2" onClick={() => { setEditingMode('editing'); setTool('select') }}>
             <MousePointer2 size={15} /> {t("top-bar.editing_select_edit")}
           </DropdownMenuItem>
@@ -213,16 +213,16 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label={t("top-bar.comments")} title={t("top-bar.comments")}>
           <MessageCircle size={17} className={cn(commentsOpen && 'fill-white/20')} />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -end-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF5C8A] text-white text-[9px] font-bold flex items-center justify-center">
+            <span className="absolute -top-0.5 -end-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#EB1B3C] text-white text-[9px] font-bold flex items-center justify-center">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
         </Button>
         <button className={cn(item, 'hidden sm:flex')} onClick={toggleAnimate} aria-label={t("top-bar.animate")}>
-          <Zap size={13} className={cn(animateOpen && 'text-[#02C0CC]')} /> {t("top-bar.animate")}
+          <Zap size={13} className={cn(animateOpen && 'text-[#EB1B3C]')} /> {t("top-bar.animate")}
         </button>
         <button className={cn(item, 'hidden sm:flex')} onClick={() => setPreviewOpen(true)} aria-label={t("top-bar.preview_design")}>
-          <Play size={14} /> Preview
+          <Play size={14} /> {t("preview-overlay.preview")}
         </button>
         {/* v0.18 (Wave 3): present with speaker notes */}
         <button

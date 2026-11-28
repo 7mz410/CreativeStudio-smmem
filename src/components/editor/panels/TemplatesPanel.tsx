@@ -102,7 +102,7 @@ export function TemplatesPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#0E2F42] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">{tx("landing.templates")}</h3>
@@ -134,7 +134,7 @@ export function TemplatesPanel() {
               onClick={() => setCategory(c.id)}
               className={cn(
                 'shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-                category === c.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
+                category === c.id ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
               )}
             >
               {c.label}
@@ -160,15 +160,15 @@ export function TemplatesPanel() {
                   {userTemplates.map((u) => (
                     <div
                       key={u.id}
-                      className="group relative  text-start rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
+                      className="group relative  text-start rounded-lg overflow-hidden border border-white/10 hover:border-[#0D2D3F] transition-all"
                       aria-label={tx("templates-panel.your_template", { v1: u.name })}
                     >
                       <button className="block w-full" onClick={() => applyUserTemplate(u)} aria-label={tx("brand-panel.apply", { v1: u.name })}>
-                        <div className="bg-[#0F1015]" style={{ aspectRatio: `${u.width} / ${u.height}` }}>
+                        <div className="bg-[#081D29]" style={{ aspectRatio: `${u.width} / ${u.height}` }}>
                           <LazyPreview page={u.pages[0]} width={u.width} height={u.height} />
                         </div>
                       </button>
-                      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#16181D] text-white/80 flex items-center justify-between">
+                      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#0E2F42] text-white/80 flex items-center justify-between">
                         <span className="truncate">{u.name}</span>
                         <button
                           onClick={() => void deleteUserTemplate(u.id)}
@@ -227,7 +227,7 @@ export function TemplatesPanel() {
       {fillTarget && fillTarget.fields && (
         <>
           <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px]" onClick={() => setFillTarget(null)} />
-          <div className="fixed z-[76] start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
+          <div className="fixed z-[76] start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#0E2F42] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-1">
               <span className="text-sm font-bold text-white truncate">{fillTarget.name}</span>
               <button className="text-white/60 hover:text-white" onClick={() => setFillTarget(null)} aria-label={tx("templates-panel.close_fill_dialog")}>
@@ -244,7 +244,7 @@ export function TemplatesPanel() {
                     value={fillValues[f.key] ?? ''}
                     onChange={(e) => setFillValues((v) => ({ ...v, [f.key]: e.target.value }))}
                     maxLength={200}
-                    className="mt-1 w-full h-10 rounded-xl bg-white/[0.06] border border-white/10 px-3 text-[13px] text-white outline-none focus:border-[#7630D7] placeholder:text-white/30"
+                    className="mt-1 w-full h-10 rounded-xl bg-white/[0.06] border border-white/10 px-3 text-[13px] text-white outline-none focus:border-[#0D2D3F] placeholder:text-white/30"
                     placeholder={f.example}
                   />
                 </div>
@@ -264,7 +264,7 @@ export function TemplatesPanel() {
       {preview && (
         <>
           <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px]" onClick={() => setPreview(null)} />
-          <div className="fixed z-[76] start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,92vw)] rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
+          <div className="fixed z-[76] start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,92vw)] rounded-2xl bg-[#0E2F42] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white truncate">{preview.name}</span>
@@ -274,7 +274,7 @@ export function TemplatesPanel() {
                   </span>
                 )}
                 {preview.fields?.length ? (
-                  <span className="flex items-center gap-1 text-[10px] font-bold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0">
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-[#EB1B3C] bg-[#EB1B3C]/10 border border-[#EB1B3C]/25 rounded-full px-2 py-0.5 shrink-0">
                     <Braces size={10} /> {preview.fields.length} fields
                   </span>
                 ) : null}
@@ -283,7 +283,7 @@ export function TemplatesPanel() {
                 <X size={16} />
               </button>
             </div>
-            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#0F1015]" style={{ aspectRatio: `${preview.width} / ${preview.height}` }}>
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#081D29]" style={{ aspectRatio: `${preview.width} / ${preview.height}` }}>
               <DesignPreview page={preview.pages[0]} width={preview.width} height={preview.height} />
             </div>
             <div className="flex items-center justify-between mt-3">
@@ -345,11 +345,11 @@ const LazyPreview = memo(function LazyPreview({ page, width, height }: { page: i
 const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: TemplateDef; onApply: () => void; onPreview: () => void }) {
   return (
     <div
-      className="group relative  text-start rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
+      className="group relative  text-start rounded-lg overflow-hidden border border-white/10 hover:border-[#0D2D3F] transition-all"
       aria-label={tx("templates-panel.template", { v1: t.name })}
     >
       <button className="block w-full" onClick={onPreview} aria-label={`Preview ${t.name}`}>
-        <div className="bg-[#0F1015]" style={{ aspectRatio: `${t.width} / ${t.height}` }}>
+        <div className="bg-[#081D29]" style={{ aspectRatio: `${t.width} / ${t.height}` }}>
           <LazyPreview page={t.pages[0]} width={t.width} height={t.height} />
         </div>
       </button>
@@ -359,13 +359,13 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
           <Gem size={9} /> PREMIUM
         </span>
       )}
-      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#16181D] text-white/80 flex items-center justify-between">
+      <div className="px-2 py-1.5 text-[11px] font-medium truncate bg-[#0E2F42] text-white/80 flex items-center justify-between">
         <span className="truncate">{t.name}</span>
       </div>
       <div className="absolute inset-x-0 bottom-9 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-t from-black/70 to-transparent">
         <button
           onClick={onApply}
-          className="w-full h-8 rounded-lg bg-[#7630D7] hover:bg-[#8b5cf6] text-white text-[11px] font-bold transition-colors"
+          className="w-full h-8 rounded-lg bg-[#0D2D3F] hover:bg-[#8b5cf6] text-white text-[11px] font-bold transition-colors"
           aria-label={tx("brand-panel.apply", { v1: t.name })}
         >
           {tx("templates-panel.apply")}

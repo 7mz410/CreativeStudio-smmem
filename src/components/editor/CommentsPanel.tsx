@@ -59,7 +59,7 @@ export function CommentsPanel() {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-4 pt-4 pb-3 shrink-0">
         <h2 className="font-bold text-sm text-white flex items-center gap-2">
-          <MessageSquare size={15} className="text-[#02C0CC]" /> {tx("top-bar.comments")}
+          <MessageSquare size={15} className="text-[#EB1B3C]" /> {tx("top-bar.comments")}
         </h2>
         <Button
           variant="ghost"
@@ -209,7 +209,7 @@ function ThreadCard({
       className={cn(
         'rounded-xl border p-2.5 cursor-pointer transition-colors',
         highlighted
-          ? 'border-[#02C0CC]/50 bg-[#02C0CC]/[0.07]'
+          ? 'border-[#EB1B3C]/50 bg-[#EB1B3C]/[0.07]'
           : 'border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06]'
       )}
       onClick={onFocus}
@@ -295,7 +295,7 @@ function ThreadCard({
                 placeholder={tx("comments-panel.reply_to", { v1: root.authorName })}
                 maxLength={2000}
                 autoFocus
-                className="flex-1 h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50"
+                className="flex-1 h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#EB1B3C]/50"
               />
               <Button
                 size="sm"

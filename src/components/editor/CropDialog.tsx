@@ -35,7 +35,7 @@ const MIN_CROP = 16
 export function CropDialog({ element, open, onOpenChange }: { element: ImageElement; open: boolean; onOpenChange: (o: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-2xl">
+      <DialogContent className="rounded-[28px] bg-[#0E2F42] border-white/10 text-white sm:max-w-2xl">
         {/* keyed inner: every dialog open / image switch starts from a full frame */}
         {open && <CropDialogInner key={element.id} element={element} onClose={() => onOpenChange(false)} />}
       </DialogContent>
@@ -250,7 +250,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
     <div className="flex flex-col items-center gap-3">
       <DialogHeader className=" text-start w-full">
         <DialogTitle className="flex items-center gap-2">
-          <Crop size={18} className="text-[#02C0CC]" /> {t("context-menu.crop_image")}
+          <Crop size={18} className="text-[#EB1B3C]" /> {t("context-menu.crop_image")}
         </DialogTitle>
         <DialogDescription className="text-white/55">
           {t("crop-dialog.drag_the_handles_or_draw_a_brand_new_are")}
@@ -297,7 +297,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
               <div
                 key={h.id}
                 onPointerDown={onHandleDown(h.id)}
-                className="absolute w-[11px] h-[11px] rounded-[3px] bg-white border-2 border-[#7630D7] shadow"
+                className="absolute w-[11px] h-[11px] rounded-[3px] bg-white border-2 border-[#0D2D3F] shadow"
                 style={{ ...h.style, cursor: h.cursor, touchAction: 'none' }}
                 aria-label={t("crop-dialog.crop_handle", { v1: h.id })}
               />
@@ -313,7 +313,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
               onClick={() => applyAspect(a.id)}
               className={cn(
                 'h-8 px-3 rounded-full text-[12px] font-semibold transition-colors',
-                aspectId === a.id ? 'bg-[#7630D7] text-white' : 'bg-white/[0.08] text-white/75 hover:bg-white/[0.14]'
+                aspectId === a.id ? 'bg-[#0D2D3F] text-white' : 'bg-white/[0.08] text-white/75 hover:bg-white/[0.14]'
               )}
             >
               {a.label}

@@ -115,7 +115,7 @@ export function PreviewOverlay() {
   const inClass = transitionClass(transitionKind, 'in', page?.transition?.direction)
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#0F1015] flex flex-col" role="dialog" aria-label={tx("preview-overlay.design_preview")}>
+    <div className="fixed inset-0 z-[100] bg-[#081D29] flex flex-col" role="dialog" aria-label={tx("preview-overlay.design_preview")}>
       <div className="h-14 flex items-center justify-between px-3 shrink-0">
         <div className="flex items-center gap-2 text-sm font-semibold text-white/90 px-2">
           {t("preview-overlay.preview")} <span className="text-white/50 font-normal">{t("presenter-overlay.page_of", { n: safeIndex + 1, total: pages.length })}</span>
@@ -136,7 +136,7 @@ export function PreviewOverlay() {
           <Button
             variant="ghost"
             size="icon"
-            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', reduceMotion && 'bg-white/15 text-[#02C0CC]')}
+            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', reduceMotion && 'bg-white/15 text-[#EB1B3C]')}
             onClick={() => setReduceMotion((v) => !v)}
             aria-label={tx("preview-overlay.toggle_reduced_motion")}
             title={t("preview-overlay.reduce_motion_accessibility")}
@@ -149,7 +149,7 @@ export function PreviewOverlay() {
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 relative bg-[#0F1015]">
+      <div className="flex-1 min-h-0 relative bg-[#081D29]">
         <div className="absolute inset-0 p-4 pb-16">
           <div className="relative w-full h-full max-w-[min(100%,calc((100vh-10rem)*var(--ar)))] mx-auto" style={{ ['--ar' as string]: `${width / height}` }}>
             {/* outgoing page (during a transition) */}
@@ -182,7 +182,7 @@ export function PreviewOverlay() {
             <button
               onClick={prev}
               disabled={safeIndex === 0}
-              className={cn('absolute start-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
+              className={cn('absolute start-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0E2F42]/90 text-white flex items-center justify-center hover:bg-[#0D2D3F] transition-colors disabled:opacity-30 disabled:hover:bg-[#0E2F42]/90')}
               aria-label={tx("presenter-overlay.previous_page")}
             >
               <ChevronLeft size={22} className="rtl:-scale-x-100" />
@@ -190,7 +190,7 @@ export function PreviewOverlay() {
             <button
               onClick={next}
               disabled={safeIndex === pages.length - 1 && !autoPlay}
-              className={cn('absolute end-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
+              className={cn('absolute end-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0E2F42]/90 text-white flex items-center justify-center hover:bg-[#0D2D3F] transition-colors disabled:opacity-30 disabled:hover:bg-[#0E2F42]/90')}
               aria-label={tx("presenter-overlay.next_page")}
             >
               <ChevronRight size={22} className="rtl:-scale-x-100" />
@@ -205,7 +205,7 @@ export function PreviewOverlay() {
             <button
               key={i}
               onClick={() => goTo(i)}
-              className={cn('h-2 rounded-full transition-all', i === safeIndex ? 'w-7 bg-[#02C0CC]' : 'w-2 bg-white/25 hover:bg-white/50')}
+              className={cn('h-2 rounded-full transition-all', i === safeIndex ? 'w-7 bg-[#EB1B3C]' : 'w-2 bg-white/25 hover:bg-white/50')}
               aria-label={tx("page-bar.go_to_page", { v1: i + 1 })}
               aria-current={i === index}
             />

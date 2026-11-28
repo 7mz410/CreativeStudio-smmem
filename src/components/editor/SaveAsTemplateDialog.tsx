@@ -38,7 +38,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
   const strongFill = state0.pages[state0.currentPage]?.elements.find(
     (e) => typeof (e as { fill?: string }).fill === 'string' && !['#FFFFFF', '#ffffff', '#00000000', 'transparent'].includes((e as { fill: string }).fill)
   ) as { fill?: string } | undefined
-  const [accent, setAccent] = useState(/^#[0-9a-fA-F]{6}$/.test(strongFill?.fill ?? '') ? (strongFill?.fill as string) : '#7630D7')
+  const [accent, setAccent] = useState(/^#[0-9a-fA-F]{6}$/.test(strongFill?.fill ?? '') ? (strongFill?.fill as string) : '#0D2D3F')
 
   const save = async () => {
     const state = useEditorStore.getState()
@@ -74,10 +74,10 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
   }
 
   return (
-      <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
+      <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#0E2F42] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <BookMarked size={16} className="text-[#02C0CC]" /> {t("save-as-template-dialog.save_as_template")}
+            <BookMarked size={16} className="text-[#EB1B3C]" /> {t("save-as-template-dialog.save_as_template")}
           </DialogTitle>
           <DialogDescription className="text-white/55">
             {t("save-as-template-dialog.your_design_becomes_a_private_starter_te")}
@@ -105,7 +105,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
                   onClick={() => setCategory(c.id)}
                   className={cn(
                     'rounded-full px-3 py-1 text-xs font-medium border transition-colors',
-                    category === c.id ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:text-white'
+                    category === c.id ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:text-white'
                   )}
                 >
                   {c.label}

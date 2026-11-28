@@ -34,7 +34,7 @@ export function BackgroundPanel() {
               key={c}
               onClick={() => applySolid(c)}
               className={`h-7 w-7 rounded-md border border-white/15 hover:scale-110 transition-transform ${
-                bg?.type === 'solid' && bg.color === c ? 'ring-2 ring-[#02C0CC] ring-offset-1 ring-offset-[#16181D]' : ''
+                bg?.type === 'solid' && bg.color === c ? 'ring-2 ring-[#EB1B3C] ring-offset-1 ring-offset-[#0E2F42]' : ''
               }`}
               style={{ background: c }}
               aria-label={t("properties-bar.background", { v1: c })}
@@ -58,7 +58,7 @@ export function BackgroundPanel() {
               key={i}
               onClick={() => applyGradient(g.from, g.to, g.angle)}
               className={`h-16 rounded-lg border border-white/15 hover:scale-[1.03] transition-transform ${
-                bg?.type === 'gradient' && bg.from === g.from && bg.to === g.to ? 'ring-2 ring-[#02C0CC] ring-offset-1 ring-offset-[#16181D]' : ''
+                bg?.type === 'gradient' && bg.from === g.from && bg.to === g.to ? 'ring-2 ring-[#EB1B3C] ring-offset-1 ring-offset-[#0E2F42]' : ''
               }`}
               style={{ background: `linear-gradient(${g.angle}deg, ${g.from}, ${g.to})` }}
               aria-label={t("background-panel.gradient_to", { v1: g.from, v2: g.to })}

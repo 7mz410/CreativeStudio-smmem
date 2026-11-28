@@ -72,12 +72,12 @@ export function ProjectsPanel() {
               key={d.id}
               onClick={() => open(d)}
               className={cn(
-                'group  text-start rounded-xl overflow-hidden border transition-colors hover:border-[#7630D7]',
-                d.id === designId ? 'border-[#02C0CC]' : 'border-white/10'
+                'group  text-start rounded-xl overflow-hidden border transition-colors hover:border-[#0D2D3F]',
+                d.id === designId ? 'border-[#EB1B3C]' : 'border-white/10'
               )}
               aria-label={t("projects-panel.open_design", { v1: d.name })}
             >
-              <div className="aspect-[4/3] bg-[#0F1015] overflow-hidden relative">
+              <div className="aspect-[4/3] bg-[#081D29] overflow-hidden relative">
                 {d.thumbnail ? (
                    
                   <img src={d.thumbnail} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
@@ -87,10 +87,10 @@ export function ProjectsPanel() {
                   </div>
                 )}
                 {d.id === designId && (
-                  <span className="absolute top-1.5 start-1.5 text-[9px] font-bold bg-[#02C0CC] text-black px-1.5 py-0.5 rounded-md uppercase">{t("apps-panel.open")}</span>
+                  <span className="absolute top-1.5 start-1.5 text-[9px] font-bold bg-[#EB1B3C] text-black px-1.5 py-0.5 rounded-md uppercase">{t("apps-panel.open")}</span>
                 )}
               </div>
-              <div className="px-2 py-1.5 bg-[#16181D]">
+              <div className="px-2 py-1.5 bg-[#0E2F42]">
                 <div className="text-[11px] font-semibold truncate text-white/90">{d.name}</div>
                 <div className="text-[9px] text-white/40 flex items-center gap-1">
                   <Clock size={9} /> {new Date(d.updatedAt).toLocaleDateString()}

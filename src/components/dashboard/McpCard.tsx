@@ -110,7 +110,7 @@ export function McpCard() {
   return (
     <section id="cv-agents" className="pt-12 scroll-mt-20">
       <h2 className="text-xl font-bold">{t("mcp-card.ai_agents_mcp")}</h2>
-      <div className="mt-4 rounded-2xl border border-white/10 bg-[#16171D] p-5 flex flex-col sm:flex-row items-center gap-6">
+      <div className="mt-4 rounded-2xl border border-white/10 bg-[#0E2F42] p-5 flex flex-col sm:flex-row items-center gap-6">
         <div className="h-12 w-12 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA] shrink-0">
           <Bot size={24} />
         </div>
@@ -149,7 +149,7 @@ export function McpCard() {
               <Plug size={14} className="me-1.5" /> {t("mcp-card.connect_an_agent")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-lg bg-[#16171D] border-white/10 text-white">
+          <DialogContent className="max-w-lg bg-[#0E2F42] border-white/10 text-white">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <Bot size={16} className="text-[#A78BFA]" /> {t("mcp-card.connect_agent")}
@@ -160,7 +160,7 @@ export function McpCard() {
               {/* ── personal token rail (BYO-MCP) ── */}
               <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
                 <div className="flex items-center gap-2 text-[13px] font-medium">
-                  <User size={14} className="text-[#00C4CC]" /> {t("mcp-card.personal_token")}{' '}
+                  <User size={14} className="text-[#EB1B3C]" /> {t("mcp-card.personal_token")}{' '}
                   <span className="text-[10px] font-bold uppercase tracking-wide rounded-full bg-sky-500/15 text-sky-300 px-2 py-0.5">{t("mcp-card.recommended")}</span>
                 </div>
                 <p className="text-[12px] text-white/50 mt-1">
@@ -198,7 +198,7 @@ export function McpCard() {
                           {copied === 'token' ? <Check size={12} /> : <Copy size={12} />} {t("mcp-card.copy")}
                         </button>
                       </div>
-                      <code className="block rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[12px] text-[#02C0CC] break-all" data-testid="mcp-token">
+                      <code className="block rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[12px] text-[#EB1B3C] break-all" data-testid="mcp-token">
                         {token}
                       </code>
                     </div>
@@ -234,7 +234,7 @@ export function McpCard() {
                   <code className="rounded bg-white/10 px-1 py-0.5 text-[11px]">CANVIX_MCP_TOKEN=&lt;secret&gt;</code>{t("mcp-card.set_env_after")}
                 </p>
                 <div className="flex items-center justify-between mt-1.5">
-                  <code className="rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[12px] text-[#02C0CC] break-all flex-1" data-testid="mcp-endpoint">
+                  <code className="rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-[12px] text-[#EB1B3C] break-all flex-1" data-testid="mcp-endpoint">
                     {endpoint}
                   </code>
                   <button

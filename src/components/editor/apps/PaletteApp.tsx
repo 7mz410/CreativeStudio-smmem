@@ -93,7 +93,7 @@ export function PaletteApp({ onClose }: AppPanelProps) {
             key={m}
             onClick={() => regen(m)}
             className={`rounded-full px-3 py-1 text-[11px] font-medium border capitalize transition-colors ${
-              mode === m ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:text-white'
+              mode === m ? 'bg-[#0D2D3F] text-white border-transparent' : 'border-white/12 text-white/60 hover:text-white'
             }`}
           >
             {m}

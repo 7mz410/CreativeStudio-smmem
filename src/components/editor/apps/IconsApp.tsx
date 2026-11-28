@@ -19,7 +19,7 @@ const PAGE_SIZE = 48
  */
 export function IconsApp({ onClose }: AppPanelProps) {
   const [query, setQuery] = useState('')
-  const [fill, setFill] = useState('#7630D7')
+  const [fill, setFill] = useState('#0D2D3F')
   const [source, setSource] = useState<'offline' | 'online'>('offline')
   const [shown, setShown] = useState(PAGE_SIZE)
   const [online, setOnline] = useState<string[]>([])
@@ -116,7 +116,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           className={cn(
             'flex-1 h-8 rounded-lg text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1.5',
             source === 'offline'
-              ? 'bg-[#7630D7] text-white border-transparent'
+              ? 'bg-[#0D2D3F] text-white border-transparent'
               : 'border-white/12 text-white/60 hover:text-white'
           )}
           aria-pressed={source === 'offline'}
@@ -128,7 +128,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           className={cn(
             'flex-1 h-8 rounded-lg text-[11px] font-semibold border transition-colors flex items-center justify-center gap-1.5',
             source === 'online'
-              ? 'bg-[#7630D7] text-white border-transparent'
+              ? 'bg-[#0D2D3F] text-white border-transparent'
               : 'border-white/12 text-white/60 hover:text-white'
           )}
           aria-pressed={source === 'online'}
@@ -146,7 +146,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
                 onClick={() => addIconPath(icon.d, fill)}
                 className={cn(
                   'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
-                  'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
+                  'hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all'
                 )}
                 aria-label={t("icons-app.add_icon", { v1: icon.name })}
                 title={t("icons-app.vector_recolourable", { v1: icon.name })}
@@ -168,7 +168,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           {!offlineIcons.length && (
             <p className="text-center text-[12px] text-white/40 py-6">
-              {t("icons-app.no_icons_try", { query })} <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>{t("icons-app.online_search")}</button>
+              {t("icons-app.no_icons_try", { query })} <button className="text-[#EB1B3C] underline" onClick={() => switchSource('online')}>{t("icons-app.online_search")}</button>
             </p>
           )}
         </>
@@ -187,7 +187,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
                   onClick={() => void insertOnline(ref)}
                   className={cn(
                     'flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-3 h-[80px]',
-                    'hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all'
+                    'hover:border-[#0D2D3F] hover:bg-[#0D2D3F]/10 transition-all'
                   )}
                   aria-label={t("icons-app.add_icon", { v1: ref })}
                   title={t("icons-app.image_insert", { v1: ref })}

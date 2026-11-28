@@ -192,7 +192,7 @@ function EngineToggle({ engine, onChange }: { engine: ImageToolsEngine; onChange
               onChange(e.id)
             }}
             className={`flex-1 h-7 rounded-md text-[11px] font-semibold inline-flex items-center justify-center gap-1 transition-colors ${
-              engine === e.id ? 'bg-[#02C0CC] text-black' : 'text-white/65 hover:text-white'
+              engine === e.id ? 'bg-[#EB1B3C] text-black' : 'text-white/65 hover:text-white'
             }`}
             aria-pressed={engine === e.id}
             data-testid={`engine-${e.id}`}
@@ -365,9 +365,9 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
           <span className="text-[12px] hidden lg:inline">{label}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
+      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#0E2F42] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Eraser size={13} className="text-[#02C0CC]" /> {t("image-ai.bg_remover_short")}
+          <Eraser size={13} className="text-[#EB1B3C]" /> {t("image-ai.bg_remover_short")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           {t("image-ai.one_click_the_background_disappears_the_")}
@@ -385,7 +385,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
           <div className="mb-2.5" data-testid="bg-remover-progress">
             <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#02C0CC] to-[#7630D7] transition-[width] duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#EB1B3C] to-[#0D2D3F] transition-[width] duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -435,9 +435,9 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
           <span className="text-[12px] hidden lg:inline">{tx("image-ai.magic_eraser")}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
+      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#0E2F42] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Wand2 size={13} className="text-[#02C0CC]" /> {tx("image-ai.magic_eraser")}
+          <Wand2 size={13} className="text-[#EB1B3C]" /> {tx("image-ai.magic_eraser")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           Remove an unwanted object from this photo. Describe it — e.g. &quot;the person in the
@@ -759,9 +759,9 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
           <span className="text-[12px] hidden lg:inline">{tx("image-ai.upscale")}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
+      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#0E2F42] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Maximize2 size={13} className="text-[#02C0CC]" /> {tx("image-ai.upscale")}
+          <Maximize2 size={13} className="text-[#EB1B3C]" /> {tx("image-ai.upscale")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           {t("image-ai.enlarge_info", { target, w: el.naturalWidth, h: el.naturalHeight })}
@@ -780,7 +780,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
               key={f}
               onClick={() => setFactor(f)}
               className={`flex-1 h-9 rounded-lg text-[12px] font-semibold border transition-colors ${
-                factor === f ? 'bg-[#02C0CC] text-black border-[#02C0CC]' : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
+                factor === f ? 'bg-[#EB1B3C] text-black border-[#EB1B3C]' : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
               }`}
               aria-pressed={factor === f}
             >
@@ -966,7 +966,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
       <DialogContent className="max-w-[720px] rounded-2xl bg-[#14161B] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-1.5 text-[15px]">
-            <Brush size={15} className="text-[#02C0CC]" /> {tx("image-ai.brush_eraser")}
+            <Brush size={15} className="text-[#EB1B3C]" /> {tx("image-ai.brush_eraser")}
           </DialogTitle>
         </DialogHeader>
         <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
@@ -1033,7 +1033,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             max={120}
             value={brush}
             onChange={(e) => setBrush(Number(e.target.value))}
-            className="flex-1 accent-[#02C0CC]"
+            className="flex-1 accent-[#EB1B3C]"
             aria-label={tx("image-ai.brush_size")}
           />
           <span className="text-[11px] text-white/40 w-8  text-end">{brush}px</span>
@@ -1115,12 +1115,12 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
         <button className={btnBase} data-active={open} title={tx("image-ai.alt_text_describe_this_image")} aria-label={tx("ai-config.alt_text")}>
           <Accessibility size={14} />
           <span className="text-[12px] hidden lg:inline">Alt</span>
-          {el.alt ? <span className="w-1.5 h-1.5 rounded-full bg-[#02C0CC]" title={tx("image-ai.has_alt_text")} /> : null}
+          {el.alt ? <span className="w-1.5 h-1.5 rounded-full bg-[#EB1B3C]" title={tx("image-ai.has_alt_text")} /> : null}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
+      <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#0E2F42] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Accessibility size={13} className="text-[#02C0CC]" /> {tx("ai-config.alt_text")}
+          <Accessibility size={13} className="text-[#EB1B3C]" /> {tx("ai-config.alt_text")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           {t("image-ai.alt_help_sentence")}
@@ -1130,7 +1130,7 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="e.g. A barista pouring latte art in a sunlit café"
-          className="w-full h-20 resize-none rounded-lg bg-white/5 border border-white/10 px-2.5 py-2 text-[12px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#02C0CC]"
+          className="w-full h-20 resize-none rounded-lg bg-white/5 border border-white/10 px-2.5 py-2 text-[12px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#EB1B3C]"
           aria-label={tx("ai-config.alt_text")}
           maxLength={200}
           data-testid="alt-text-input"
@@ -1142,7 +1142,7 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
             onClick={() => void generate()}
             disabled={busy}
           >
-            {busy ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} className="text-[#02C0CC]" />}
+            {busy ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} className="text-[#EB1B3C]" />}
             {tx("image-ai.generate")}
           </Button>
           <Button className="btn-cv h-9 px-3 ms-auto text-[12px]" onClick={save}>

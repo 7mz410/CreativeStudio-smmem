@@ -884,7 +884,7 @@
   "landing.the_features_that_cost_the_most_elsewher": "الميزات التي تكلّف الكثير في أماكن أخرى — مقاعد التعاون، وأرصدة الذكاء الاصطناعي، ومساحات الفرق — جزء أساسي من صمّم، مجاني ومفتوح.",
   "landing.ai_disclosure": "إفصاح عن الذكاء الاصطناعي",
   "landing.badge_free_forever": "مجاني دائماً · بلا حاجة إلى حساب · رخصة MIT · قابل للاستضافة الذاتية",
-  "landing.open_more_text": "المزيد — مع تعاون فوري وذكاء اصطناعي يعمل لصالحك لا ضدك.",
+  "landing.open_more_text": "والمزيد، مع تعاون فوري وذكاء اصطناعي يعمل لصالحك لا ضدك.",
   "landing.drag_drop_export": "اسحب وأفلت وصدّر — مباشرة في متصفحك، وعلى أي جهاز.",
   "landing.browse_all_templates": "تصفّح كل القوالب الـ{count}",
   "layers-panel.add_text_shapes_or_images": "أضف نصاً أو أشكالاً أو صوراً.",
@@ -1775,5 +1775,9 @@
   "font-dropdown.cat_serif": "بزوائد",
   "font-dropdown.cat_display": "عناوين",
   "font-dropdown.cat_handwriting": "خط يد",
-  "font-dropdown.cat_mono": "ثابت العرض"
+  "font-dropdown.cat_mono": "ثابت العرض",
+  "landing.perk_no_card": "بلا بطاقة دفع، أبداً",
+  "landing.perk_no_watermark": "بلا علامة مائية، أبداً",
+  "landing.perk_8_formats": "تصدير بـ 8 صيغ",
+  "landing.perk_self_host": "تقدر تشغّله على سيرفرك"
 }

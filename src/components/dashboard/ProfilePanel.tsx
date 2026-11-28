@@ -302,7 +302,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#16181D] border-white/10 text-white">
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#0E2F42] border-white/10 text-white">
         <DialogHeader>
           <DialogTitle>{t("profile-panel.your_profile")}</DialogTitle>
           <DialogDescription>{t("profile-panel.account_keys_help")}</DialogDescription>
@@ -310,14 +310,14 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
         {/* ── account card ── */}
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 flex items-center gap-4">
-          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
+          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#EB1B3C] to-[#0D2D3F] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
             {user.username.slice(0, 2).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="text-[15px] font-semibold text-[#00C4CC] flex items-center gap-2">
+            <div className="text-[15px] font-semibold text-[#EB1B3C] flex items-center gap-2">
               <UserRound size={14} className="shrink-0" /> @{user.username}
               {user.admin && (
-                <span className="text-[10px] font-bold uppercase tracking-wide bg-[#7630D7]/25 text-white/80 border border-[#7630D7]/40 rounded px-1.5 py-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wide bg-[#0D2D3F]/25 text-white/80 border border-[#0D2D3F]/40 rounded px-1.5 py-0.5">
                   admin
                 </span>
               )}
@@ -330,7 +330,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 font-semibold text-[14px]">
-              <KeyRound size={15} className="text-[#00C4CC]" /> {t("profile-panel.your_ai_providers")}
+              <KeyRound size={15} className="text-[#EB1B3C]" /> {t("profile-panel.your_ai_providers")}
             </div>
             <Button size="sm" className="btn-cv rounded-full px-3 h-8 gap-1.5" onClick={openAdd}>
               <Plus size={14} /> {t("ai-config.add_provider")}
@@ -356,7 +356,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
           ) : (
             <div className="space-y-2">
               {providers.map((p) => (
-                <div key={p.id} className="rounded-lg border border-white/10 bg-[#0F1115] p-3">
+                <div key={p.id} className="rounded-lg border border-white/10 bg-[#081D29] p-3">
                   <div className="flex items-center gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="text-[13px] font-semibold truncate">{p.label}</div>
@@ -381,7 +381,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                       const opt = SLOT_OPTIONS.find((o) => o.id === s)
                       const model = p.models?.[s]
                       return (
-                        <span key={s} className="text-[11px] rounded-full border border-[#00C4CC]/25 bg-[#00C4CC]/10 text-[#8fe8ef] px-2 py-0.5">
+                        <span key={s} className="text-[11px] rounded-full border border-[#EB1B3C]/25 bg-[#EB1B3C]/10 text-[#8fe8ef] px-2 py-0.5">
                           {opt?.label ?? s}
                           {model ? <span className="text-white/40 font-mono"> · {model}</span> : null}
                         </span>
@@ -401,7 +401,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
           {/* ── add / edit form ── */}
           {formOpen && (
-            <div className="mt-3 rounded-lg border border-white/10 bg-[#0F1115] p-4 space-y-3">
+            <div className="mt-3 rounded-lg border border-white/10 bg-[#081D29] p-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("ai-config.label")}</label>
@@ -448,7 +448,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                         className={cn(
                           'text-[12px] rounded-full border px-2.5 py-1 flex items-center gap-1.5 transition-colors',
                           active
-                            ? 'border-[#00C4CC]/50 bg-[#00C4CC]/15 text-[#8fe8ef]'
+                            ? 'border-[#EB1B3C]/50 bg-[#EB1B3C]/15 text-[#8fe8ef]'
                             : 'border-white/10 bg-white/[0.03] text-white/55 hover:text-white/80'
                         )}
                       >
@@ -491,7 +491,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4" data-testid="api-keys-card">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 font-semibold text-[14px]">
-              <Braces size={15} className="text-[#00C4CC]" /> {t("profile-panel.api_keys_title")}
+              <Braces size={15} className="text-[#EB1B3C]" /> {t("profile-panel.api_keys_title")}
             </div>
             <Button
               size="sm"
@@ -512,7 +512,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
 
           {/* the raw key, shown exactly once */}
           {freshKey && (
-            <div className="mb-3 rounded-lg border border-[#00C4CC]/30 bg-[#00C4CC]/10 p-3">
+            <div className="mb-3 rounded-lg border border-[#EB1B3C]/30 bg-[#EB1B3C]/10 p-3">
               <div className="text-[12px] text-[#8fe8ef] font-semibold mb-1.5">{t("profile-panel.copy_this_key_now_it")}</div>
               <div className="flex items-center gap-2">
                 <code className="flex-1 min-w-0 break-all font-mono text-[12px] text-white/90 bg-black/30 rounded px-2 py-1.5">{freshKey}</code>
@@ -524,7 +524,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
           )}
 
           {keyFormOpen && (
-            <div className="mb-3 rounded-lg border border-white/10 bg-[#0F1115] p-4 space-y-3" data-testid="api-key-form">
+            <div className="mb-3 rounded-lg border border-white/10 bg-[#081D29] p-4 space-y-3" data-testid="api-key-form">
               <div>
                 <label htmlFor="api-key-label" className="text-[11px] font-medium text-white/60 uppercase tracking-wide">{t("ai-config.label")}</label>
                 <Input
@@ -550,7 +550,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                         className={cn(
                           'text-[12px] rounded-full border px-2.5 py-1 font-mono transition-colors',
                           active
-                            ? 'border-[#00C4CC]/50 bg-[#00C4CC]/15 text-[#8fe8ef]'
+                            ? 'border-[#EB1B3C]/50 bg-[#EB1B3C]/15 text-[#8fe8ef]'
                             : 'border-white/10 bg-white/[0.03] text-white/55 hover:text-white/80'
                         )}
                       >
@@ -582,7 +582,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
               {apiKeys.map((k) => {
                 const revoked = !!k.revokedAt
                 return (
-                  <div key={k.id} className={cn('rounded-lg border border-white/10 bg-[#0F1115] p-3', revoked && 'opacity-55')}>
+                  <div key={k.id} className={cn('rounded-lg border border-white/10 bg-[#081D29] p-3', revoked && 'opacity-55')}>
                     <div className="flex items-center gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="text-[13px] font-semibold truncate flex items-center gap-2">
@@ -612,7 +612,7 @@ export function ProfilePanel({ open, onOpenChange, user }: { open: boolean; onOp
                     </div>
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {k.scopes.split(',').map((s) => (
-                        <span key={s} className="text-[11px] font-mono rounded-full border border-[#00C4CC]/25 bg-[#00C4CC]/10 text-[#8fe8ef] px-2 py-0.5">
+                        <span key={s} className="text-[11px] font-mono rounded-full border border-[#EB1B3C]/25 bg-[#EB1B3C]/10 text-[#8fe8ef] px-2 py-0.5">
                           {s}
                         </span>
                       ))}

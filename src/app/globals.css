@@ -44,6 +44,8 @@
 }
 
 :root {
+  --font-geist-sans: "IBM Plex Sans Arabic", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --cs-display: "Lalezar", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -125,23 +127,23 @@
 
 :root {
   /* core brand */
-  --cv-teal: #02c0cc;
-  --cv-violet: #7630d7;          /* CTA purple — real rgb(118,48,215) from canva.com */
-  --cv-violet-hover: #8b5cf6;
-  --cv-violet-press: #6529c0;
-  --cv-magenta: #ff5c8a;
+  --cv-teal: #eb1b3c;
+  --cv-violet: #eb1b3c;          /* CTA purple — real rgb(118,48,215) from canva.com */
+  --cv-violet-hover: #d3102f;
+  --cv-violet-press: #b80d28;
+  --cv-magenta: #eb1b3c;
 
   /* dark chrome */
-  --cv-app: #1f142e;             /* home app bg — real rgb(31,20,46) */
-  --cv-rail: #1c1229;            /* home left rail */
-  --cv-rail-editor: #1d1f26;     /* editor left rail */
-  --cv-rail-active: #2a2c35;
-  --cv-surface: #16171d;         /* cards / chips / icon buttons — real rgb(22,23,29) */
-  --cv-surface-2: #232530;
-  --cv-panel: #16181d;           /* editor side panel */
-  --cv-panel-header: #101218;
-  --cv-workspace: #0f1015;       /* editor canvas workspace */
-  --cv-ink: #0f1015;
+  --cv-app: #0d2d3f;             /* home app bg — real rgb(31,20,46) */
+  --cv-rail: #0a2433;            /* home left rail */
+  --cv-rail-editor: #0a2433;     /* editor left rail */
+  --cv-rail-active: #16405a;
+  --cv-surface: #0f3247;         /* cards / chips / icon buttons — real rgb(22,23,29) */
+  --cv-surface-2: #174560;
+  --cv-panel: #0d2d3f;           /* editor side panel */
+  --cv-panel-header: #0a2433;
+  --cv-workspace: #081d29;       /* editor canvas workspace */
+  --cv-ink: #111111;
 
   /* text */
   --cv-text: rgba(255, 255, 255, 0.9);
@@ -150,15 +152,15 @@
   --cv-border: rgba(255, 255, 255, 0.09);
 
   /* v0.3 interaction tokens — measured on canva.com 2026-09-03 */
-  --cv-selection: #7630d7;      /* element selection border — real rgb(118,48,215) */
-  --cv-guide: #9954ff;          /* alignment guide lines — real rgb(153,84,255) */
-  --cv-menu: #121319;           /* context menu / dropdown surface */
-  --cv-menu-item: #1a1b22;      /* menu item hover */
-  --cv-slider-fill: #7630d7;    /* popover slider fill */
+  --cv-selection: #eb1b3c;      /* element selection border — real rgb(118,48,215) */
+  --cv-guide: #ff5a75;          /* alignment guide lines — real rgb(153,84,255) */
+  --cv-menu: #0a2433;           /* context menu / dropdown surface */
+  --cv-menu-item: #16405a;      /* menu item hover */
+  --cv-slider-fill: #eb1b3c;    /* popover slider fill */
 
   /* gradients */
-  --cv-grad-bar: linear-gradient(95deg, #0aa8c8 0%, #5b2bd9 26%, #7c3aed 54%, #a855f7 80%, #c86bd9 100%);
-  --cv-grad-brand: linear-gradient(120deg, #02c0cc 0%, #7630d7 55%, #ff5c8a 100%);
+  --cv-grad-bar: #0d2d3f;
+  --cv-grad-brand: linear-gradient(120deg, #eb1b3c 0%, #eb1b3c 100%);
 }
 
 /* ── v0.3 shared component classes ─────────────────────────── */
@@ -277,7 +279,7 @@
 .cv-tip {
   position: fixed;
   z-index: 90;
-  background: #0f1015;
+  background: #081D29;
   color: #fff;
   font-size: 12px;
   font-weight: 500;
@@ -364,7 +366,7 @@
 }
 
 .bg-brand-gradient-soft {
-  background: linear-gradient(120deg, rgba(2, 192, 204, 0.14), rgba(118, 48, 215, 0.14), rgba(255, 92, 138, 0.14));
+  background: #faf8f4;
 }
 
 .text-brand-gradient {
@@ -418,7 +420,7 @@
 }
 
 .btn-brand-gradient {
-  background: linear-gradient(120deg, #02c0cc 0%, #7630d7 100%);
+  background: #eb1b3c;
   color: #fff;
   transition: filter 0.15s ease, transform 0.1s ease;
 }
@@ -432,14 +434,14 @@
 /* thin scrollbars (dark chrome everywhere now) */
 .cv-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #3a3b45 transparent;
+  scrollbar-color: #16405A transparent;
 }
 .cv-scroll::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 .cv-scroll::-webkit-scrollbar-thumb {
-  background: #3a3b45;
+  background: #16405A;
   border-radius: 999px;
 }
 .cv-scroll::-webkit-scrollbar-thumb:hover {
@@ -447,13 +449,13 @@
 }
 .cv-scroll-dark {
   scrollbar-width: thin;
-  scrollbar-color: #3a3b45 transparent;
+  scrollbar-color: #16405A transparent;
 }
 .cv-scroll-dark::-webkit-scrollbar {
   width: 8px;
 }
 .cv-scroll-dark::-webkit-scrollbar-thumb {
-  background: #3a3b45;
+  background: #16405A;
   border-radius: 999px;
 }
 
@@ -566,7 +568,7 @@ input[type="number"] {
   align-items: center;
   gap: 2px;
   padding: 4px 6px;
-  background: var(--cv-surface, #1f2226);
+  background: var(--cv-surface, #123850);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
@@ -600,7 +602,7 @@ input[type="number"] {
   align-items: center;
   gap: 4px;
   padding: 6px;
-  background: var(--cv-surface, #1f2226);
+  background: var(--cv-surface, #123850);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   z-index: 46;

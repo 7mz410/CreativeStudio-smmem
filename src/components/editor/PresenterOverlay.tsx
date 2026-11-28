@@ -91,7 +91,7 @@ function PresenterOverlayInner() {
       {/* top bar */}
       <div className="h-12 flex items-center justify-between px-3 shrink-0 border-b border-white/10">
         <div className="flex items-center gap-2 text-sm font-semibold text-white/90 px-2">
-          <NotebookPen size={15} className="text-[#02C0CC]" />
+          <NotebookPen size={15} className="text-[#EB1B3C]" />
           {tx("presenter-overlay.presenter")}
           <span className="text-white/50 font-normal">
             {t("presenter-overlay.page_of", { n: safeIndex + 1, total: pages.length })}
@@ -109,7 +109,7 @@ function PresenterOverlayInner() {
           <Button
             variant="ghost"
             size="icon"
-            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', notesOpen && 'bg-white/15 text-[#02C0CC]')}
+            className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', notesOpen && 'bg-white/15 text-[#EB1B3C]')}
             onClick={() => setNotesOpen((v) => !v)}
             aria-label={tx("presenter-overlay.toggle_notes")}
             title={t("presenter-overlay.notes_n")}
@@ -152,7 +152,7 @@ function PresenterOverlayInner() {
               <button
                 onClick={prev}
                 disabled={safeIndex === 0}
-                className="absolute start-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
+                className="absolute start-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0E2F42]/90 text-white flex items-center justify-center hover:bg-[#0D2D3F] transition-colors disabled:opacity-30"
                 aria-label={tx("presenter-overlay.previous_page")}
               >
                 <ChevronLeft size={22} className="rtl:-scale-x-100" />
@@ -160,7 +160,7 @@ function PresenterOverlayInner() {
               <button
                 onClick={next}
                 disabled={safeIndex === pages.length - 1}
-                className="absolute end-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
+                className="absolute end-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0E2F42]/90 text-white flex items-center justify-center hover:bg-[#0D2D3F] transition-colors disabled:opacity-30"
                 aria-label={tx("presenter-overlay.next_page")}
               >
                 <ChevronRight size={22} className="rtl:-scale-x-100" />
@@ -171,7 +171,7 @@ function PresenterOverlayInner() {
 
         {/* notes sidebar */}
         {notesOpen && (
-          <aside className="w-[340px] shrink-0  border-s border-white/10 flex flex-col bg-[#0F1015]">
+          <aside className="w-[340px] shrink-0  border-s border-white/10 flex flex-col bg-[#081D29]">
             <div className="px-4 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-white/50">
               {tx("ai-config.speaker_notes")}
             </div>
@@ -190,7 +190,7 @@ function PresenterOverlayInner() {
                 </div>
                 <button
                   onClick={() => goTo(safeIndex + 1)}
-                  className="block w-full rounded-lg overflow-hidden ring-1 ring-white/15 hover:ring-[#02C0CC] transition-all"
+                  className="block w-full rounded-lg overflow-hidden ring-1 ring-white/15 hover:ring-[#EB1B3C] transition-all"
                   aria-label={tx("presenter-overlay.jump_to_next_page")}
                 >
                   <div

@@ -25,7 +25,7 @@ export function ToolsPanel() {
   const [tab, setTab] = useState<SubTab>('draw')
 
   return (
-    <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
+    <div className="flex flex-col h-full bg-[#0E2F42] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <h3 className="font-bold text-sm">{tx("editor.tools")}</h3>
         <div className="flex gap-1 mt-2.5 bg-white/[0.05] rounded-xl p-1">
@@ -35,7 +35,7 @@ export function ToolsPanel() {
               onClick={() => setTab(t.id)}
               className={cn(
                 'flex-1 h-8 rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1 transition-colors',
-                tab === t.id ? 'bg-[#7630D7] text-white' : 'text-white/60 hover:text-white hover:bg-white/10'
+                tab === t.id ? 'bg-[#0D2D3F] text-white' : 'text-white/60 hover:text-white hover:bg-white/10'
               )}
               aria-pressed={tab === t.id}
             >
@@ -63,7 +63,7 @@ function DrawTab() {
   const drawSize = useEditorStore((s) => s.drawSize)
   const setDrawSize = useEditorStore((s) => s.setDrawSize)
 
-  const swatches = ['#FFFFFF', '#0F1015', '#7630D7', '#02C0CC', '#FF5C8A', '#FFD166', '#22C55E', '#3B82F6', '#F97316', '#EF4444']
+  const swatches = ['#FFFFFF', '#081D29', '#0D2D3F', '#EB1B3C', '#EB1B3C', '#FFD166', '#22C55E', '#3B82F6', '#F97316', '#EF4444']
 
   return (
     <div className="p-4 space-y-4">
@@ -80,7 +80,7 @@ function DrawTab() {
           onClick={() => setTool('draw')}
           className={cn(
             'flex-1 h-11 rounded-xl border font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors',
-            tool === 'draw' ? 'bg-[#7630D7] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
+            tool === 'draw' ? 'bg-[#0D2D3F] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
           )}
           aria-pressed={tool === 'draw'}
         >
@@ -90,7 +90,7 @@ function DrawTab() {
           onClick={() => setTool('select')}
           className={cn(
             'flex-1 h-11 rounded-xl border font-semibold text-[13px] flex items-center justify-center gap-2 transition-colors',
-            tool === 'select' ? 'bg-[#7630D7] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
+            tool === 'select' ? 'bg-[#0D2D3F] border-transparent text-white' : 'bg-white/[0.05] border-white/10 text-white/70 hover:bg-white/10'
           )}
           aria-pressed={tool === 'select'}
         >
@@ -105,7 +105,7 @@ function DrawTab() {
             <button
               key={c}
               onClick={() => setDrawColor(c)}
-              className={cn('aspect-square rounded-xl border-2 transition-transform hover:scale-105', drawColor === c ? 'border-[#02C0CC] scale-105' : 'border-white/15')}
+              className={cn('aspect-square rounded-xl border-2 transition-transform hover:scale-105', drawColor === c ? 'border-[#EB1B3C] scale-105' : 'border-white/15')}
               style={{ background: c }}
               aria-label={tx("tools-panel.brush_color_2", { v1: c })}
               aria-pressed={drawColor === c}
@@ -132,7 +132,7 @@ function DrawTab() {
           max={48}
           value={drawSize}
           onChange={(e) => setDrawSize(parseInt(e.target.value, 10))}
-          className="w-full accent-[#7630D7]"
+          className="w-full accent-[#0D2D3F]"
           aria-label={tx("image-ai.brush_size")}
         />
         <div className="mt-2 h-10 rounded-xl bg-white/[0.05] flex items-center justify-center">
@@ -211,7 +211,7 @@ function PositionTab() {
 
   void page
 
-  const btn = 'flex-1 h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white flex items-center justify-center transition-colors'
+  const btn = 'flex-1 h-10 rounded-xl bg-white/[0.05] hover:bg-[#0D2D3F] text-white flex items-center justify-center transition-colors'
 
   return (
     <div className="p-4 space-y-4">
@@ -240,10 +240,10 @@ function PositionTab() {
       <div>
         <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">{tx("tools-panel.flip")}</h4>
         <div className="grid grid-cols-2 gap-2">
-          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('x')}>
+          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#0D2D3F] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('x')}>
             <FlipHorizontal2 size={15} /> {tx("tools-panel.horizontal")}
           </button>
-          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#7630D7] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('y')}>
+          <button className="h-10 rounded-xl bg-white/[0.05] hover:bg-[#0D2D3F] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors" onClick={() => flip('y')}>
             <FlipVertical2 size={15} /> {tx("tools-panel.vertical")}
           </button>
         </div>

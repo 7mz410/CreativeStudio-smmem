@@ -519,7 +519,7 @@ export default function Editor() {
   const hasPanel = panel !== null
 
   return (
-    <div className="h-screen w-full flex flex-col bg-[#0F1015] overflow-hidden">
+    <div className="h-screen w-full flex flex-col bg-[#081D29] overflow-hidden">
       <TopBar onSave={() => save(true)} onShortcuts={() => setShortcutsOpen(true)} />
       {readOnly && (
         <div className="flex items-center justify-center gap-2 bg-[#3B2A00] border-b border-[#F59E0B]/25 px-4 py-1.5 text-[12px] text-[#FBBF24]" role="status">
@@ -538,8 +538,8 @@ export default function Editor() {
           <aside
             className={
               isMobile
-                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#16181D] shadow-2xl flex flex-col'
-                : 'w-[340px] bg-[#16181D]  border-e border-white/[0.07] flex flex-col shrink-0'
+                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#0E2F42] shadow-2xl flex flex-col'
+                : 'w-[340px] bg-[#0E2F42]  border-e border-white/[0.07] flex flex-col shrink-0'
             }
           >
             <CommentsPanel />
@@ -551,8 +551,8 @@ export default function Editor() {
           <aside
             className={
               isMobile
-                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#16181D] shadow-2xl flex flex-col'
-                : 'w-[320px] bg-[#16181D]  border-e border-white/[0.07] flex flex-col shrink-0'
+                ? 'fixed inset-x-0 bottom-14 top-14 z-40 bg-[#0E2F42] shadow-2xl flex flex-col'
+                : 'w-[320px] bg-[#0E2F42]  border-e border-white/[0.07] flex flex-col shrink-0'
             }
           >
             {isMobile && (
@@ -580,7 +580,7 @@ export default function Editor() {
 
         {/* v0.5: Animate panel — canva-style right side panel */}
         {animateOpen && (
-          <aside className="w-[300px] bg-[#16181D]  border-s border-white/[0.07] flex flex-col shrink-0 hidden md:flex">
+          <aside className="w-[300px] bg-[#0E2F42]  border-s border-white/[0.07] flex flex-col shrink-0 hidden md:flex">
             <AnimatePanel onClose={() => setAnimateOpen(false)} />
           </aside>
         )}
@@ -600,7 +600,7 @@ export default function Editor() {
 
       {/* save indicator (mobile) */}
       {isMobile && saving && (
-        <div className="fixed top-16 start-1/2 -translate-x-1/2 z-50 text-xs bg-[#7630D7] text-white px-3 py-1 rounded-full">
+        <div className="fixed top-16 start-1/2 -translate-x-1/2 z-50 text-xs bg-[#0D2D3F] text-white px-3 py-1 rounded-full">
           {tx("editor.saving")}
         </div>
       )}
@@ -615,10 +615,10 @@ export default function Editor() {
       )}
 
       <Dialog open={shortcutsOpen} onOpenChange={setShortcutsOpen}>
-        <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-sm">
+        <DialogContent className="rounded-[28px] bg-[#0E2F42] border-white/10 text-white sm:max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-              <Keyboard size={18} className="text-[#02C0CC]" /> {tx("top-bar.keyboard_shortcuts")}
+              <Keyboard size={18} className="text-[#EB1B3C]" /> {tx("top-bar.keyboard_shortcuts")}
             </DialogTitle>
           </DialogHeader>
           <div className="divide-y divide-white/[0.07]">

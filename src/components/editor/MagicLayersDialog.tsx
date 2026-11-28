@@ -227,10 +227,10 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#16181D] border-white/10 text-white max-h-[88vh] overflow-y-auto">
+      <DialogContent className="rounded-[28px] sm:max-w-2xl bg-[#0E2F42] border-white/10 text-white max-h-[88vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-lg font-bold">
-            <Wand2 size={18} className="text-[#02C0CC]" /> {t("ai-config.magic_layers")}
+            <Wand2 size={18} className="text-[#EB1B3C]" /> {t("ai-config.magic_layers")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
             {t("magic-layers-dialog.turn_a_flat_design_image_into_an_editabl")}
@@ -260,7 +260,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full rounded-2xl border-2 border-dashed border-white/15 hover:border-[#7630D7] bg-white/[0.03] hover:bg-[#7630D7]/10 transition-all py-10 flex flex-col items-center gap-3 cursor-pointer"
+              className="w-full rounded-2xl border-2 border-dashed border-white/15 hover:border-[#0D2D3F] bg-white/[0.03] hover:bg-[#0D2D3F]/10 transition-all py-10 flex flex-col items-center gap-3 cursor-pointer"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault()
@@ -268,7 +268,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 if (file?.type.startsWith('image/')) void analyzeFile(file)
               }}
             >
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#EB1B3C] to-[#0D2D3F] flex items-center justify-center">
                 <Upload size={22} className="text-white" />
               </div>
               <div className="text-sm font-semibold">{t("magic-layers-dialog.upload_a_flat_design")}</div>
@@ -292,7 +292,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 onClick={() => void analyzeSelected()}
                 className="w-full rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] p-3 flex items-center gap-3  text-start cursor-pointer transition-colors"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#7630D7]/20 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#0D2D3F]/20 flex items-center justify-center shrink-0">
                   <MousePointer2 size={16} className="text-[#c39bff]" />
                 </div>
                 <div className="min-w-0">
@@ -306,7 +306,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
             <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-xs text-white/55 space-y-1.5">
               <div className="font-semibold text-white/75 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-[#02C0CC]" /> {t("magic-layers-dialog.how_it_works")}
+                <Sparkles size={12} className="text-[#EB1B3C]" /> {t("magic-layers-dialog.how_it_works")}
               </div>
               <p>
                 {t("magic-layers-dialog.a_vision_model_detects_text")}
@@ -323,7 +323,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                
               <img src={imageUrl} alt={t("magic-layers-dialog.design_being_analyzed")} className="max-h-44 rounded-xl border border-white/10 object-contain" />
             )}
-            <Loader2 size={28} className="animate-spin text-[#02C0CC]" />
+            <Loader2 size={28} className="animate-spin text-[#EB1B3C]" />
             <div className="text-sm font-semibold">{t("magic-layers-dialog.detecting_layers")}</div>
             <div className="text-xs text-white/50">{t("magic-layers-dialog.reading_text_photos_shapes_and")}</div>
           </div>
@@ -341,7 +341,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
             <div className="grid grid-cols-[220px_1fr] gap-4">
               {/* preview with region outlines */}
-              <div className="relative rounded-xl overflow-hidden border border-white/10 bg-[#0F1015]">
+              <div className="relative rounded-xl overflow-hidden border border-white/10 bg-[#081D29]">
                 { }
                 <img src={imageUrl} alt={t("magic-layers-dialog.analyzed_design")} className="w-full block" />
                 {analysis.regions.map((r) => {
@@ -359,7 +359,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                           ? 'border-white/20 opacity-25'
                           : low
                             ? 'border-amber-400'
-                            : 'border-[#02C0CC]'
+                            : 'border-[#EB1B3C]'
                       )}
                       style={{
                         left: `${r.bounds.x * 100}%`,
@@ -421,7 +421,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                   onClick={() => setInsertMode(m.id)}
                   className={cn(
                     'rounded-xl border-2 p-2.5  text-start transition-all cursor-pointer',
-                    insertMode === m.id ? 'border-[#02C0CC] bg-[#02C0CC]/10' : 'border-white/10 hover:border-white/25'
+                    insertMode === m.id ? 'border-[#EB1B3C] bg-[#EB1B3C]/10' : 'border-white/10 hover:border-white/25'
                   )}
                 >
                   <div className="text-[13px] font-semibold">{m.label}</div>
@@ -434,7 +434,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
 
         {stage === 'rebuilding' && (
           <div className="py-10 flex flex-col items-center gap-4">
-            <Loader2 size={28} className="animate-spin text-[#7630D7]" />
+            <Loader2 size={28} className="animate-spin text-[#0D2D3F]" />
             <div className="text-sm font-semibold">{t("magic-layers-dialog.building_editable_layers")}</div>
           </div>
         )}
@@ -495,7 +495,7 @@ function RegionRow({ region, discarded, onToggle }: { region: MagicRegion; disca
     >
       <div
         className="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0"
-        style={{ background: region.color ?? '#00C4CC', color: readableOn(region.color) }}
+        style={{ background: region.color ?? '#EB1B3C', color: readableOn(region.color) }}
       >
         {icon}
       </div>
@@ -506,14 +506,14 @@ function RegionRow({ region, discarded, onToggle }: { region: MagicRegion; disca
           <span
             className={cn(
               'px-1 rounded font-semibold',
-              low ? 'bg-amber-400/20 text-amber-300' : 'bg-[#02C0CC]/15 text-[#02C0CC]'
+              low ? 'bg-amber-400/20 text-amber-300' : 'bg-[#EB1B3C]/15 text-[#EB1B3C]'
             )}
           >
             {(region.confidence * 100).toFixed(0)}%
           </span>
         </div>
       </div>
-      {discarded ? <EyeOff size={13} className="text-white/30 shrink-0" /> : <Check size={13} className="text-[#02C0CC] shrink-0" />}
+      {discarded ? <EyeOff size={13} className="text-white/30 shrink-0" /> : <Check size={13} className="text-[#EB1B3C] shrink-0" />}
     </button>
   )
 }
@@ -525,7 +525,7 @@ function readableOn(hex?: string): string {
   const r = parseInt(h.slice(0, 2), 16)
   const g = parseInt(h.slice(2, 4), 16)
   const b = parseInt(h.slice(4, 6), 16)
-  return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#1F2226' : '#FFFFFF'
+  return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#123850' : '#FFFFFF'
 }
 
 /** reserved for future magic-layer element swapping (element metadata UI) */

@@ -40,10 +40,10 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="rounded-[28px] bg-[#16181D] border-white/10 text-white sm:max-w-md">
+      <DialogContent className="rounded-[28px] bg-[#0E2F42] border-white/10 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <History size={18} className="text-[#02C0CC]" /> {t("top-bar.version_history")}
+            <History size={18} className="text-[#EB1B3C]" /> {t("top-bar.version_history")}
           </DialogTitle>
           <DialogDescription className="text-white/55">
             {t("version-history-dialog.snapshots_are_stored_in_this_browser_for")}
@@ -58,7 +58,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
             onKeyDown={(e) => e.key === 'Enter' && save()}
             placeholder={`Version ${versions.length + 1} — e.g. "before print"`}
             maxLength={40}
-            className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.08] border border-white/10 px-3 text-[13px] placeholder:text-white/35 outline-none focus:border-[#7630D7]"
+            className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.08] border border-white/10 px-3 text-[13px] placeholder:text-white/35 outline-none focus:border-[#0D2D3F]"
             aria-label={t("version-history-dialog.version_label")}
           />
           <Button size="sm" className="btn-cv-white h-9 px-4 rounded-xl font-semibold shrink-0" onClick={save}>
@@ -93,7 +93,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                       auto
                     </span>
                   )}
-                  {i === 0 && <span className="text-[10px] font-bold text-[#02C0CC] uppercase tracking-wide">{t("version-history-dialog.latest")}</span>}
+                  {i === 0 && <span className="text-[10px] font-bold text-[#EB1B3C] uppercase tracking-wide">{t("version-history-dialog.latest")}</span>}
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-white/45 mt-0.5">
                   <Layers size={11} /> {v.pages.length} page{v.pages.length > 1 ? 's' : ''}
