@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { t as tx } from "@/lib/i18n";
 
 /**
  * Canva-style rulers: a 22px strip along the top and left edges of the canvas
@@ -213,7 +214,7 @@ export function Rulers({ width, height, zoom, pan, containerW, containerH, onGui
         className="absolute top-0 pointer-events-auto cursor-row-resize hidden md:block"
         style={{ left: 22, width: containerW - 22, height: 22 }}
         onMouseDown={(e) => beginGuide('y', e)}
-        aria-label="Horizontal ruler — drag to create a guide"
+        aria-label={tx("rulers.horizontal_ruler_drag_to_create")}
         role="toolbar"
       />
       {/* left ruler — pulls vertical guides */}
@@ -222,7 +223,7 @@ export function Rulers({ width, height, zoom, pan, containerW, containerH, onGui
         className="absolute left-0 pointer-events-auto cursor-col-resize hidden md:block"
         style={{ top: 22, width: 22, height: containerH - 22 }}
         onMouseDown={(e) => beginGuide('x', e)}
-        aria-label="Vertical ruler — drag to create a guide"
+        aria-label={tx("rulers.vertical_ruler_drag_to_create")}
         role="toolbar"
       />
       {/* pointer markers */}

@@ -27,6 +27,7 @@ import {
 } from '@/lib/rich-text'
 import type { TextSpan } from '@/lib/types'
 import { Bold, Check, Italic, Link2, Strikethrough, Underline, X } from 'lucide-react'
+import { t } from "@/lib/i18n";
 
 /** canva-measured tokens */
 const GUIDE_COLOR = '#9954FF' // rgb(153,84,255) — measured 2026-09-03
@@ -1023,7 +1024,7 @@ export default function CanvasStage() {
         <div
           className="cv-rich-toolbar"
           role="toolbar"
-          aria-label="Rich text formatting"
+          aria-label={t("canvas-stage.rich_text_formatting")}
           data-testid="rich-toolbar"
           style={{
             left: Math.max(8, pan.x + editingText.x * zoom),
@@ -1035,35 +1036,35 @@ export default function CanvasStage() {
             if (!(e.target as HTMLElement).closest('input')) e.preventDefault()
           }}
         >
-          <button className="cv-tbtn" title="Bold" aria-label="Bold selection" data-active={selState?.bold === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: selState?.bold !== 'all' })}>
+          <button className="cv-tbtn" title={t("canvas-stage.bold")} aria-label={t("canvas-stage.bold_selection")} data-active={selState?.bold === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: selState?.bold !== 'all' })}>
             <Bold size={14} />
           </button>
-          <button className="cv-tbtn" title="Italic" aria-label="Italic selection" data-active={selState?.italic === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ italic: selState?.italic !== 'all' })}>
+          <button className="cv-tbtn" title={t("canvas-stage.italic")} aria-label={t("canvas-stage.italic_selection")} data-active={selState?.italic === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ italic: selState?.italic !== 'all' })}>
             <Italic size={14} />
           </button>
-          <button className="cv-tbtn" title="Underline" aria-label="Underline selection" data-active={selState?.underline === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ underline: selState?.underline !== 'all' })}>
+          <button className="cv-tbtn" title={t("canvas-stage.underline")} aria-label={t("canvas-stage.underline_selection")} data-active={selState?.underline === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ underline: selState?.underline !== 'all' })}>
             <Underline size={14} />
           </button>
-          <button className="cv-tbtn" title="Strikethrough" aria-label="Strikethrough selection" data-active={selState?.strike === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ strike: selState?.strike !== 'all' })}>
+          <button className="cv-tbtn" title={t("canvas-stage.strikethrough")} aria-label={t("canvas-stage.strikethrough_selection")} data-active={selState?.strike === 'all' ? 'true' : undefined} disabled={!hasSelRange} onClick={() => applyRichStyle({ strike: selState?.strike !== 'all' })}>
             <Strikethrough size={14} />
           </button>
-          <label className="cv-tbtn" title="Colour" aria-label="Colour selection" style={{ position: 'relative', overflow: 'hidden' }}>
+          <label className="cv-tbtn" title={t("color-menu.colour")} aria-label={t("canvas-stage.colour_selection")} style={{ position: 'relative', overflow: 'hidden' }}>
             <input
               type="color"
               className="cv-rich-color-input"
-              aria-label="Rich text colour"
+              aria-label={t("canvas-stage.rich_text_colour")}
               value={typeof selState?.color === 'string' ? selState.color : '#FFFFFF'}
               onChange={(e) => applyRichStyle({ color: e.target.value })}
             />
           </label>
-          <button className="cv-tbtn" title="Link" aria-label="Link selection" data-active={selState?.link ? 'true' : undefined} onClick={() => { setLinkDraft(typeof selState?.link === 'string' ? selState.link : ''); setLinkOpen((o) => !o) }}>
+          <button className="cv-tbtn" title={t("canvas-stage.link")} aria-label={t("canvas-stage.link_selection")} data-active={selState?.link ? 'true' : undefined} onClick={() => { setLinkDraft(typeof selState?.link === 'string' ? selState.link : ''); setLinkOpen((o) => !o) }}>
             <Link2 size={14} />
           </button>
-          <button className="cv-tbtn" title="Clear styling" aria-label="Clear styling" disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: false, italic: false, underline: false, strike: false, color: null, link: null })}>
+          <button className="cv-tbtn" title={t("canvas-stage.clear_styling")} aria-label={t("canvas-stage.clear_styling")} disabled={!hasSelRange} onClick={() => applyRichStyle({ bold: false, italic: false, underline: false, strike: false, color: null, link: null })}>
             <X size={14} />
           </button>
           {linkOpen && (
-            <span className="cv-rich-link-pop" role="dialog" aria-label="Link editor">
+            <span className="cv-rich-link-pop" role="dialog" aria-label={t("canvas-stage.link_editor")}>
               <input
                 aria-label="Link URL"
                 placeholder="https://…"
@@ -1078,10 +1079,10 @@ export default function CanvasStage() {
                   e.stopPropagation()
                 }}
               />
-              <button className="cv-tbtn" title="Apply link" aria-label="Apply link" onClick={() => { applyRichStyle({ link: linkDraft }); setLinkOpen(false) }}>
+              <button className="cv-tbtn" title={t("canvas-stage.apply_link")} aria-label={t("canvas-stage.apply_link")} onClick={() => { applyRichStyle({ link: linkDraft }); setLinkOpen(false) }}>
                 <Check size={14} />
               </button>
-              <button className="cv-tbtn" title="Remove link" aria-label="Remove link" disabled={selState?.link == null} onClick={() => { applyRichStyle({ link: null }); setLinkOpen(false) }}>
+              <button className="cv-tbtn" title={t("canvas-stage.remove_link")} aria-label={t("canvas-stage.remove_link")} disabled={selState?.link == null} onClick={() => { applyRichStyle({ link: null }); setLinkOpen(false) }}>
                 <X size={14} />
               </button>
             </span>
@@ -1155,7 +1156,7 @@ export default function CanvasStage() {
               const len = e.target.value.length
               e.target.setSelectionRange(len, len)
             }}
-            aria-label="Edit text"
+            aria-label={t("canvas-stage.edit_text")}
           />
         </>
       )}
@@ -1187,7 +1188,7 @@ export default function CanvasStage() {
             const len = e.target.value.length
             e.target.setSelectionRange(len, len)
           }}
-          aria-label="Edit table cell"
+          aria-label={t("canvas-stage.edit_table_cell")}
         />
       )}
     </div>

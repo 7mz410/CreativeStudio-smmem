@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import { useEditorStore } from '@/store/editor-store'
 import { isGroup } from '@/lib/types'
+import { t } from "@/lib/i18n";
 
 export interface ContextMenuState {
   x: number
@@ -87,36 +88,36 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
     : undefined
 
   const elementItems: Item[] = [
-    { label: 'Copy', icon: Copy, kbd: 'Ctrl+C', onSelect: () => store.copySelection() },
-    { label: 'Cut', icon: Scissors, kbd: 'Ctrl+X', onSelect: () => { store.cutSelection() } },
-    { label: 'Duplicate', icon: CopyPlus, kbd: 'Ctrl+D', onSelect: () => store.duplicateSelection() },
-    ...(singleImage ? [{ label: 'Crop image', icon: Crop, onSelect: () => store.openCrop(singleImage.id) }] : []),
+    { label: t("profile-panel.copy"), icon: Copy, kbd: 'Ctrl+C', onSelect: () => store.copySelection() },
+    { label: t("context-menu.cut"), icon: Scissors, kbd: 'Ctrl+X', onSelect: () => { store.cutSelection() } },
+    { label: t("context-menu.duplicate"), icon: CopyPlus, kbd: 'Ctrl+D', onSelect: () => store.duplicateSelection() },
+    ...(singleImage ? [{ label: t("context-menu.crop_image"), icon: Crop, onSelect: () => store.openCrop(singleImage.id) }] : []),
     Sep as unknown as Item,
-    { label: 'Bring to front', icon: BringToFront, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'front')) },
-    { label: 'Bring forward', icon: ArrowUpToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'up')) },
-    { label: 'Send backward', icon: ArrowDownToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'down')) },
-    { label: 'Send to back', icon: SendToBack, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'back')) },
+    { label: t("context-menu.bring_to_front"), icon: BringToFront, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'front')) },
+    { label: t("context-menu.bring_forward"), icon: ArrowUpToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'up')) },
+    { label: t("context-menu.send_backward"), icon: ArrowDownToLine, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'down')) },
+    { label: t("context-menu.send_to_back"), icon: SendToBack, onSelect: () => selectedIds.forEach((id) => store.moveLayer(id, 'back')) },
     Sep as unknown as Item,
-    { label: 'Group', icon: Group, kbd: 'Ctrl+G', disabled: !canGroup, onSelect: () => store.groupSelection() },
-    { label: 'Ungroup', icon: Ungroup, kbd: 'Ctrl+Shift+G', disabled: !canUngroup, onSelect: () => store.ungroupSelection() },
-    { label: hasLocked ? 'Unlock' : 'Lock', icon: hasLocked ? Unlock : Lock, kbd: 'Ctrl+L', onSelect: () => store.setLock(selectedIds, !hasLocked) },
-    { label: anyHidden ? 'Show' : 'Hide', icon: anyHidden ? Eye : EyeOff, onSelect: () => store.setVisible(selectedIds, anyHidden) },
+    { label: t("context-menu.group"), icon: Group, kbd: 'Ctrl+G', disabled: !canGroup, onSelect: () => store.groupSelection() },
+    { label: t("context-menu.ungroup"), icon: Ungroup, kbd: 'Ctrl+Shift+G', disabled: !canUngroup, onSelect: () => store.ungroupSelection() },
+    { label: hasLocked ? t("context-menu.unlock") : t("context-menu.lock"), icon: hasLocked ? Unlock : Lock, kbd: 'Ctrl+L', onSelect: () => store.setLock(selectedIds, !hasLocked) },
+    { label: anyHidden ? t("context-menu.show") : t("context-menu.hide"), icon: anyHidden ? Eye : EyeOff, onSelect: () => store.setVisible(selectedIds, anyHidden) },
     Sep as unknown as Item,
     { label: 'Delete', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deleteSelection() },
   ]
 
   const pageItems: Item[] = [
-    { label: 'Paste', icon: ClipboardPaste, kbd: 'Ctrl+V', onSelect: () => store.pasteClipboard() },
-    { label: 'Select all', icon: MousePointerClick, kbd: 'Ctrl+A', onSelect: () => store.setSelection(store.pages[store.currentPage].elements.filter((e) => !e.locked).map((e) => e.id)) },
+    { label: t("context-menu.paste"), icon: ClipboardPaste, kbd: 'Ctrl+V', onSelect: () => store.pasteClipboard() },
+    { label: t("context-menu.select_all"), icon: MousePointerClick, kbd: 'Ctrl+A', onSelect: () => store.setSelection(store.pages[store.currentPage].elements.filter((e) => !e.locked).map((e) => e.id)) },
     ...(pageGuidesCount > 0
       ? [{ label: `Clear guides (${pageGuidesCount})`, icon: Ruler, onSelect: () => store.clearManualGuides() }]
       : []),
     Sep as unknown as Item,
-    { label: 'Add page', icon: FilePlus2, onSelect: () => store.addPage() },
-    { label: 'Duplicate page', icon: SquareStack, onSelect: () => store.duplicatePage(store.currentPage) },
-    { label: 'Page background', icon: Palette, onSelect: () => store.setPanel('background') },
+    { label: t("context-menu.add_page"), icon: FilePlus2, onSelect: () => store.addPage() },
+    { label: t("context-menu.duplicate_page"), icon: SquareStack, onSelect: () => store.duplicatePage(store.currentPage) },
+    { label: t("context-menu.page_background"), icon: Palette, onSelect: () => store.setPanel('background') },
     Sep as unknown as Item,
-    { label: 'Delete page', icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deletePage(store.currentPage) },
+    { label: t("context-menu.delete_page"), icon: Trash2, kbd: 'DEL', danger: true, onSelect: () => store.deletePage(store.currentPage) },
   ]
 
   const items = state.kind === 'element' ? elementItems : pageItems
@@ -128,7 +129,7 @@ export function CanvasContextMenu({ state, onClose }: { state: ContextMenuState;
   }
 
   return (
-    <div ref={ref} className="cv-menu" style={style} role="menu" aria-label="Context menu" onClick={(e) => e.stopPropagation()}>
+    <div ref={ref} className="cv-menu" style={style} role="menu" aria-label={t("context-menu.context_menu")} onClick={(e) => e.stopPropagation()}>
       {items.map((item, i) =>
         'icon' in item && item.icon ? (
           <button

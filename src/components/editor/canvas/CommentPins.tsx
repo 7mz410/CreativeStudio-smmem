@@ -8,6 +8,7 @@ import { getIdentity } from '@/lib/collab/identity'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { Button } from '@/components/ui/button'
+import { t as tx } from "@/lib/i18n";
 
 /**
  * Comment pins on the canvas (comments mode).
@@ -85,7 +86,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
       setDraft(null)
       setDraftText('')
     } catch {
-      toast({ title: 'Could not post the comment.' })
+      toast({ title: tx("comment-pins.could_not_post_the_comment") })
     } finally {
       setBusy(false)
     }
@@ -132,8 +133,8 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
           style={{ left: pan.x + draft.x * zoom, top: pan.y + draft.y * zoom }}
         >
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-semibold text-white/80">New comment</span>
-            <button className="text-white/40 hover:text-white cursor-pointer" onClick={() => setDraft(null)} aria-label="Cancel comment">
+            <span className="text-[11px] font-semibold text-white/80">{tx("comment-pins.new_comment")}</span>
+            <button className="text-white/40 hover:text-white cursor-pointer" onClick={() => setDraft(null)} aria-label={tx("comment-pins.cancel_comment")}>
               <X size={12} />
             </button>
           </div>
@@ -150,12 +151,12 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
             autoFocus
             rows={3}
             maxLength={2000}
-            placeholder="Type your comment…"
+            placeholder={tx("comment-pins.type_your_comment")}
             className="w-full rounded-lg bg-white/[0.06] border border-white/10 px-2.5 py-2 text-[12px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50 resize-none"
           />
           <div className="flex justify-end gap-1.5 mt-2">
             <Button size="sm" variant="ghost" className="h-7 text-[11px] text-white/60 hover:bg-white/10 hover:text-white" onClick={() => setDraft(null)}>
-              Cancel
+              {tx("profile-panel.cancel")}
             </Button>
             <Button size="sm" className="h-7 px-3 text-[11px] btn-brand-gradient gap-1" disabled={!draftText.trim() || busy} onClick={() => void postDraft()}>
               <Send size={10} /> Post
@@ -205,7 +206,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
       useCommentsStore.getState().upsertComment(created) // optimistic
       setReplyText('')
     } catch {
-      toast({ title: 'Could not post the reply.' })
+      toast({ title: tx("comment-pins.could_not_post_the_reply") })
     } finally {
       setBusy(false)
     }
@@ -225,7 +226,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not update the comment.' })
+      toast({ title: tx("comment-pins.could_not_update_the_comment") })
     }
   }
 
@@ -239,7 +240,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not delete the comment.' })
+      toast({ title: tx("comment-pins.could_not_delete_the_comment") })
     }
   }
 
@@ -268,18 +269,18 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
           value={replyText}
           onChange={(e) => setReplyText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && void addReply()}
-          placeholder="Reply…"
+          placeholder={tx("comment-pins.reply")}
           maxLength={2000}
           className="flex-1 h-7 rounded-lg bg-white/[0.06] border border-white/10 px-2 text-[11px] text-white placeholder:text-white/30 outline-none focus:border-[#02C0CC]/50"
         />
-        <Button size="sm" className="h-7 w-7 p-0 btn-brand-gradient" disabled={!replyText.trim() || busy} onClick={() => void addReply()} aria-label="Send reply">
+        <Button size="sm" className="h-7 w-7 p-0 btn-brand-gradient" disabled={!replyText.trim() || busy} onClick={() => void addReply()} aria-label={tx("comment-pins.send_reply")}>
           <Send size={10} />
         </Button>
       </div>
 
       <div className="flex items-center gap-2 mt-2 pt-2 border-t border-white/[0.08]">
         <button className="text-[10px] font-semibold text-white/50 hover:text-white flex items-center gap-1 cursor-pointer" onClick={() => void toggleResolve()}>
-          <Check size={10} /> {root.resolved ? 'Reopen' : 'Resolve'}
+          <Check size={10} /> {root.resolved ? tx("comment-pins.reopen") : tx("comment-pins.resolve")}
         </button>
         {root.authorId === me.id && (
           <button className="text-[10px] font-semibold text-white/50 hover:text-red-300 flex items-center gap-1 cursor-pointer" onClick={() => void del()}>

@@ -33,6 +33,7 @@ import {
   subscribeRender,
 } from '@/lib/plugins/renderer-cache'
 import { useLoadedImage } from './use-loaded-image'
+import { t } from "@/lib/i18n";
 
 /** Placeholder palette — neutral on purpose: it must read as
  *  "data intact, renderer absent", never as an error state of the
@@ -85,7 +86,7 @@ export function PluginNode({ el, common }: { el: PluginElement; common: Record<s
   const reason =
     entry?.status === 'error'
       ? entry.message
-      : placeholderReason(el)?.label ?? 'Preparing content…'
+      : placeholderReason(el)?.label ?? t("plugin-node.preparing_content")
   return <PluginPlaceholder el={el} common={common} reason={reason} />
 }
 
