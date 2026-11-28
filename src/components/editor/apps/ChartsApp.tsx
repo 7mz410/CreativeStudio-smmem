@@ -15,20 +15,21 @@ import { BarChart3, LineChart, PieChart, ScatterChart } from 'lucide-react'
 import { addChart } from '../add-element'
 import { AppHeader, type AppPanelProps } from './registry'
 import { CHART_KIND_LABELS, type ChartKind } from '@/lib/types'
+import { t } from "@/lib/i18n";
 
 const ROWS: { kind: ChartKind; icon: typeof BarChart3; desc: string }[] = [
   { kind: 'bar', icon: BarChart3, desc: 'Grouped or stacked — edit every value' },
-  { kind: 'line', icon: LineChart, desc: 'Trend lines with dots, optional smoothing' },
-  { kind: 'donut', icon: PieChart, desc: 'Ring with centre total and legend' },
+  { kind: 'line', icon: LineChart, desc: t("charts-app.trend_lines_with_dots_optional") },
+  { kind: 'donut', icon: PieChart, desc: t("charts-app.ring_with_centre_total_and") },
   { kind: 'scatter', icon: ScatterChart, desc: 'XY points on numeric axes' },
 ]
 
 export function ChartsApp({ onClose }: AppPanelProps) {
   return (
     <div>
-      <AppHeader icon={BarChart3} title="Charts" onClose={onClose} />
+      <AppHeader icon={BarChart3} title={t("elements-panel.charts")} onClose={onClose} />
       <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-        Charts are native data-bound elements — select one on the canvas and hit <span className="text-white/70">Edit data</span> in the toolbar to change labels, values and colours.
+        Charts are native data-bound elements — select one on the canvas and hit <span className="text-white/70">{t("properties-bar.edit_data")}</span> in the toolbar to change labels, values and colours.
       </p>
       <div className="space-y-2">
         {ROWS.map((r) => (
@@ -60,7 +61,7 @@ function ChartRow({ icon: Icon, name, desc, onAdd }: { icon: typeof BarChart3; n
         <div className="text-[11px] text-white/45 truncate">{desc}</div>
       </div>
       <button className="btn-cv h-8 px-3.5 text-[11px] shrink-0" onClick={(e) => { e.stopPropagation(); onAdd() }}>
-        Add
+        {t("elements-panel.add")}
       </button>
     </div>
   )

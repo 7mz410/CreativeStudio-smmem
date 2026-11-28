@@ -27,6 +27,7 @@ import { playSfx } from '@/lib/sfx'
 import { useStockSound } from '@/hooks/use-stock-sound'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t as tx } from "@/lib/i18n";
 
 /** normalized result — the /api/stock-sound/search shape */
 interface StockSoundTile {
@@ -115,9 +116,9 @@ export function AudioPanel() {
     setInsertingSfx(id)
     try {
       await addSfxToCanvas(id)
-      toast({ title: 'Sound added', description: 'Plays in Preview and Present — autoplay it on the page for video export.' })
+      toast({ title: tx("audio-panel.sound_added"), description: tx("audio-panel.plays_in_preview_and_present") })
     } catch (err) {
-      toast({ title: 'Could not add the sound', description: err instanceof Error ? err.message : 'Try again.' })
+      toast({ title: tx("audio-panel.could_not_add_the_sound"), description: err instanceof Error ? err.message : tx("aivideo-card.try_again") })
     } finally {
       setInsertingSfx(null)
     }
@@ -129,13 +130,13 @@ export function AudioPanel() {
     try {
       await addStockSound(tile)
       toast({
-        title: 'Sound added',
+        title: tx("audio-panel.sound_added"),
         description: `${tile.credit.provider} · ${tile.credit.author} — ${tile.credit.license}`,
       })
     } catch (err) {
       toast({
-        title: 'Could not add the sound',
-        description: err instanceof Error ? err.message : 'Try again — or pick another result.',
+        title: tx("audio-panel.could_not_add_the_sound"),
+        description: err instanceof Error ? err.message : tx("audio-panel.try_again_or_pick_another"),
       })
     } finally {
       setBusyTile(null)
@@ -174,8 +175,8 @@ export function AudioPanel() {
       }, 200)
     } catch {
       toast({
-        title: 'Microphone unavailable',
-        description: 'The browser denied mic access, or no mic is connected — check the site permissions and try again.',
+        title: tx("audio-panel.microphone_unavailable"),
+        description: tx("audio-panel.the_browser_denied_mic_access"),
       })
     }
   }
@@ -193,27 +194,27 @@ export function AudioPanel() {
 
   const saveVoiceover = async (blob: Blob) => {
     if (blob.size < 512) {
-      toast({ title: 'Recording too short', description: 'Hold the button a moment longer and try again.' })
+      toast({ title: tx("audio-panel.recording_too_short"), description: tx("audio-panel.hold_the_button_a_moment") })
       return
     }
     try {
       const { addVoiceoverRecording } = await import('../add-element')
       await addVoiceoverRecording(blob)
-      toast({ title: 'Voiceover added', description: 'A waveform card landed on the page — play it in Preview.' })
+      toast({ title: tx("audio-panel.voiceover_added"), description: tx("audio-panel.a_waveform_card_landed_on") })
     } catch (err) {
-      toast({ title: 'Could not save the voiceover', description: err instanceof Error ? err.message : 'Try again.' })
+      toast({ title: tx("audio-panel.could_not_save_the_voiceover"), description: err instanceof Error ? err.message : tx("aivideo-card.try_again") })
     }
   }
 
   useEffect(() => () => stopRecording(), [])
 
   return (
-    <PanelShell title="Audio" subtitle="Sound library, Freesound search and voiceover">
+    <PanelShell title={tx("editor.audio")} subtitle="Sound library, Freesound search and voiceover">
       <div className="space-y-5 p-3">
         {/* ── 1. offline pack ── */}
-        <section aria-label="Sound library">
+        <section aria-label={tx("audio-panel.sound_library")}>
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Sound library</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("audio-panel.sound_library")}</h4>
             <span className="text-[10px] text-white/40">16 CC0 sounds · works offline</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
@@ -227,7 +228,7 @@ export function AudioPanel() {
                 )}
                 aria-pressed={cat === c}
               >
-                {c === 'all' ? 'All' : SFX_CATEGORIES[c]}
+                {c === 'all' ? tx("audio-panel.all") : SFX_CATEGORIES[c]}
               </button>
             ))}
           </div>
@@ -261,9 +262,9 @@ export function AudioPanel() {
         </section>
 
         {/* ── 2. Freesound search ── */}
-        <section aria-label="Freesound search">
+        <section aria-label={tx("audio-panel.freesound_search")}>
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Freesound</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("ai-config.freesound")}</h4>
             <span className="text-[10px] text-white/40">CC0 by default</span>
           </div>
           <div className="mt-2 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
@@ -273,7 +274,7 @@ export function AudioPanel() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={available ? 'Search sounds — rain, whoosh, click…' : 'Search sounds (needs the Freesound key)'}
               className="min-w-0 flex-1 bg-transparent text-[13px] text-white/85 outline-none placeholder:text-white/35"
-              aria-label="Search Freesound"
+              aria-label={tx("audio-panel.search_freesound")}
               data-testid="sound-search-input"
             />
             {busy && <Loader2 size={14} className="shrink-0 animate-spin text-white/40" />}
@@ -285,7 +286,7 @@ export function AudioPanel() {
                 <Info size={13} className="mt-0.5 shrink-0" />
                 <span>
                   Sound search is off on this server — the operator sets a free{' '}
-                  <strong>Freesound</strong> key on the admin AI &amp; models page (or{' '}
+                  <strong>{tx("ai-config.freesound")}</strong> key on the admin AI &amp; models page (or{' '}
                   <code className="rounded bg-black/20 px-1">FREESOUND_API_KEY</code>). Results are
                   Creative Commons 0 by default. The Sound library above works without any key.
                 </span>
@@ -298,7 +299,7 @@ export function AudioPanel() {
           )}
 
           {results !== null && results.length === 0 && !error && (
-            <p className="mt-2 text-[11px] text-white/40">No sounds matched — try a broader term.</p>
+            <p className="mt-2 text-[11px] text-white/40">{tx("audio-panel.no_sounds_matched_try_a")}</p>
           )}
 
           {results && results.length > 0 && (
@@ -311,7 +312,7 @@ export function AudioPanel() {
                   <button
                     onClick={() => {
                       const a = new Audio(tile.preview)
-                      void a.play().catch(() => toast({ title: 'Could not play the preview' }))
+                      void a.play().catch(() => toast({ title: tx("audio-panel.could_not_play_the_preview") }))
                     }}
                     title={`Play ${tile.name}`}
                     aria-label={`Play ${tile.name}`}
@@ -341,8 +342,8 @@ export function AudioPanel() {
         </section>
 
         {/* ── 3. voiceover ── */}
-        <section aria-label="Voiceover">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Voiceover</h4>
+        <section aria-label={tx("audio-panel.voiceover")}>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("audio-panel.voiceover")}</h4>
           <p className="mt-1 text-[11px] leading-relaxed text-white/40">
             Record page narration with your mic — it lands as a waveform card, autoplayed in Preview and Present.
           </p>
@@ -360,18 +361,18 @@ export function AudioPanel() {
             {recording ? <Square size={14} /> : <Mic size={14} />}
             {recording
               ? `Stop — ${(recordMs / 1000).toFixed(1)}s (max 5 min)`
-              : 'Record voiceover'}
+              : tx("audio-panel.record_voiceover")}
           </button>
         </section>
 
         {/* ── 4. uploads hint ── */}
-        <section aria-label="Upload audio">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">Your audio files</h4>
+        <section aria-label={tx("audio-panel.upload_audio")}>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("audio-panel.your_audio_files")}</h4>
           <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-white/40">
             <AudioLines size={13} className="mt-0.5 shrink-0" />
             <span>
               Music and audio files upload from the Uploads panel (MP3, WAV, OGG…) — waveform, BPM and beat
-              grid bake in automatically.
+              {tx("audio-panel.grid_bake_in_automatically")}
             </span>
           </p>
         </section>

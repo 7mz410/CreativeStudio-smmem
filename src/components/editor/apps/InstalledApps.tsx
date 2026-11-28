@@ -22,6 +22,7 @@ import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { BUNDLED_PLUGINS, bundledManifestUrl } from '@/lib/plugins/firstparty'
 import type { PluginInstallView } from './PluginRuntime'
+import { t } from "@/lib/i18n";
 
 const PluginRuntime = dynamic(() => import('./PluginRuntime').then((m) => m.PluginRuntime), {
   ssr: false,
@@ -102,7 +103,7 @@ export function InstalledApps() {
       })
       const data = (await res.json().catch(() => ({}))) as { install?: InstallSummaryRow; error?: string }
       if (!res.ok || !data.install) {
-        toast({ title: 'Could not install this plugin', description: data.error ?? `HTTP ${res.status}` })
+        toast({ title: t("installed-apps.could_not_install_this_plugin"), description: data.error ?? `HTTP ${res.status}` })
         return
       }
       setConsent(data.install) // consent screen — permissions verbatim
@@ -110,7 +111,7 @@ export function InstalledApps() {
       await load()
       broadcastPluginsChanged()
     } catch {
-      toast({ title: 'Could not install this plugin', description: 'Network error — try again.' })
+      toast({ title: t("installed-apps.could_not_install_this_plugin"), description: t("installed-apps.network_error_try_again") })
     } finally {
       setInstalling(false)
     }
@@ -125,10 +126,10 @@ export function InstalledApps() {
         body: JSON.stringify({ enabled }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      toast({ title: enabled ? `${row.name} enabled` : `${row.name} disabled`, description: enabled ? undefined : 'Its elements stay on the canvas as placeholders.' })
+      toast({ title: enabled ? `${row.name} enabled` : `${row.name} disabled`, description: enabled ? undefined : t("installed-apps.its_elements_stay_on_the") })
       broadcastPluginsChanged()
     } catch {
-      toast({ title: 'Could not update the plugin' })
+      toast({ title: t("installed-apps.could_not_update_the_plugin") })
       await load()
     }
   }, [load])
@@ -139,10 +140,10 @@ export function InstalledApps() {
     try {
       const res = await fetch(`/api/plugins/${encodeURIComponent(row.id)}`, { method: 'DELETE' })
       if (!res.ok) throw new Error(String(res.status))
-      toast({ title: `${row.name} removed`, description: 'Your design and its elements are untouched.' })
+      toast({ title: `${row.name} removed`, description: t("installed-apps.your_design_and_its_elements") })
       broadcastPluginsChanged()
     } catch {
-      toast({ title: 'Could not remove the plugin' })
+      toast({ title: t("installed-apps.could_not_remove_the_plugin") })
       await load()
     }
   }, [openId, load])
@@ -171,10 +172,10 @@ export function InstalledApps() {
   )
 
   return (
-    <section className="mt-4" aria-label="Installed plugin apps">
+    <section className="mt-4" aria-label={t("installed-apps.installed_plugin_apps")}>
       <div className="flex items-center gap-1.5 mb-2">
         <Puzzle size={12} className="text-[#02C0CC]" />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-white/50">Installed</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider text-white/50">{t("installed-apps.installed")}</span>
         <span className="text-[10px] text-white/30">({installs.length})</span>
       </div>
 
@@ -195,12 +196,12 @@ export function InstalledApps() {
           className="h-8 px-3 rounded-lg bg-[#7630D7] hover:bg-[#8B5CF6] disabled:opacity-40 text-white text-[11px] font-semibold flex items-center gap-1 shrink-0 transition-colors"
         >
           {installing ? <Loader2 size={11} className="animate-spin" /> : null}
-          Install
+          {t("installed-apps.install")}
         </button>
       </div>
 
       {bundledAvailable.length > 0 && (
-        <div className="mb-2.5 space-y-1.5" aria-label="Bundled plugin apps">
+        <div className="mb-2.5 space-y-1.5" aria-label={t("installed-apps.bundled_plugin_apps")}>
           {bundledAvailable.map((b) => (
             <button
               key={b.slug}
@@ -214,7 +215,7 @@ export function InstalledApps() {
                 <span className="text-[12px] font-semibold text-white group-hover:text-[#02C0CC] transition-colors">
                   {b.name}
                 </span>
-                <span className="text-[9px] font-mono text-white/30 shrink-0">bundled</span>
+                <span className="text-[9px] font-mono text-white/30 shrink-0">{t("installed-apps.bundled")}</span>
               </div>
               <div className="text-[10px] text-white/40 leading-relaxed">{b.description}</div>
             </button>
@@ -225,7 +226,7 @@ export function InstalledApps() {
       {installs.length === 0 ? (
         <p className="text-[11px] text-white/35 leading-relaxed rounded-xl border border-dashed border-white/10 p-3">
           No apps installed yet. Paste a plugin manifest URL above — you&apos;ll see exactly what it may access
-          before anything runs.
+          {t("installed-apps.before_anything_runs")}
         </p>
       ) : (
         <ul className="space-y-1.5">
@@ -254,7 +255,7 @@ export function InstalledApps() {
                 </button>
                 <button
                   onClick={() => void setEnabled(row, !row.enabled)}
-                  title={row.enabled ? 'Disable' : 'Enable'}
+                  title={row.enabled ? t("installed-apps.disable") : t("installed-apps.enable")}
                   aria-label={row.enabled ? `Disable ${row.name}` : `Enable ${row.name}`}
                   className={cn(
                     'w-6 h-6 rounded-md flex items-center justify-center transition-colors',
@@ -290,9 +291,9 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
     setRemoving(true)
     try {
       await fetch(`/api/plugins/${encodeURIComponent(row.id)}`, { method: 'DELETE' })
-      toast({ title: `${row.name} removed`, description: 'Nothing from this plugin was kept.' })
+      toast({ title: `${row.name} removed`, description: t("installed-apps.nothing_from_this_plugin_was") })
     } catch {
-      toast({ title: 'Could not remove — delete it from the Installed list' })
+      toast({ title: t("installed-apps.could_not_remove_delete_it") })
     } finally {
       onClose()
     }
@@ -312,7 +313,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
               by {row.author ?? 'unknown author'} · wants to join this Canvix
             </p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-white/40 hover:text-white">
+          <button onClick={onClose} aria-label={t("installed-apps.close")} className="text-white/40 hover:text-white">
             <X size={15} />
           </button>
         </div>
@@ -320,7 +321,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
         <div className="p-4">
           <p className="text-[12px] text-white/70 leading-relaxed mb-3">
             This app is third-party code. It runs in a sandbox and can only do the things listed below —
-            <span className="text-white/90 font-semibold"> nothing else, ever</span>. Review carefully.
+            <span className="text-white/90 font-semibold"> {t("installed-apps.nothing_else_ever")}</span>. Review carefully.
           </p>
           <ul className="space-y-2">
             {row.permissions.map((p) => (
@@ -332,7 +333,7 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
               </li>
             ))}
             {row.permissions.length === 0 && (
-              <li className="text-[11px] text-white/45 italic">No permissions requested — this plugin is read-only.</li>
+              <li className="text-[11px] text-white/45 italic">{t("installed-apps.no_permissions_requested_this_plugin")}</li>
             )}
           </ul>
         </div>
@@ -353,13 +354,13 @@ function ConsentModal({ row, onClose }: { row: InstallSummaryRow; onClose: () =>
             className="h-9 px-3.5 rounded-lg border border-white/12 text-[12px] text-white/70 hover:text-white hover:border-white/25 transition-colors flex items-center gap-1.5 disabled:opacity-40"
           >
             {removing ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
-            Remove it
+            {t("installed-apps.remove_it")}
           </button>
           <button
             onClick={onClose}
             className="h-9 px-4 rounded-lg bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[12px] font-semibold transition-colors"
           >
-            Keep installed
+            {t("installed-apps.keep_installed")}
           </button>
         </div>
       </div>

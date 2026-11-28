@@ -7,6 +7,7 @@ import { addTextStyled } from '../add-element'
 import { AppHeader, type AppPanelProps } from './registry'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 const LOREM = [
   'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
@@ -16,9 +17,9 @@ const LOREM = [
 ]
 
 const PRESETS = [
-  { id: 'body', label: 'Body paragraph', fontSize: 32, bold: false, lines: 3 },
-  { id: 'subheading', label: 'Subheading', fontSize: 48, bold: true, lines: 1 },
-  { id: 'heading', label: 'Heading', fontSize: 72, bold: true, lines: 1 },
+  { id: 'body', label: t("lorem-app.body_paragraph"), fontSize: 32, bold: false, lines: 3 },
+  { id: 'subheading', label: t("lorem-app.subheading"), fontSize: 48, bold: true, lines: 1 },
+  { id: 'heading', label: t("lorem-app.heading"), fontSize: 72, bold: true, lines: 1 },
 ] as const
 
 export function LoremApp({ onClose }: AppPanelProps) {
@@ -31,26 +32,26 @@ export function LoremApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={Type} title="Placeholder text" onClose={onClose} />
+      <AppHeader icon={Type} title={t("lorem-app.placeholder_text")} onClose={onClose} />
 
       <div className="flex gap-1.5 mb-3">
         <button
           onClick={() => setReal(false)}
           className={cn('flex-1 h-8 rounded-lg text-[11px] font-semibold transition-colors', !real ? 'bg-[#7630D7] text-white' : 'bg-white/[0.05] text-white/60 hover:text-white')}
         >
-          Lorem ipsum
+          {t("lorem-app.lorem_ipsum")}
         </button>
         <button
           onClick={() => setReal(true)}
           className={cn('flex-1 h-8 rounded-lg text-[11px] font-semibold transition-colors', real ? 'bg-[#7630D7] text-white' : 'bg-white/[0.05] text-white/60 hover:text-white')}
         >
-          Real-feel copy
+          {t("lorem-app.real_feel_copy")}
         </button>
         <button
           onClick={() => setSeed((s) => s + 1)}
           className="h-8 w-8 rounded-lg border border-white/12 text-white/70 hover:text-white flex items-center justify-center"
-          title="Shuffle"
-          aria-label="Shuffle text"
+          title={t("lorem-app.shuffle")}
+          aria-label={t("lorem-app.shuffle_text")}
         >
           <RefreshCw size={12} />
         </button>
@@ -71,12 +72,12 @@ export function LoremApp({ onClose }: AppPanelProps) {
         ))}
       </div>
 
-      <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Lines</label>
+      <label className="block text-[11px] font-semibold text-white/55 mb-1.5">{t("elements-panel.lines")}</label>
       <input
         type="range" min={1} max={6} value={lines}
         onChange={(e) => setLines(Number(e.target.value))}
         className="cv-slider w-full mb-3"
-        aria-label="Number of lines"
+        aria-label={t("lorem-app.number_of_lines")}
       />
 
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[11px] text-white/60 leading-relaxed max-h-24 overflow-hidden mb-3">
@@ -91,7 +92,7 @@ export function LoremApp({ onClose }: AppPanelProps) {
           toast({ title: `${preset.label} placeholder added` })
         }}
       >
-        Add to canvas
+        {t("brand-panel.add_to_canvas")}
       </button>
     </div>
   )

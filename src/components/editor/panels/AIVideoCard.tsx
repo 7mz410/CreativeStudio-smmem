@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Clapperboard, Loader2, Plus, Sparkles, TriangleAlert } from 'lucide-react'
 import { addGeneratedVideo } from '../add-element'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 /** Poll cadence and patience for async video generation. */
 const POLL_MS = 3000
@@ -37,20 +38,20 @@ async function pollVideo(
       const res = await fetch(`/api/ai/video?id=${encodeURIComponent(id)}`)
       const data = (await res.json()) as VideoStatus & { error?: string }
       if (token.current !== myToken) return
-      if (!res.ok) throw new Error(data.error ?? 'Polling failed')
+      if (!res.ok) throw new Error(data.error ?? t("aivideo-card.polling_failed"))
       if (data.status === 'completed') {
         onDone(data)
         return
       }
       if (data.status === 'failed') {
-        onFail(data.error ?? 'Generation failed')
+        onFail(data.error ?? t("image-ai.generation_failed"))
         return
       }
       onStatus(data)
     } catch (e) {
       // transient network blips keep the loop going (3 strikes out)
       if (i >= 2 || token.current !== myToken) {
-        onFail(e instanceof Error ? e.message : 'Polling failed')
+        onFail(e instanceof Error ? e.message : t("aivideo-card.polling_failed"))
         return
       }
     }
@@ -102,7 +103,7 @@ export function AIVideoCard() {
         body: JSON.stringify({ prompt: prompt.trim(), size: '1024x576' }),
       })
       const data = (await res.json()) as { id?: string; error?: string; detail?: string }
-      if (!res.ok || !data.id) throw new Error(data.detail ?? data.error ?? 'Generation failed')
+      if (!res.ok || !data.id) throw new Error(data.detail ?? data.error ?? t("image-ai.generation_failed"))
       const myToken = ++runToken.current
       void pollVideo(
         data.id,
@@ -119,7 +120,7 @@ export function AIVideoCard() {
         },
       )
     } catch (e) {
-      setFailed(e instanceof Error ? e.message : 'Generation failed')
+      setFailed(e instanceof Error ? e.message : t("image-ai.generation_failed"))
       setStatus(null)
     }
   }
@@ -129,7 +130,7 @@ export function AIVideoCard() {
     setAdding(true)
     try {
       await addGeneratedVideo(url)
-      toast({ title: 'AI video added', description: 'Downloaded into your media library.' })
+      toast({ title: 'AI video added', description: t("aivideo-card.downloaded_into_your_media_library") })
       // reset for the next generation
       setPrompt('')
       runToken.current += 1
@@ -137,8 +138,8 @@ export function AIVideoCard() {
       setFailed(null)
     } catch (e) {
       toast({
-        title: 'Could not add the video',
-        description: e instanceof Error ? e.message : 'Try again.',
+        title: t("aivideo-card.could_not_add_the_video"),
+        description: e instanceof Error ? e.message : t("aivideo-card.try_again"),
         variant: 'destructive',
       })
     } finally {
@@ -165,7 +166,7 @@ export function AIVideoCard() {
           onKeyDown={(e) => e.key === 'Enter' && !running && !done && void generate()}
           placeholder="Describe a video — e.g. slow pan over misty mountains at dawn"
           className="flex-1 h-9 rounded-lg bg-white/[0.06] border border-white/10 text-white text-[12px] px-2.5 focus:outline-none focus:border-[#7630D7]"
-          aria-label="Video prompt"
+          aria-label={t("aivideo-card.video_prompt")}
           maxLength={1000}
           disabled={running}
           data-testid="ai-video-prompt"
@@ -174,11 +175,11 @@ export function AIVideoCard() {
           className="h-9 px-3 shrink-0 rounded-lg bg-[#7630D7] hover:bg-[#8a49e8] text-white text-[11.5px] font-bold flex items-center gap-1.5 disabled:opacity-60 transition-colors"
           onClick={() => void generate()}
           disabled={running || !prompt.trim()}
-          aria-label="Generate video"
+          aria-label={t("aivideo-card.generate_video")}
           data-testid="ai-video-generate"
         >
           {running ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
-          {running ? `${status?.progress ?? 0}%` : 'Generate'}
+          {running ? `${status?.progress ?? 0}%` : t("image-ai.generate")}
         </button>
       </div>
 
@@ -227,10 +228,10 @@ export function AIVideoCard() {
               className="flex-1 h-9 rounded-lg bg-[#7630D7] hover:bg-[#8a49e8] text-white text-[11.5px] font-bold flex items-center justify-center gap-1.5 disabled:opacity-60 transition-colors"
               onClick={() => void add(status.videos[0]!.url)}
               disabled={adding}
-              aria-label="Add video to design"
+              aria-label={t("aivideo-card.add_video_to_design")}
             >
               {adding ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
-              {adding ? 'Adding…' : 'Add to design'}
+              {adding ? 'Adding…' : t("aivideo-card.add_to_design")}
             </button>
             <button
               className="h-9 px-3 rounded-lg border border-white/15 text-white/70 hover:text-white text-[11.5px] font-semibold transition-colors"
@@ -240,7 +241,7 @@ export function AIVideoCard() {
                 setFailed(null)
               }}
             >
-              Discard
+              {t("aivideo-card.discard")}
             </button>
           </div>
         </div>
@@ -249,7 +250,7 @@ export function AIVideoCard() {
       {!running && !done && !failed && (
         <p className="text-[10.5px] text-white/35 mt-2 leading-snug">
           Text-to-video via the server&apos;s video provider slot (admin-configurable). Generated videos land in
-          your media library like uploads.
+          {t("aivideo-card.your_media_library_like_uploads")}
         </p>
       )}
     </div>

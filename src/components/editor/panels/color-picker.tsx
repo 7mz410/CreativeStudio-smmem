@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Input } from '@/components/ui/input'
 import { SOLID_SWATCHES } from '@/lib/editor-utils'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 interface ColorPickerProps {
   value: string
@@ -42,7 +43,7 @@ export function ColorPicker({ value, onChange, children, label }: ColorPickerPro
           <button
             className="h-8 w-8 rounded-lg border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.12)] overflow-hidden"
             style={{ background: value === 'transparent' ? 'repeating-conic-gradient(#e3e3e8 0% 25%, #ffffff 0% 50%) 50% / 10px 10px' : value }}
-            aria-label={label ?? 'Pick color'}
+            aria-label={label ?? t("color-picker.pick_color")}
           />
         )}
       </PopoverTrigger>
@@ -65,7 +66,7 @@ export function ColorPicker({ value, onChange, children, label }: ColorPickerPro
             onChange={(e) => nativeInput(e.target.value)}
             onBlur={(e) => nativeCommit(e.target.value)}
             className="h-8 w-9 cursor-pointer rounded border border-black/10 bg-white p-0.5"
-            aria-label="Custom color"
+            aria-label={t("color-picker.custom_color")}
           />
           <Input
             value={value}
@@ -75,7 +76,7 @@ export function ColorPicker({ value, onChange, children, label }: ColorPickerPro
             }}
             onBlur={(e) => onChange(e.target.value, true)}
             className="h-8 font-mono text-xs"
-            aria-label="Hex color"
+            aria-label={t("color-picker.hex_color")}
           />
         </div>
       </PopoverContent>

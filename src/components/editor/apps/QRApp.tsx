@@ -7,6 +7,7 @@ import { useEditorStore } from '@/store/editor-store'
 import { createImageElement } from '@/lib/types'
 import { AppHeader, type AppPanelProps } from './registry'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 export function QRApp({ onClose }: AppPanelProps) {
   const [text, setText] = useState('https://github.com/mir-ashiq/canvix')
@@ -17,7 +18,7 @@ export function QRApp({ onClose }: AppPanelProps) {
 
   const generate = async () => {
     if (!text.trim()) {
-      toast({ title: 'Enter a link or text first' })
+      toast({ title: t("qrapp.enter_a_link_or_text") })
       return
     }
     setBusy(true)
@@ -52,7 +53,7 @@ export function QRApp({ onClose }: AppPanelProps) {
   return (
     <div>
       <AppHeader icon={QrCode} title="QR generator" onClose={onClose} />
-      <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Link or text</label>
+      <label className="block text-[11px] font-semibold text-white/55 mb-1.5">{t("qrapp.link_or_text")}</label>
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -62,7 +63,7 @@ export function QRApp({ onClose }: AppPanelProps) {
       />
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div>
-          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Size</label>
+          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">{t("qrapp.size")}</label>
           <select
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
@@ -75,7 +76,7 @@ export function QRApp({ onClose }: AppPanelProps) {
           </select>
         </div>
         <div>
-          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">Colour</label>
+          <label className="block text-[11px] font-semibold text-white/55 mb-1.5">{t("color-menu.colour")}</label>
           <input
             type="color"
             value={dark}
@@ -93,7 +94,7 @@ export function QRApp({ onClose }: AppPanelProps) {
         <div className="rounded-xl border border-white/12 bg-white p-3 flex flex-col items-center">
           <img src={preview} alt="QR code preview" className="w-[150px] h-[150px]" />
           <button className="btn-cv h-9 px-4 text-[12px] mt-3 w-full" onClick={addToCanvas}>
-            Add to canvas
+            {t("brand-panel.add_to_canvas")}
           </button>
         </div>
       )}

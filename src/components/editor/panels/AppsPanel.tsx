@@ -7,6 +7,7 @@ import { PanelShell } from './panel-shell'
 import { CANVIX_APPS, type CanvixApp } from '../apps/registry'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 // v0.13 (P3): the "Installed" section — installed plugin panels.
 // Lazy + client-only: instances with CANVIX_PLUGINS off never
@@ -19,7 +20,7 @@ export function AppsPanel() {
   const [open, setOpen] = useState<CanvixApp | null>(null)
 
   return (
-    <PanelShell title="Apps" subtitle={open ? open.desc : 'Superpowers for your design'}>
+    <PanelShell title={t("dashboard.apps")} subtitle={open ? open.desc : t("apps-panel.superpowers_for_your_design")}>
       {open ? (
         <open.content onClose={() => setOpen(null)} />
       ) : (
@@ -37,7 +38,7 @@ export function AppsPanel() {
                   rel="noreferrer"
                   className="text-[#02C0CC] hover:underline"
                 >
-                  build your own
+                  {t("apps-panel.build_your_own")}
                 </a>{' '}
                 by registering a component in <code className="text-white/60">apps/registry.tsx</code>.
               </p>
@@ -86,7 +87,7 @@ function AppCard({ app, onOpen }: { app: CanvixApp; onOpen: () => void }) {
           handleClick()
         }}
       >
-        {soon ? 'Soon' : 'Open'} {!soon && <ArrowRight size={11} />}
+        {soon ? t("apps-panel.soon") : t("apps-panel.open")} {!soon && <ArrowRight size={11} />}
       </button>
     </div>
   )

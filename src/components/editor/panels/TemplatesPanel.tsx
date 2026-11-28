@@ -9,6 +9,7 @@ import { DesignPreview } from '@/components/design-preview'
 import { ensureDocumentFonts } from '@/lib/fonts/loader'
 import { cn } from '@/lib/utils'
 import { TEMPLATE_CATEGORIES, type PageData } from '@/lib/types'
+import { t as tx } from "@/lib/i18n";
 
 /** v0.17 (Wave 2): the shape GET /api/templates/user returns */
 interface UserTemplateRecord {
@@ -103,7 +104,7 @@ export function TemplatesPanel() {
     <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-sm">Templates</h3>
+          <h3 className="font-bold text-sm">{tx("landing.templates")}</h3>
           {/* v0.7: the promise — every template, free forever */}
           <span className="flex items-center gap-1 text-[10px] font-bold text-[#00E5A0] bg-[#00E5A0]/10 border border-[#00E5A0]/25 rounded-full px-2 py-0.5">
             <BadgeCheck size={11} /> 100% free forever
@@ -115,18 +116,18 @@ export function TemplatesPanel() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-            placeholder="Search templates"
-            aria-label="Search templates"
+            placeholder={tx("templates-panel.search_templates")}
+            aria-label={tx("templates-panel.search_templates")}
           />
           {query && (
-            <button onClick={() => setQuery('')} aria-label="Clear search" className="text-white/40 hover:text-white">
+            <button onClick={() => setQuery('')} aria-label={tx("templates-panel.clear_search")} className="text-white/40 hover:text-white">
               <X size={12} />
             </button>
           )}
         </div>
         {/* v0.11.3: single-row swipeable chips — full-bleed scroll under the panel padding */}
         <div className="cv-tabscroll -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4">
-          {[{ id: 'all', label: 'All' }, ...TEMPLATE_CATEGORIES.map((c) => ({ id: c.id, label: c.label }))].map((c) => (
+          {[{ id: 'all', label: tx("audio-panel.all") }, ...TEMPLATE_CATEGORIES.map((c) => ({ id: c.id, label: c.label }))].map((c) => (
             <button
               key={c.id}
               onClick={() => setCategory(c.id)}
@@ -153,7 +154,7 @@ export function TemplatesPanel() {
             {/* v0.17 (Wave 2): user-saved templates first */}
             {userTemplates.length > 0 && (
               <>
-                <SectionLabel icon={<BookMarked size={11} />}>Your templates</SectionLabel>
+                <SectionLabel icon={<BookMarked size={11} />}>{tx("templates-panel.your_templates")}</SectionLabel>
                 <div className="grid grid-cols-2 gap-3 mb-5">
                   {userTemplates.map((u) => (
                     <div
@@ -183,7 +184,7 @@ export function TemplatesPanel() {
             )}
             {hasPremiumSection ? (
               <>
-            <SectionLabel icon={<Sparkles size={11} />}>Recommended for you</SectionLabel>
+            <SectionLabel icon={<Sparkles size={11} />}>{tx("templates-panel.recommended_for_you")}</SectionLabel>
             <div className="grid grid-cols-2 gap-3 mb-5">
               {recommended.map((t) => (
                 <TemplateCard key={t.slug} t={t} onApply={() => use(t)} onPreview={() => setPreview(t)} />
@@ -192,7 +193,7 @@ export function TemplatesPanel() {
             {premiumList.length > 0 && (
               <>
                 <SectionLabel icon={<Gem size={11} />}>
-                  Premium collection <span className="text-[#00E5A0] normal-case font-semibold tracking-normal">· free forever</span>
+                  Premium collection <span className="text-[#00E5A0] normal-case font-semibold tracking-normal">{tx("templates-panel.free_forever")}</span>
                 </SectionLabel>
                 <div className="grid grid-cols-2 gap-3 mb-5">
                   {premiumList.map((t) => (
@@ -201,7 +202,7 @@ export function TemplatesPanel() {
                 </div>
               </>
             )}
-            <SectionLabel icon={<Clock size={11} />}>All templates</SectionLabel>
+            <SectionLabel icon={<Clock size={11} />}>{tx("templates-panel.all_templates")}</SectionLabel>
             <div className="grid grid-cols-2 gap-3">
               {list.filter((t) => !t.badge).slice(4).map((t) => (
                 <TemplateCard key={t.slug} t={t} onApply={() => use(t)} onPreview={() => setPreview(t)} />
@@ -228,11 +229,11 @@ export function TemplatesPanel() {
           <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-1">
               <span className="text-sm font-bold text-white truncate">{fillTarget.name}</span>
-              <button className="text-white/60 hover:text-white" onClick={() => setFillTarget(null)} aria-label="Close fill dialog">
+              <button className="text-white/60 hover:text-white" onClick={() => setFillTarget(null)} aria-label={tx("templates-panel.close_fill_dialog")}>
                 <X size={16} />
               </button>
             </div>
-            <p className="text-[11px] text-white/50 mb-3">Fill in the fields — they flow into the design's marked slots.</p>
+            <p className="text-[11px] text-white/50 mb-3">{tx("templates-panel.fill_in_the_fields_they")}</p>
             <div className="space-y-3">
               {fillTarget.fields.map((f) => (
                 <div key={f.key}>
@@ -277,7 +278,7 @@ export function TemplatesPanel() {
                   </span>
                 ) : null}
               </div>
-              <button className="text-white/60 hover:text-white" onClick={() => setPreview(null)} aria-label="Close preview">
+              <button className="text-white/60 hover:text-white" onClick={() => setPreview(null)} aria-label={tx("preview-overlay.close_preview")}>
                 <X size={16} />
               </button>
             </div>
@@ -366,7 +367,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
           className="w-full h-8 rounded-lg bg-[#7630D7] hover:bg-[#8b5cf6] text-white text-[11px] font-bold transition-colors"
           aria-label={`Apply ${t.name}`}
         >
-          Apply
+          {tx("templates-panel.apply")}
         </button>
       </div>
     </div>
@@ -386,7 +387,7 @@ function EmptyState({ label }: { label: string }) {
     <div className="flex flex-col items-center py-10 text-white/35">
       <Search size={26} strokeWidth={1.4} />
       <p className="text-xs mt-2.5 text-center">{label}</p>
-      <p className="text-[11px] mt-1 text-white/25">Try “instagram”, “poster” or “logo”</p>
+      <p className="text-[11px] mt-1 text-white/25">{tx("templates-panel.try_instagram_poster_or_logo")}</p>
     </div>
   )
 }

@@ -10,6 +10,7 @@ import { useEditorStore } from '@/store/editor-store'
 import { cn } from '@/lib/utils'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FRAME_SHAPES, type ChartKind } from '@/lib/types'
+import { t as tx } from "@/lib/i18n";
 
 function GraphicIcon({ path }: { path: string }) {
   return (
@@ -45,20 +46,20 @@ function StarMini({ points, ratio }: { points: number; ratio: number }) {
 }
 
 const BASIC_SHAPES = [
-  { id: 'rect', label: 'Square', icon: Square },
-  { id: 'rounded', label: 'Rounded', icon: null },
-  { id: 'ellipse', label: 'Circle', icon: Circle },
-  { id: 'triangle', label: 'Triangle', icon: Triangle },
-  { id: 'star', label: 'Star', icon: Star },
+  { id: 'rect', label: tx("elements-panel.square"), icon: Square },
+  { id: 'rounded', label: tx("elements-panel.rounded"), icon: null },
+  { id: 'ellipse', label: tx("elements-panel.circle"), icon: Circle },
+  { id: 'triangle', label: tx("elements-panel.triangle"), icon: Triangle },
+  { id: 'star', label: tx("properties-bar.star"), icon: Star },
 ] as const
 
 const POLY_TILES: { label: string; sides: number }[] = [
-  { label: 'Pentagon', sides: 5 },
-  { label: 'Hexagon', sides: 6 },
-  { label: 'Heptagon', sides: 7 },
-  { label: 'Octagon', sides: 8 },
-  { label: 'Nonagon', sides: 9 },
-  { label: 'Decagon', sides: 10 },
+  { label: tx("elements-panel.pentagon"), sides: 5 },
+  { label: tx("elements-panel.hexagon"), sides: 6 },
+  { label: tx("elements-panel.heptagon"), sides: 7 },
+  { label: tx("elements-panel.octagon"), sides: 8 },
+  { label: tx("elements-panel.nonagon"), sides: 9 },
+  { label: tx("elements-panel.decagon"), sides: 10 },
 ]
 
 /** v0.18 (Wave 3): star variants — parametric, editable post-insert */
@@ -67,40 +68,40 @@ const STAR_TILES: { label: string; points: number; ratio?: number }[] = [
   { label: '8-point', points: 8 },
   { label: '12-point', points: 12, ratio: 0.72 },
   { label: '16-point burst', points: 16, ratio: 0.8 },
-  { label: 'Thin spike', points: 5, ratio: 0.3 },
-  { label: 'Soft star', points: 5, ratio: 0.75 },
+  { label: tx("elements-panel.thin_spike"), points: 5, ratio: 0.3 },
+  { label: tx("elements-panel.soft_star"), points: 5, ratio: 0.75 },
 ]
 
 const GRAPHIC_GROUPS: { name: string; ids: string[] }[] = [
-  { name: 'Decorative', ids: ['star', 'heart', 'blob', 'cloud', 'moon', 'sparkle', 'wave'] },
+  { name: tx("elements-panel.decorative"), ids: ['star', 'heart', 'blob', 'cloud', 'moon', 'sparkle', 'wave'] },
   { name: 'Badges & labels', ids: ['badge', 'banner', 'ribbon', 'frame', 'speech'] },
-  { name: 'Icons', ids: ['bolt', 'check-circle', 'arrow'] },
+  { name: tx("elements-panel.icons"), ids: ['bolt', 'check-circle', 'arrow'] },
 ]
 
 const TABLE_STYLES: { id: TableStyle; label: string; swatch: React.CSSProperties }[] = [
-  { id: 'classic', label: 'Classic', swatch: { background: '#FFFFFF', border: '1px solid #E0E1E6' } },
-  { id: 'minimal', label: 'Minimal', swatch: { background: '#FFFFFF', borderTop: '2px solid #7630D7' } },
-  { id: 'bold', label: 'Bold', swatch: { background: '#F6F2FC', border: '2px solid #7630D7' } },
-  { id: 'soft', label: 'Soft', swatch: { background: '#F2FBFC', border: '1px solid #02C0CC' } },
+  { id: 'classic', label: tx("elements-panel.classic"), swatch: { background: '#FFFFFF', border: '1px solid #E0E1E6' } },
+  { id: 'minimal', label: tx("elements-panel.minimal"), swatch: { background: '#FFFFFF', borderTop: '2px solid #7630D7' } },
+  { id: 'bold', label: tx("canvas-stage.bold"), swatch: { background: '#F6F2FC', border: '2px solid #7630D7' } },
+  { id: 'soft', label: tx("elements-panel.soft"), swatch: { background: '#F2FBFC', border: '1px solid #02C0CC' } },
 ]
 
 /** v0.11.3: category strip config — one source of truth so every tab shares metrics. */
 const CATEGORY_TABS = [
-  { value: 'shapes', label: 'Shapes' },
-  { value: 'lines', label: 'Lines' },
-  { value: 'graphics', label: 'Graphics' },
-  { value: 'stickers', label: 'Stickers' },
-  { value: 'charts', label: 'Charts' },
-  { value: 'tables', label: 'Tables' },
-  { value: 'frames', label: 'Frames' },
-  { value: 'embeds', label: 'Embeds' },
+  { value: 'shapes', label: tx("elements-panel.shapes") },
+  { value: 'lines', label: tx("elements-panel.lines") },
+  { value: 'graphics', label: tx("elements-panel.graphics") },
+  { value: 'stickers', label: tx("elements-panel.stickers") },
+  { value: 'charts', label: tx("elements-panel.charts") },
+  { value: 'tables', label: tx("elements-panel.tables") },
+  { value: 'frames', label: tx("elements-panel.frames") },
+  { value: 'embeds', label: tx("elements-panel.embeds") },
 ] as const
 
 /** v0.14 (D7): chart tiles — small pure-SVG minis (decorative, not live). */
 const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] = [
   {
     kind: 'bar',
-    label: 'Bar',
+    label: tx("elements-panel.bar"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <rect x="4" y="14" width="8" height="22" rx="2" fill="#7630D7" />
@@ -112,7 +113,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
   },
   {
     kind: 'line',
-    label: 'Line',
+    label: tx("properties-bar.line"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <polyline points="4,30 18,22 30,26 44,10 52,14" fill="none" stroke="#7630D7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
@@ -126,7 +127,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
   },
   {
     kind: 'donut',
-    label: 'Donut',
+    label: tx("elements-panel.donut"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <circle cx="28" cy="20" r="14" fill="none" stroke="#7630D7" strokeWidth="8" strokeDasharray="44 88" transform="rotate(-90 28 20)" />
@@ -137,7 +138,7 @@ const CHART_TILES: { kind: ChartKind; label: string; mini: React.ReactNode }[] =
   },
   {
     kind: 'scatter',
-    label: 'Scatter',
+    label: tx("elements-panel.scatter"),
     mini: (
       <svg viewBox="0 0 56 40" className="h-10 w-14" aria-hidden="true">
         <circle cx="8" cy="32" r="3" fill="#02C0CC" />
@@ -172,7 +173,7 @@ export function ElementsPanel() {
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
-        <h3 className="font-bold text-sm">Elements</h3>
+        <h3 className="font-bold text-sm">{tx("editor.elements")}</h3>
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mt-2.5">
           <Search size={13} className="text-white/40 shrink-0" />
           <input
@@ -190,7 +191,7 @@ export function ElementsPanel() {
             into a second row that painted outside the fixed h-8 bar, over the
             panel divider and content ("Tables" floating mid-panel on mobile). */}
         <TabsList
-          aria-label="Element categories"
+          aria-label={tx("elements-panel.element_categories")}
           className="cv-tabscroll mt-3 flex h-9 w-full items-center justify-start gap-1 overflow-x-auto rounded-lg bg-white/[0.05] p-1"
         >
           {CATEGORY_TABS.map((t) => (
@@ -202,7 +203,7 @@ export function ElementsPanel() {
       </div>
 
       <TabsContent value="shapes" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
-        <SectionTitle>Basic shapes</SectionTitle>
+        <SectionTitle>{tx("elements-panel.basic_shapes")}</SectionTitle>
         <div className="grid grid-cols-3 gap-2 mb-4">
           {BASIC_SHAPES.map((s) => (
             <ShapeTile key={s.id} label={s.label} onClick={() => addShape(s.id as 'rect')}>
@@ -210,7 +211,7 @@ export function ElementsPanel() {
             </ShapeTile>
           ))}
         </div>
-        <SectionTitle>Polygons</SectionTitle>
+        <SectionTitle>{tx("elements-panel.polygons")}</SectionTitle>
         <div className="grid grid-cols-3 gap-2 mb-4">
           {POLY_TILES.map((s) => (
             <ShapeTile key={s.label} label={s.label} onClick={() => addPolygon(s.sides)}>
@@ -218,7 +219,7 @@ export function ElementsPanel() {
             </ShapeTile>
           ))}
         </div>
-        <SectionTitle>Stars</SectionTitle>
+        <SectionTitle>{tx("elements-panel.stars")}</SectionTitle>
         <div className="grid grid-cols-3 gap-2">
           {STAR_TILES.map((s) => (
             <ShapeTile key={s.label} label={s.label} onClick={() => addStarVariant(s.points, s.ratio)}>
@@ -231,9 +232,9 @@ export function ElementsPanel() {
       <TabsContent value="lines" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <div className="grid grid-cols-2 gap-2">
           {[
-            { id: 'solid', label: 'Line', icon: Minus },
-            { id: 'dashed', label: 'Dashed', icon: MoveHorizontal },
-            { id: 'arrow', label: 'Arrow', icon: ArrowRight },
+            { id: 'solid', label: tx("properties-bar.line"), icon: Minus },
+            { id: 'dashed', label: tx("properties-bar.dashed"), icon: MoveHorizontal },
+            { id: 'arrow', label: tx("elements-panel.arrow"), icon: ArrowRight },
             { id: 'arrowBoth', label: 'Two-way', icon: MoveHorizontal },
           ].map((l) => (
             <button
@@ -278,7 +279,7 @@ export function ElementsPanel() {
 
       <TabsContent value="stickers" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         {/* v0.22: the vector pack library — featured row + full-library launcher */}
-        <h4 className="text-xs font-semibold text-white/50 mb-2">Sticker packs</h4>
+        <h4 className="text-xs font-semibold text-white/50 mb-2">{tx("elements-panel.sticker_packs")}</h4>
         <div className="grid grid-cols-4 gap-1.5 mb-3">
           {FEATURED_STICKERS.map((s) => (
             <button
@@ -325,9 +326,9 @@ export function ElementsPanel() {
       {/* v0.14 (D7): data-bound charts */}
       <TabsContent value="charts" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Charts are data-bound elements — select one on the canvas and use <span className="text-white/70">Edit data</span> in the toolbar to change labels, values, colours and kind.
+          Charts are data-bound elements — select one on the canvas and use <span className="text-white/70">{tx("properties-bar.edit_data")}</span> in the toolbar to change labels, values, colours and kind.
         </p>
-        <SectionTitle>Types</SectionTitle>
+        <SectionTitle>{tx("elements-panel.types")}</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
           {CHART_TILES.map((t) => (
             <button
@@ -348,7 +349,7 @@ export function ElementsPanel() {
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
           Tables are native elements — click a cell on the canvas to edit it. Add or remove rows &amp; columns from the toolbar.
         </p>
-        <SectionTitle>Styles</SectionTitle>
+        <SectionTitle>{tx("elements-panel.styles")}</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
           {TABLE_STYLES.map((t) => (
             <button
@@ -373,10 +374,10 @@ export function ElementsPanel() {
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
           Drop an upload or photo onto a frame to fill it — the image is clipped to the shape.
         </p>
-        <SectionTitle>Shapes</SectionTitle>
+        <SectionTitle>{tx("elements-panel.shapes")}</SectionTitle>
         <div className="grid grid-cols-3 gap-2">
           {FRAME_SHAPES.map((fs) => (
-            <ShapeTile key={fs} label={fs === 'rect' ? 'Rectangle' : fs === 'ellipse' ? 'Ellipse' : fs === 'triangle' ? 'Triangle' : fs === 'hexagon' ? 'Hexagon' : 'Circle'} onClick={() => addFrame(fs)}>
+            <ShapeTile key={fs} label={fs === 'rect' ? tx("elements-panel.rectangle") : fs === 'ellipse' ? tx("elements-panel.ellipse") : fs === 'triangle' ? tx("elements-panel.triangle") : fs === 'hexagon' ? tx("elements-panel.hexagon") : tx("elements-panel.circle")} onClick={() => addFrame(fs)}>
               <FrameIconFor shape={fs} />
             </ShapeTile>
           ))}
@@ -410,7 +411,7 @@ function EmbedComposer() {
   const [url, setUrl] = useState('')
   return (
     <div>
-      <SectionTitle>Add a link card</SectionTitle>
+      <SectionTitle>{tx("elements-panel.add_a_link_card")}</SectionTitle>
       <div className="flex items-center gap-2 h-10 rounded-lg bg-white/[0.06] border border-white/10 px-3">
         <Link2 size={14} className="text-white/40 shrink-0" />
         <input
@@ -435,7 +436,7 @@ function EmbedComposer() {
             }
           }}
         >
-          Add
+          {tx("elements-panel.add")}
         </button>
       </div>
       <div className="grid grid-cols-2 gap-2 mt-4">

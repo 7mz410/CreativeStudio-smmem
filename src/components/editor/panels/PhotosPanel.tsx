@@ -27,6 +27,7 @@ import { addImageFromSrc, addStockPhoto } from '../add-element'
 import { useStockPhoto } from '@/hooks/use-stock-photo'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t as tx } from "@/lib/i18n";
 
 /** stock photo entry — bundled, AI-generated, license-free */
 interface StockPhoto {
@@ -53,14 +54,14 @@ interface StockPhotoTile {
 type SearchError = { kind: 'no-provider' } | { kind: 'service'; message: string }
 
 const CATEGORIES = [
-  { id: 'all', label: 'All photos' },
-  { id: 'nature', label: 'Nature' },
-  { id: 'business', label: 'Business' },
-  { id: 'people', label: 'People' },
-  { id: 'food', label: 'Food' },
-  { id: 'travel', label: 'Travel' },
-  { id: 'texture', label: 'Textures' },
-  { id: 'abstract', label: 'Abstract' },
+  { id: 'all', label: tx("photos-panel.all_photos") },
+  { id: 'nature', label: tx("photos-panel.nature") },
+  { id: 'business', label: tx("photos-panel.business") },
+  { id: 'people', label: tx("photos-panel.people") },
+  { id: 'food', label: tx("photos-panel.food") },
+  { id: 'travel', label: tx("photos-panel.travel") },
+  { id: 'texture', label: tx("photos-panel.textures") },
+  { id: 'abstract', label: tx("photos-panel.abstract") },
 ]
 
 const TAGS: Record<string, string[]> = {
@@ -81,7 +82,7 @@ for (const cat of Object.keys(TAGS)) {
 }
 
 function providerLabel(p: string): string {
-  return p === 'pexels' ? 'Pexels' : p === 'pixabay' ? 'Pixabay' : p
+  return p === 'pexels' ? tx("ai-config.pexels") : p === 'pixabay' ? tx("ai-config.pixabay") : p
 }
 
 export function PhotosPanel() {
@@ -171,7 +172,7 @@ export function PhotosPanel() {
   const add = (p: StockPhoto) => {
     // bundled photos are 900 × ~514 (1344×768 originals downscaled)
     addImageFromSrc(p.file, 900, 514)
-    toast({ title: 'Photo added' })
+    toast({ title: tx("photos-panel.photo_added") })
   }
 
   const addStock = async (tile: StockPhotoTile) => {
@@ -180,13 +181,13 @@ export function PhotosPanel() {
     try {
       await addStockPhoto(tile)
       toast({
-        title: 'Photo added',
+        title: tx("photos-panel.photo_added"),
         description: `${tile.credit.provider} · ${tile.credit.author} — ${tile.credit.license}`,
       })
     } catch (err) {
       toast({
-        title: 'Could not add the photo',
-        description: err instanceof Error ? err.message : 'Try again — or pick another result.',
+        title: tx("photos-panel.could_not_add_the_photo"),
+        description: err instanceof Error ? err.message : tx("audio-panel.try_again_or_pick_another"),
       })
     } finally {
       setBusyTile(null)
@@ -234,7 +235,7 @@ export function PhotosPanel() {
 
   return (
     <PanelShell
-      title="Photos"
+      title={tx("editor.photos")}
       subtitle="Search millions of stock photos or browse the free library"
       searchPlaceholder="Search photos (e.g. mountain, coffee, beach)"
       searchValue={query}
@@ -282,12 +283,12 @@ export function PhotosPanel() {
               <code className="text-white/55">PIXABAY_API_KEY</code> on the server (the
               same keys as the Videos rail; see{' '}
               <code className="text-white/55">docs/STOCK-PHOTO.md</code>). The free
-              library below still works.
+              {tx("photos-panel.library_below_still_works")}
             </p>
           ) : error?.kind === 'service' ? (
             <p className="text-[11.5px] text-white/40 py-2">{error.message}</p>
           ) : results && results.length === 0 && !busy ? (
-            <p className="text-[11.5px] text-white/40 py-2">No stock photos matched — try other keywords.</p>
+            <p className="text-[11.5px] text-white/40 py-2">{tx("photos-panel.no_stock_photos_matched_try")}</p>
           ) : (
             <div className="grid grid-cols-2 gap-2.5">
               {(results ?? []).map((t) => {
@@ -317,7 +318,7 @@ export function PhotosPanel() {
                     <span className="absolute inset-0 hidden group-hover:flex items-center justify-center">
                       <span className="h-8 px-3 rounded-full bg-[#7630D7] text-white text-[11.5px] font-bold flex items-center gap-1.5 shadow-lg">
                         {isBusy ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
-                        {isBusy ? 'Adding…' : 'Add'}
+                        {isBusy ? 'Adding…' : tx("elements-panel.add")}
                       </span>
                     </span>
                   </button>
@@ -366,7 +367,7 @@ export function PhotosPanel() {
         <div className="py-16 text-center">
           <ImageDown size={28} className="mx-auto text-white/25 mb-3" />
           <p className="text-[13px] text-white/50 font-medium">No photos match “{query}”</p>
-          <p className="text-[11.5px] text-white/35 mt-1">Try a different keyword or category.</p>
+          <p className="text-[11.5px] text-white/35 mt-1">{tx("photos-panel.try_a_different_keyword_or")}</p>
         </div>
       )}
 

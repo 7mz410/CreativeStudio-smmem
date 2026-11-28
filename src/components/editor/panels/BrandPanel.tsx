@@ -9,6 +9,7 @@ import { createImageElement } from '@/lib/types'
 import { FONTS } from '@/lib/editor-utils'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { t as tx } from "@/lib/i18n";
 
 const BRAND_KEY = 'canvix:brandkit'
 
@@ -121,7 +122,7 @@ export function BrandPanel() {
     }, 800)
   }, [])
 
-  const activeKitName = kits.find((k) => k.id === activeKitId)?.name ?? 'My brand'
+  const activeKitName = kits.find((k) => k.id === activeKitId)?.name ?? tx("brand-panel.my_brand")
   const persist = (b: BrandKit) => {
     setLocal(b)
     setBrand(b)
@@ -137,7 +138,7 @@ export function BrandPanel() {
 
   const applyColor = (c: string) => {
     if (!selected.length) {
-      toast({ title: 'Select an element first' })
+      toast({ title: tx("brand-panel.select_an_element_first") })
       return
     }
     for (const el of selected) {
@@ -146,16 +147,16 @@ export function BrandPanel() {
       } else if (el.type === 'line' || el.type === 'stroke') {
         updateElements([el.id], { stroke: c })
       } else if (el.type === 'sticker') {
-        toast({ title: 'Stickers keep their own colours' })
+        toast({ title: tx("brand-panel.stickers_keep_their_own_colours") })
       }
     }
-    toast({ title: 'Brand colour applied' })
+    toast({ title: tx("brand-panel.brand_colour_applied") })
   }
 
   const applyFont = (family: string, heading: boolean) => {
     const texts = selected.filter((e) => e.type === 'text')
     if (!texts.length) {
-      toast({ title: 'Select a text element first' })
+      toast({ title: tx("brand-panel.select_a_text_element_first") })
       return
     }
     updateElements(texts.map((t) => t.id), { fontFamily: family, bold: heading })
@@ -196,7 +197,7 @@ export function BrandPanel() {
   const savePalette = () => {
     const palettes = [local.colors, ...(local.palettes ?? [])].slice(0, 8)
     persist({ ...local, palettes })
-    toast({ title: 'Palette saved to Brand Kit' })
+    toast({ title: tx("brand-panel.palette_saved_to_brand_kit") })
   }
 
   const addLogo = async (file: File) => {
@@ -224,9 +225,9 @@ export function BrandPanel() {
           height: Math.round(dims.h * scale),
         })
       )
-      toast({ title: 'Logo saved & added to canvas' })
+      toast({ title: tx("brand-panel.logo_saved_added_to_canvas") })
     } catch {
-      toast({ title: 'Could not read logo file', variant: 'destructive' })
+      toast({ title: tx("brand-panel.could_not_read_logo_file"), variant: 'destructive' })
     }
   }
 
@@ -247,7 +248,7 @@ export function BrandPanel() {
   }
 
   return (
-    <PanelShell title="Brand" subtitle="Your colours, fonts, palettes & logos.">
+    <PanelShell title={tx("dashboard.brand")} subtitle="Your colours, fonts, palettes & logos.">
       {/* v0.17 (Wave 2): server-side kit selector + sync state */}
       <div className="mt-2 flex items-center gap-2">
         <select
@@ -262,9 +263,9 @@ export function BrandPanel() {
             try { localStorage.setItem(BRAND_KEY, JSON.stringify(merged)) } catch { /* ignore */ }
           }}
           className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[12px] px-2 outline-none focus:border-[#7630D7] [color-scheme:dark]"
-          aria-label="Active brand kit"
+          aria-label={tx("brand-panel.active_brand_kit")}
         >
-          <option value="">{activeKitId ? 'Choose a kit…' : 'My brand (unsaved)'}</option>
+          <option value="">{activeKitId ? tx("brand-panel.choose_a_kit") : 'My brand (unsaved)'}</option>
           {kits.map((k) => (
             <option key={k.id} value={k.id}>{k.name}</option>
           ))}
@@ -285,13 +286,13 @@ export function BrandPanel() {
                 setActiveKitId(created.id)
                 toast({ title: `Brand kit “${created.name}” created` })
               } else {
-                toast({ title: 'Could not create the kit', variant: 'destructive' })
+                toast({ title: tx("brand-panel.could_not_create_the_kit"), variant: 'destructive' })
               }
             })()
           }}
           className="h-9 px-2.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#7630D7] hover:border-transparent text-white/80 text-[11px] font-semibold shrink-0"
-          aria-label="Create a new brand kit"
-          title="New brand kit"
+          aria-label={tx("brand-panel.create_a_new_brand_kit")}
+          title={tx("brand-panel.new_brand_kit")}
         >
           <Plus size={13} />
         </button>
@@ -311,20 +312,20 @@ export function BrandPanel() {
                     setLocal(DEFAULT_BRAND)
                     useEditorStore.getState().setBrand(DEFAULT_BRAND)
                   }
-                  toast({ title: 'Brand kit deleted' })
+                  toast({ title: tx("brand-panel.brand_kit_deleted") })
                 }
               })()
             }}
             className="h-9 px-2.5 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-red-500/20 hover:border-red-400/40 text-white/80 shrink-0"
-            aria-label="Delete this brand kit"
-            title="Delete kit"
+            aria-label={tx("brand-panel.delete_this_brand_kit")}
+            title={tx("brand-panel.delete_kit")}
           >
             <Trash2 size={13} />
           </button>
         )}
         <span
           className={cn('shrink-0 flex items-center gap-1 text-[10px] font-semibold', synced ? 'text-white/35' : 'text-[#FFD166]')}
-          title={synced ? 'Synced to your account' : 'Saving…'}
+          title={synced ? tx("brand-panel.synced_to_your_account") : 'Saving…'}
         >
           {synced ? <Cloud size={12} /> : <CloudOff size={12} className="animate-pulse" />}
         </span>
@@ -352,7 +353,7 @@ export function BrandPanel() {
               onClick={() => applyColor(c)}
               className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#7630D7] text-white items-center justify-center hidden group-hover:flex hover:bg-[#8B5CF6] shadow-lg"
               aria-label={`Apply ${c} to selection`}
-              title="Apply to selection"
+              title={tx("brand-panel.apply_to_selection")}
             >
               <Check size={13} />
             </button>
@@ -386,7 +387,7 @@ export function BrandPanel() {
                 <button
                   className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400"
                   onClick={() => persist({ ...local, palettes: local.palettes!.filter((_, i) => i !== pi) })}
-                  aria-label="Delete palette"
+                  aria-label={tx("brand-panel.delete_palette")}
                 >
                   <Trash2 size={12} />
                 </button>
@@ -420,13 +421,13 @@ export function BrandPanel() {
       <div className="grid grid-cols-4 gap-2">
         {(local.logos ?? []).map((src, i) => (
           <div key={i} className="group relative rounded-lg border border-white/10 bg-[#0F1015] aspect-square overflow-hidden">
-            <button onClick={() => addLogoToCanvas(src)} className="w-full h-full flex items-center justify-center" aria-label="Add logo to canvas" title="Add to canvas">
-              <img src={src} alt="Brand logo" className="max-w-full max-h-full object-contain p-1" />
+            <button onClick={() => addLogoToCanvas(src)} className="w-full h-full flex items-center justify-center" aria-label={tx("brand-panel.add_logo_to_canvas")} title={tx("brand-panel.add_to_canvas")}>
+              <img src={src} alt={tx("brand-panel.brand_logo")} className="max-w-full max-h-full object-contain p-1" />
             </button>
             <button
               className="absolute top-0.5 right-0.5 opacity-0 group-hover:opacity-100 text-white/60 hover:text-red-400 bg-black/50 rounded p-0.5"
               onClick={() => persist({ ...local, logos: local.logos!.filter((_, j) => j !== i) })}
-              aria-label="Remove logo"
+              aria-label={tx("brand-panel.remove_logo")}
             >
               <Trash2 size={11} />
             </button>
@@ -435,10 +436,10 @@ export function BrandPanel() {
         <button
           onClick={() => logoInputRef.current?.click()}
           className="rounded-lg border-2 border-dashed border-white/15 hover:border-[#7630D7] aspect-square flex flex-col items-center justify-center text-white/40 hover:text-white transition-colors"
-          aria-label="Upload logo"
+          aria-label={tx("brand-panel.upload_logo")}
         >
           <Plus size={16} />
-          <span className="text-[9px] mt-1">Logo</span>
+          <span className="text-[9px] mt-1">{tx("landing.logo")}</span>
         </button>
         <input
           ref={logoInputRef}

@@ -6,6 +6,7 @@ import { searchIcons, type IconDef } from '@/lib/assets/icon-pack'
 import { addIconPath, addSvgAsImage } from '../add-element'
 import { AppHeader, type AppPanelProps } from './registry'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 const PAGE_SIZE = 48
 
@@ -85,7 +86,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={Shapes} title="Icons" onClose={onClose} />
+      <AppHeader icon={Shapes} title={t("elements-panel.icons")} onClose={onClose} />
       <div className="flex items-center gap-2 mb-3">
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 flex-1">
           <Search size={12} className="text-white/40 shrink-0" />
@@ -93,8 +94,8 @@ export function IconsApp({ onClose }: AppPanelProps) {
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-            placeholder={source === 'offline' ? 'Search 562 icons…' : 'Search all of Iconify…'}
-            aria-label="Search icons"
+            placeholder={source === 'offline' ? 'Search 562 icons…' : t("icons-app.search_all_of_iconify")}
+            aria-label={t("icons-app.search_icons")}
           />
           {onlineLoading && <Loader2 size={12} className="text-white/40 animate-spin shrink-0" />}
         </div>
@@ -103,8 +104,8 @@ export function IconsApp({ onClose }: AppPanelProps) {
           value={fill}
           onChange={(e) => setFill(e.target.value)}
           className="h-9 w-9 rounded-lg border border-white/15 cursor-pointer bg-transparent"
-          title="Icon colour"
-          aria-label="Icon colour"
+          title={t("icons-app.icon_colour")}
+          aria-label={t("icons-app.icon_colour")}
         />
       </div>
 
@@ -167,7 +168,7 @@ export function IconsApp({ onClose }: AppPanelProps) {
           )}
           {!offlineIcons.length && (
             <p className="text-center text-[12px] text-white/40 py-6">
-              No icons match “{query}” — try the <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>online search</button>
+              No icons match “{query}” — try the <button className="text-[#02C0CC] underline" onClick={() => switchSource('online')}>{t("icons-app.online_search")}</button>
             </p>
           )}
         </>

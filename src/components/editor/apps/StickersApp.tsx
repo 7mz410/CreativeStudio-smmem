@@ -6,6 +6,7 @@ import { EMOJI_STICKERS, STICKER_PACKS, VECTOR_STICKER_COUNT, searchStickers } f
 import { addSticker, addPackSticker } from '../add-element'
 import { AppHeader, type AppPanelProps } from './registry'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 /**
  * v0.22: the real sticker library — 11 authored vector packs
@@ -31,15 +32,15 @@ export function StickersApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={Smile} title="Stickers" onClose={onClose} />
+      <AppHeader icon={Smile} title={t("elements-panel.stickers")} onClose={onClose} />
       <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mb-3">
         <Search size={12} className="text-white/40 shrink-0" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-          placeholder="Search 160+ stickers"
-          aria-label="Search stickers"
+          placeholder={t("stickers-app.search_160_stickers")}
+          aria-label={t("stickers-app.search_stickers")}
         />
       </div>
 
@@ -52,7 +53,7 @@ export function StickersApp({ onClose }: AppPanelProps) {
             pack === 'all' ? 'bg-[#7630D7] text-white border-transparent' : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white',
           )}
         >
-          All
+          {t("audio-panel.all")}
         </button>
         {STICKER_PACKS.map((p) => (
           <button

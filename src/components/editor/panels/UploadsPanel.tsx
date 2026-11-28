@@ -8,6 +8,7 @@ import { useEditorStore } from '@/store/editor-store'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { fetchLibrary, renameLibraryItem, removeLibraryItem, formatBytes, type LibraryItem } from '@/lib/media/library-client'
+import { t } from "@/lib/i18n";
 
 // ── v0.14 (D1): the persistent uploads library ──────────────
 // The panel reads the media store (GET /api/media/library) — uploads
@@ -88,10 +89,10 @@ export function UploadsPanel() {
           })
           if (hasImageSelected) {
             replaceSelectedImage(src, w, h)
-            toast({ title: 'Image replaced' })
+            toast({ title: t("uploads-panel.image_replaced") })
           } else {
             addImageFromSrc(src, w, h)
-            toast({ title: 'Image uploaded to your library' })
+            toast({ title: t("uploads-panel.image_uploaded_to_your_library") })
           }
         } else {
           const add = kind === 'audio' ? addAudioFromFile : addVideoFromFile
@@ -120,17 +121,17 @@ export function UploadsPanel() {
         const { w, h } = await probeImageSize(`/api/media/${item.id}`)
         if (hasImageSelected) {
           replaceSelectedImage(`/api/media/${item.id}`, w, h)
-          toast({ title: 'Image replaced' })
+          toast({ title: t("uploads-panel.image_replaced") })
         } else {
           addImageFromSrc(`/api/media/${item.id}`, w, h)
         }
       } else if (item.mime.startsWith('audio/')) {
-        await addAudioFromLibrary(item.id, item.name ?? 'Audio')
+        await addAudioFromLibrary(item.id, item.name ?? t("editor.audio"))
       } else if (item.mime.startsWith('video/')) {
-        await addVideoFromLibrary(item.id, item.name ?? 'Video')
+        await addVideoFromLibrary(item.id, item.name ?? t("profile-panel.video"))
       }
     } catch {
-      toast({ title: 'Could not insert this file', variant: 'destructive' })
+      toast({ title: t("uploads-panel.could_not_insert_this_file"), variant: 'destructive' })
     }
   }
 
@@ -153,7 +154,7 @@ export function UploadsPanel() {
       state.moveLayer(el.id, 'back')
       state.setLock([el.id], true)
     }
-    toast({ title: 'Set as background' })
+    toast({ title: t("uploads-panel.set_as_background") })
   }
 
   const commitRename = async () => {
@@ -168,7 +169,7 @@ export function UploadsPanel() {
       await renameLibraryItem(id, trimmed)
     } catch {
       setItems(prev)
-      toast({ title: 'Could not rename', variant: 'destructive' })
+      toast({ title: t("dashboard.could_not_rename"), variant: 'destructive' })
     }
   }
 
@@ -180,22 +181,22 @@ export function UploadsPanel() {
       await removeLibraryItem(item.id)
       if (prevQuota) setQuota({ ...prevQuota, used: Math.max(0, prevQuota.used - item.size) })
       toast({
-        title: 'Removed from your library',
-        description: 'Designs already using this file keep working.',
+        title: t("uploads-panel.removed_from_your_library"),
+        description: t("uploads-panel.designs_already_using_this_file"),
       })
     } catch {
       setItems(prev)
       setQuota(prevQuota)
-      toast({ title: 'Could not remove', variant: 'destructive' })
+      toast({ title: t("uploads-panel.could_not_remove"), variant: 'destructive' })
     }
   }
 
   return (
     <div className="flex flex-col h-full bg-[#16181D] text-[#EDEEF2]">
       <div className="px-4 pt-4 pb-3 border-b border-white/[0.07] shrink-0">
-        <h3 className="font-bold text-sm">Uploads</h3>
+        <h3 className="font-bold text-sm">{t("dashboard.uploads")}</h3>
         <p className="text-xs text-white/50 mt-0.5">
-          {hasImageSelected ? 'Click a file to replace the selected image.' : 'Your files follow your account.'}
+          {hasImageSelected ? t("uploads-panel.click_a_file_to_replace") : t("uploads-panel.your_files_follow_your_account")}
         </p>
         {hasImageSelected && (
           <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2.5 py-1">
@@ -214,10 +215,10 @@ export function UploadsPanel() {
         <button
           onClick={() => fileRef.current?.click()}
           className="w-full rounded-xl border-2 border-dashed border-white/15 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all py-8 flex flex-col items-center gap-2 text-white/50"
-          aria-label="Upload images and media"
+          aria-label={t("uploads-panel.upload_images_and_media")}
         >
           <Upload size={22} />
-          <span className="text-sm font-medium text-white/80">Click or drag files here</span>
+          <span className="text-sm font-medium text-white/80">{t("uploads-panel.click_or_drag_files_here")}</span>
           <span className="text-xs">PNG, JPG, SVG, GIF — plus MP3/WAV audio &amp; MP4/WebM video</span>
         </button>
         <input

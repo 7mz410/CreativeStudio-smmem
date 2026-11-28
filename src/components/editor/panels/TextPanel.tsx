@@ -5,17 +5,18 @@ import { addText, addTextStyled } from '../add-element'
 import { FONT_STYLES } from '@/lib/editor-utils'
 import { useEditorStore } from '@/store/editor-store'
 import { PanelShell } from './panel-shell'
+import { t } from "@/lib/i18n";
 
 export function TextPanel() {
   const brand = useEditorStore((s) => s.brand)
 
   return (
-    <PanelShell title="Text" subtitle="Click to add — style it from the toolbar above the canvas.">
+    <PanelShell title={t("ai-config.text")} subtitle="Click to add — style it from the toolbar above the canvas.">
       {/* canva signature purple pill */}
       <button
         onClick={() => addText('body')}
         className="w-full h-11 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors mt-1 shadow-lg shadow-[#7630D7]/25"
-        aria-label="Add a text box"
+        aria-label={t("text-panel.add_a_text_box")}
       >
         <Plus size={16} /> Add a text box
       </button>
@@ -23,8 +24,8 @@ export function TextPanel() {
       <div className="flex gap-2 mt-2">
         <button
           className="flex-1 h-10 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-white/10 text-[12px] font-semibold flex items-center justify-center gap-1.5 text-white/85 transition-colors"
-          onClick={() => addTextStyled({ text: 'Draft magic copy with Canvix AI…', fontSize: 28, fontFamily: 'Poppins', width: 640 })}
-          aria-label="Magic Write"
+          onClick={() => addTextStyled({ text: t("text-panel.draft_magic_copy_with_canvix"), fontSize: 28, fontFamily: 'Poppins', width: 640 })}
+          aria-label={t("ai-config.magic_write")}
         >
           <Sparkles size={13} className="text-[#02C0CC]" /> Magic Write
         </button>
@@ -34,30 +35,30 @@ export function TextPanel() {
         <button
           onClick={() => addText('heading')}
           className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
-          aria-label="Add a heading"
+          aria-label={t("text-panel.add_a_heading")}
         >
           <Heading1 size={20} className="text-white/50" />
-          <span style={{ fontFamily: 'Montserrat', fontWeight: 800, fontSize: 26 }} className="leading-none text-white">Add a heading</span>
+          <span style={{ fontFamily: t("text-panel.montserrat"), fontWeight: 800, fontSize: 26 }} className="leading-none text-white">{t("text-panel.add_a_heading")}</span>
         </button>
         <button
           onClick={() => addText('subheading')}
           className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
-          aria-label="Add a subheading"
+          aria-label={t("text-panel.add_a_subheading")}
         >
           <Heading2 size={18} className="text-white/50" />
-          <span style={{ fontFamily: 'Poppins', fontWeight: 700, fontSize: 19 }} className="leading-none text-white">Add a subheading</span>
+          <span style={{ fontFamily: 'Poppins', fontWeight: 700, fontSize: 19 }} className="leading-none text-white">{t("text-panel.add_a_subheading")}</span>
         </button>
         <button
           onClick={() => addText('body')}
           className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 hover:border-[#7630D7] hover:bg-[#7630D7]/10 transition-all flex items-center gap-3"
-          aria-label="Add body text"
+          aria-label={t("text-panel.add_body_text")}
         >
           <TypeIcon size={16} className="text-white/50" />
-          <span style={{ fontFamily: 'Poppins', fontSize: 15 }} className="leading-none text-white/90">Add a little bit of body text</span>
+          <span style={{ fontFamily: 'Poppins', fontSize: 15 }} className="leading-none text-white/90">{t("text-panel.add_a_little_bit_of")}</span>
         </button>
       </div>
 
-      <h4 className="mt-6 mb-3 text-xs font-semibold text-white/50 uppercase tracking-wide">Font combinations</h4>
+      <h4 className="mt-6 mb-3 text-xs font-semibold text-white/50 uppercase tracking-wide">{t("text-panel.font_combinations")}</h4>
       <div className="grid grid-cols-2 gap-3">
         {FONT_STYLES.map((style) => (
           <button
@@ -71,7 +72,7 @@ export function TextPanel() {
                 width: 700,
               })
               addTextStyled({
-                text: 'Pair it with a clean, readable body font.',
+                text: t("text-panel.pair_it_with_a_clean"),
                 fontFamily: style.body.family,
                 bold: false,
                 fontSize: 30,
@@ -92,7 +93,7 @@ export function TextPanel() {
               style={{ fontFamily: style.body.family, fontWeight: style.body.weight, fontSize: 13, lineHeight: 1.4 }}
               className="mt-1 text-white/55 truncate"
             >
-              Body text sample
+              {t("text-panel.body_text_sample")}
             </div>
           </button>
         ))}
@@ -102,7 +103,7 @@ export function TextPanel() {
       <div className="mt-6 rounded-xl border border-white/10 overflow-hidden">
         <div className="flex items-center gap-1.5 px-3 py-2.5 bg-white/[0.04]">
           <BookMarked size={13} className="text-white/60" />
-          <span className="text-[11px] font-bold uppercase tracking-wide text-white/70">Brand Kit</span>
+          <span className="text-[11px] font-bold uppercase tracking-wide text-white/70">{t("text-panel.brand_kit")}</span>
         </div>
         <div className="p-3 flex items-center gap-3">
           <span
@@ -111,16 +112,16 @@ export function TextPanel() {
           >
             {brand.headingFont}
           </span>
-          <span className="text-white/40 text-[11px]">+ body font</span>
+          <span className="text-white/40 text-[11px]">{t("text-panel.body_font")}</span>
           <button
             className="ml-auto h-8 px-3 rounded-lg bg-white/10 hover:bg-[#7630D7] text-[11px] font-semibold text-white transition-colors shrink-0"
             onClick={() => {
-              addTextStyled({ text: 'Brand heading sample', fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
-              addTextStyled({ text: 'And its matching brand body font.', fontFamily: brand.bodyFont, fontSize: 26, width: 620 })
+              addTextStyled({ text: t("text-panel.brand_heading_sample"), fontFamily: brand.headingFont, bold: true, fontSize: 64, width: 700 })
+              addTextStyled({ text: t("text-panel.and_its_matching_brand_body"), fontFamily: brand.bodyFont, fontSize: 26, width: 620 })
             }}
-            aria-label="Add brand font pair"
+            aria-label={t("text-panel.add_brand_font_pair")}
           >
-            Use
+            {t("text-panel.use")}
           </button>
         </div>
       </div>

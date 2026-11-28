@@ -6,6 +6,7 @@ import { ILLUSTRATIONS, ILLUSTRATION_PACKS, type IllustrationPack } from '@/lib/
 import { addIllustration } from '../add-element'
 import { AppHeader, type AppPanelProps } from './registry'
 import { cn } from '@/lib/utils'
+import { t as tx } from "@/lib/i18n";
 
 /**
  * v0.17 (Wave 2): the illustration library — 48 original flat-art
@@ -27,21 +28,21 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
 
   return (
     <div>
-      <AppHeader icon={ImageIcon} title="Illustrations" onClose={onClose} />
+      <AppHeader icon={ImageIcon} title={tx("illustrations-app.illustrations")} onClose={onClose} />
       <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mb-3">
         <Search size={12} className="text-white/40 shrink-0" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-          placeholder="Search illustrations"
-          aria-label="Search illustrations"
+          placeholder={tx("illustrations-app.search_illustrations")}
+          aria-label={tx("illustrations-app.search_illustrations")}
         />
       </div>
 
       {/* pack chips */}
       <div className="cv-tabscroll flex gap-1.5 overflow-x-auto pb-2 mb-1">
-        {[{ id: 'all' as const, label: 'All' }, ...ILLUSTRATION_PACKS].map((p) => (
+        {[{ id: 'all' as const, label: tx("audio-panel.all") }, ...ILLUSTRATION_PACKS].map((p) => (
           <button
             key={p.id}
             onClick={() => setPack(p.id)}

@@ -6,6 +6,7 @@ import { useEditorStore } from '@/store/editor-store'
 import { createShapeElement, createTextElement } from '@/lib/types'
 import { AppHeader, type AppPanelProps } from './registry'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 /** HSL helpers for harmonious palette generation */
 function hsl(h: number, s: number, l: number): string {
@@ -69,7 +70,7 @@ export function PaletteApp({ onClose }: AppPanelProps) {
       )
     })
     store.addElement(createTextElement({ x: x + 4, y: y + H + 14, width: W, text: `${mode} palette`, fontSize: 22, bold: true, fill: '#6B7280', align: 'left' }))
-    toast({ title: 'Palette added to canvas' })
+    toast({ title: t("palette-app.palette_added_to_canvas") })
   }
 
   const saveToBrand = () => {
@@ -80,12 +81,12 @@ export function PaletteApp({ onClose }: AppPanelProps) {
     try {
       localStorage.setItem('canvix:brandkit', JSON.stringify(brand))
     } catch { /* ignore */ }
-    toast({ title: 'Palette saved to Brand Kit' })
+    toast({ title: t("brand-panel.palette_saved_to_brand_kit") })
   }
 
   return (
     <div>
-      <AppHeader icon={Palette} title="Colour palette" onClose={onClose} />
+      <AppHeader icon={Palette} title={t("palette-app.colour_palette")} onClose={onClose} />
       <div className="flex gap-1.5 mb-3 flex-wrap">
         {MODES.map((m) => (
           <button
@@ -101,8 +102,8 @@ export function PaletteApp({ onClose }: AppPanelProps) {
         <button
           onClick={() => regen()}
           className="ml-auto h-7 w-7 rounded-full border border-white/12 text-white/70 hover:text-white hover:border-white/30 flex items-center justify-center"
-          title="Regenerate"
-          aria-label="Regenerate palette"
+          title={t("palette-app.regenerate")}
+          aria-label={t("palette-app.regenerate_palette")}
         >
           <RefreshCw size={12} />
         </button>
@@ -125,10 +126,10 @@ export function PaletteApp({ onClose }: AppPanelProps) {
       </div>
       <div className="grid grid-cols-2 gap-2">
         <button className="btn-cv h-9 text-[12px]" onClick={addToCanvas}>
-          Add to canvas
+          {t("brand-panel.add_to_canvas")}
         </button>
         <button className="h-9 rounded-xl border border-white/12 hover:bg-white/[0.06] text-white/80 text-[12px] font-semibold transition-colors" onClick={saveToBrand}>
-          Save to Brand Kit
+          {t("palette-app.save_to_brand_kit")}
         </button>
       </div>
     </div>

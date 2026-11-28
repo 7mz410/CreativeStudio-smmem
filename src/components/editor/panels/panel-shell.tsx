@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { Search, Sparkles, Mic, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 interface PanelShellProps {
   title: string
@@ -36,7 +37,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-sm">{title}</h3>
           {onClose && (
-            <button onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 md:hidden" aria-label="Close panel">
+            <button onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 md:hidden" aria-label={t("editor.close_panel")}>
               <X size={15} />
             </button>
           )}
@@ -71,8 +72,8 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
             >
               <Sparkles size={14} className="text-[#02C0CC]" /> Generate
             </button>
-            <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label="Search">
-              Search
+            <button className="w-[104px] h-10 rounded-r-xl rounded-l-none bg-[#7630D7] hover:bg-[#8B5CF6] text-white text-[13px] font-semibold transition-colors" onClick={submit} aria-label={t("panel-shell.search")}>
+              {t("panel-shell.search")}
             </button>
           </div>
           {belowSearch}

@@ -32,6 +32,7 @@ import { PaletteApp } from './PaletteApp'
 import { LoremApp } from './LoremApp'
 import { StickersApp } from './StickersApp'
 import { AssistantApp } from './AssistantApp'
+import { t } from "@/lib/i18n";
 
 export const CANVIX_APPS: CanvixApp[] = [
   // v0.32.6 · ONE agent, ZERO selectors. The v0.32.1 "unified" app
@@ -45,13 +46,13 @@ export const CANVIX_APPS: CanvixApp[] = [
   // canvas (occupancy), plan the geometry into the free space,
   // build, check and fix overlap, verify against the brief, stop.
   { id: 'ai', name: 'Canvix AI', desc: 'One agent — describe what you want; it maps, plans, builds, checks and verifies by itself', icon: Bot, color: '#7630D7', content: AssistantApp },
-  { id: 'charts', name: 'Charts', desc: 'Bar, line & donut charts as editable shapes', icon: BarChart3, color: '#7630D7', content: ChartsApp },
+  { id: 'charts', name: t("elements-panel.charts"), desc: 'Bar, line & donut charts as editable shapes', icon: BarChart3, color: '#7630D7', content: ChartsApp },
   { id: 'qr', name: 'QR generator', desc: 'Turn any link or text into a QR code', icon: QrCode, color: '#3B82F6', content: QRApp },
-  { id: 'icons', name: 'Icons', desc: '562 offline icons + the Iconify universe online', icon: Shapes, color: '#02C0CC', content: IconsApp },
-  { id: 'illustrations', name: 'Illustrations', desc: 'Original flat-art pieces in six packs', icon: ImageIcon, color: '#34C77B', content: IllustrationsApp },
-  { id: 'palette', name: 'Colour palette', desc: 'Generate harmonious palettes on canvas', icon: Palette, color: '#FF5C8A', content: PaletteApp },
-  { id: 'lorem', name: 'Placeholder text', desc: 'Lorem ipsum & real-feel filler copy', icon: Type, color: '#FFD166', content: LoremApp },
-  { id: 'stickers', name: 'Stickers', desc: '160+ stickers — 11 vector packs + emoji', icon: Smile, color: '#F97316', content: StickersApp },
+  { id: 'icons', name: t("elements-panel.icons"), desc: '562 offline icons + the Iconify universe online', icon: Shapes, color: '#02C0CC', content: IconsApp },
+  { id: 'illustrations', name: t("illustrations-app.illustrations"), desc: 'Original flat-art pieces in six packs', icon: ImageIcon, color: '#34C77B', content: IllustrationsApp },
+  { id: 'palette', name: t("palette-app.colour_palette"), desc: t("registry.generate_harmonious_palettes_on_canvas"), icon: Palette, color: '#FF5C8A', content: PaletteApp },
+  { id: 'lorem', name: t("lorem-app.placeholder_text"), desc: 'Lorem ipsum & real-feel filler copy', icon: Type, color: '#FFD166', content: LoremApp },
+  { id: 'stickers', name: t("elements-panel.stickers"), desc: '160+ stickers — 11 vector packs + emoji', icon: Smile, color: '#F97316', content: StickersApp },
 ]
 
 /** shared small header shown inside an open app */
@@ -61,7 +62,7 @@ export function AppHeader({ icon: Icon, title, onClose, children }: { icon: Luci
       <Icon size={15} className="text-[#02C0CC] shrink-0" />
       <span className="text-[13px] font-bold text-white">{title}</span>
       <button className="ml-auto text-[11px] text-white/50 hover:text-white" onClick={onClose}>
-        Back to apps
+        {t("registry.back_to_apps")}
       </button>
       {children}
     </div>
