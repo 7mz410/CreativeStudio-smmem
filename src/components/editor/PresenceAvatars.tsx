@@ -43,7 +43,7 @@ export function PresenceAvatars() {
       {status === 'live' ? (
         pendingOps > 0 ? (
           <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-amber-300/90" title={t("presence-avatars.queued_change_syncing", { v1: pendingOps, v2: pendingOps === 1 ? '' : 's' })}>
-            <Loader2 size={12} className="animate-spin" /> Syncing {pendingOps}
+            <Loader2 size={12} className="animate-spin" /> {t("presence-avatars.syncing_count", { count: pendingOps })}
           </span>
         ) : (
           <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-emerald-300/90" title={t("presence-avatars.live_editing", { v1: collaborators.length + 1 })}>
@@ -59,11 +59,11 @@ export function PresenceAvatars() {
           className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-white/40"
           title={
             pendingOps > 0
-              ? `Offline — ${pendingOps} change${pendingOps === 1 ? '' : 's'} saved locally and will sync automatically`
-              : 'Offline — edits save locally'
+              ? t("presence-avatars.offline_pending", { count: pendingOps, s: pendingOps === 1 ? '' : 's' })
+              : t("presence-avatars.offline_edits_save_locally")
           }
         >
-          <WifiOff size={12} /> Offline{pendingOps > 0 ? ` · ${pendingOps}` : ''}
+          <WifiOff size={12} /> {t("presence-avatars.offline_label")}{pendingOps > 0 ? ` · ${pendingOps}` : ''}
         </span>
       )}
 
@@ -92,7 +92,7 @@ export function PresenceAvatars() {
             <div className="flex items-center gap-2.5 rounded-lg bg-white/[0.06] p-2">
               <AvatarChip name={initials(me.name)} color={me.color} title={me.name} size={30} />
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] font-semibold truncate">{me.name} (you)</div>
+                <div className="text-[13px] font-semibold truncate">{me.name} {t("presence-avatars.you")}</div>
                 <div className="text-[11px] text-white/45">{t("presence-avatars.editing")}</div>
               </div>
             </div>
@@ -102,7 +102,7 @@ export function PresenceAvatars() {
                 <div className="min-w-0 flex-1">
                   <div className="text-[13px] font-semibold truncate">{c.name}</div>
                   <div className="text-[11px] text-white/45">
-                    {c.cursor ? `Page ${c.cursor.page + 1}${c.cursor.selection?.length ? ' · selecting' : ''}` : t("presence-avatars.viewing")}
+                    {c.cursor ? `Page ${c.cursor.page + 1}${c.cursor.selection?.length ? t("presence-avatars.selecting") : ''}` : t("presence-avatars.viewing")}
                   </div>
                 </div>
               </div>

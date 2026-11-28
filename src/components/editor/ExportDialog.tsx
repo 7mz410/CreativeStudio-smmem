@@ -56,14 +56,14 @@ const SCALES = [
 ]
 
 const FORMATS = [
-  { id: 'png', label: 'PNG', hint: 'Lossless · transparency', icon: FileImage },
+  { id: 'png', label: 'PNG', hint: t("export-dialog.lossless_transparency"), icon: FileImage },
   { id: 'jpg', label: 'JPG', hint: t("export-dialog.smaller_file"), icon: FileImage },
-  { id: 'webp', label: 'WebP', hint: 'Modern · smallest file', icon: FileImage },
-  { id: 'pdf', label: 'PDF', hint: 'Vector text · all pages', icon: FileType2 },
-  { id: 'pptx', label: 'PPTX', hint: 'PowerPoint · editable slides', icon: Presentation },
-  { id: 'svg', label: 'SVG', hint: 'Vector · editable', icon: FileCode2 },
+  { id: 'webp', label: 'WebP', hint: t("export-dialog.modern_smallest_file"), icon: FileImage },
+  { id: 'pdf', label: 'PDF', hint: t("export-dialog.vector_text_all_pages"), icon: FileType2 },
+  { id: 'pptx', label: 'PPTX', hint: t("export-dialog.powerpoint_editable_slides"), icon: Presentation },
+  { id: 'svg', label: 'SVG', hint: t("export-dialog.vector_editable"), icon: FileCode2 },
   { id: 'mp4', label: t("profile-panel.video"), hint: 'MP4 / WebM · animated', icon: Film },
-  { id: 'gif', label: 'GIF', hint: 'Animated · loops', icon: ImagePlay },
+  { id: 'gif', label: 'GIF', hint: t("export-dialog.animated_loops"), icon: ImagePlay },
 ] as const
 
 /** v0.15 (R5): GIF export options — size caps, centisecond-friendly
@@ -227,7 +227,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         })
         downloadGif(result, base)
         toast({
-          title: 'GIF downloaded',
+          title: t("export-dialog.gif_downloaded"),
           description: `${result.frames} frames · ${result.durationSec.toFixed(1)}s · ${(result.bytes / 1048576).toFixed(1)} MB · loops forever · rendered locally in your browser`,
         })
         onOpenChange(false)
@@ -394,11 +394,11 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             <h4 className="text-xs font-semibold text-muted-foreground mb-2">{t("export-dialog.quality")}</h4>
             {format === 'svg' ? (
               <p className="text-[11px] text-muted-foreground py-3">
-                Vector export — resolution-independent, opens in browsers & vector editors.
+                {t("export-dialog.vector_export_resolution_independent_ope")}
               </p>
             ) : format === 'pdf' ? (
               <p className="text-[11px] text-muted-foreground py-3">
-                Vector text with embedded fonts — selectable & searchable, print-ready.
+                {t("export-dialog.pdf_vector_text_help")}
                 {t("export-dialog.the_detail_level_sets_the")}
               </p>
             ) : format === 'pptx' ? (
@@ -409,13 +409,13 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             ) : format === 'gif' ? (
               <div className="text-[11px] text-muted-foreground space-y-3 py-1">
                 <p>
-                  Renders <strong>{gifDuration.toFixed(1)}s</strong> from {gifPages ? gifPages.length : 0} page{gifPages && gifPages.length > 1 ? 's' : ''} — {gifFrames} frames,{' '}
+                  {t("export-dialog.gif_renders", { seconds: gifDuration.toFixed(1), pages: gifPages ? gifPages.length : 0, pageWord: gifPages && gifPages.length > 1 ? t("export-dialog.page_many") : t("export-dialog.page_one"), frames: gifFrames })}{' '}
                   <strong>{t("export-dialog.looping_forever")}</strong>.
                 </p>
                 {pagesHaveAutoplayVideo(pages) ? (
                   <p>{t("export-dialog.autoplay_videos_export_with_their")}</p>
                 ) : null}
-                <p>{t("export-dialog.gifs_are")} <strong>{t("export-dialog.silent")}</strong> — the format has no audio track. Capped at 25 MB and 1 800 frames; the export stops with advice if it would exceed either.</p>
+                <p>{t("export-dialog.gifs_are")} <strong>{t("export-dialog.silent")}</strong>{t("export-dialog.gif_limits")}</p>
                 <div>
                   <div className="grid grid-cols-3 gap-2">
                     {GIF_SIZES.map((sz) => (
@@ -432,7 +432,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       </button>
                     ))}
                   </div>
-                  <p className="mt-1.5">Output: {gifSize2d.width} × {gifSize2d.height} px</p>
+                  <p className="mt-1.5">{t("export-dialog.output_size", { w: gifSize2d.width, h: gifSize2d.height })}</p>
                 </div>
                 <div>
                   <div className="grid grid-cols-3 gap-2">
@@ -504,22 +504,22 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             ) : format === 'mp4' ? (
               <div className="text-[11px] text-muted-foreground space-y-1.5 py-1">
                 <p>
-                  Renders <strong>{videoDuration.toFixed(1)}s</strong> of animated playback ({pages.length} page{pages.length > 1 ? 's' : ''}) — element animations and page transitions included.
+                  {t("export-dialog.video_renders", { seconds: videoDuration.toFixed(1), pages: pages.length, pageWord: pages.length > 1 ? t("export-dialog.page_many") : t("export-dialog.page_one") })}
                 </p>
                 <p>
                   {engine === null ? (
                     <>{t("export-dialog.choosing_the_export_engine")}</>
                   ) : engine.engine === 'webcodecs' ? (
-                    <>{t("export-dialog.engine")} <strong>WebCodecs → WebM (VP9)</strong> — frame-exact timeline, explicit bitrate, rendered locally (no upload)</>
+                    <>{t("export-dialog.engine")} <strong>WebCodecs → WebM (VP9)</strong> {t("export-dialog.webcodecs_help")}</>
                   ) : engine.engine === 'mediarecorder' && videoFormat ? (
                     <>
-                      Engine: <strong>MediaRecorder → {videoFormat.label}</strong>
+                      {t("export-dialog.engine")} <strong>MediaRecorder → {videoFormat.label}</strong>
                       {engine.reason.includes('page audio') ? (
                         <> {t("export-dialog.renders_the_page_audio")}</>
                       ) : videoFormat.extension === 'webm' ? (
-                        <> — this browser can’t encode MP4, so Smmem produces WebM (plays everywhere)</>
+                        <> {t("export-dialog.this_browser_cant_encode_mp4_so_smmem_pr")}</>
                       ) : null}
-                      {' '}· rendered locally (no upload)
+                      {' '}{t("export-dialog.rendered_locally")}
                     </>
                   ) : (
                     <span className="text-red-500">{t("export-dialog.this_browser_cannot_export_video")}</span>
@@ -547,7 +547,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               ))}
             </div>
             <p className="text-[11px] text-muted-foreground mt-2">
-              Output: {estWidth} × {estHeight} px per file
+              {t("export-dialog.output_per_file", { w: estWidth, h: estHeight })}
             </p>
               </>
             )}
@@ -577,7 +577,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </Button>
           <Button className="btn-brand-gradient gap-2 px-6" onClick={run} disabled={busy || (format === 'gif' && gifError !== null)}>
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
-            {busy ? 'Exporting…' : format === 'gif' ? 'Download GIF' : `Download ${pageCount} ${format.toUpperCase()}`}
+            {busy ? 'Exporting…' : format === 'gif' ? t("export-dialog.download_gif") : `Download ${pageCount} ${format.toUpperCase()}`}
           </Button>
         </DialogFooter>
       </DialogContent>

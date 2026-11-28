@@ -52,7 +52,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
     const w = parseInt(custom.w, 10)
     const h = parseInt(custom.h, 10)
     if (!w || !h || w < 50 || h < 50 || w > 8000 || h > 8000) {
-      toast({ title: 'Enter a size between 50 and 8000 px', variant: 'destructive' })
+      toast({ title: t("resize-dialog.enter_a_size_between_50_and_8000_px"), variant: 'destructive' })
       return
     }
     applyInPlace(w, h)
@@ -98,7 +98,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             <Wand2 size={17} className="text-[#02C0CC]" /> {t("top-bar.magic_resize")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
-            Resize this design for every channel. Pick sizes, then copy & resize — your elements are
+            {t("resize-dialog.resize_help_before")}
             {t("resize-dialog.re_laid_out_automatically")}
           </DialogDescription>
         </DialogHeader>
@@ -136,7 +136,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                       <span className="min-w-0">
                         <span className="block text-[13px] font-semibold truncate">{s.name}</span>
                         <span className={cn('block text-[11px]', active ? 'text-white/85' : 'text-white/50')}>
-                          {s.w} × {s.h}{isCurrent ? ' · current' : ''}
+                          {s.w} × {s.h}{isCurrent ? t("resize-dialog.current") : ''}
                         </span>
                       </span>
                     </button>
@@ -190,7 +190,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             onClick={() => void copyAndResize()}
           >
             {busy ? <Loader2 size={15} className="me-1.5 animate-spin" /> : <Copy size={15} className="me-1.5" />}
-            Copy & resize {selected.length > 1 ? `(${selected.length})` : ''}
+            {t("resize-dialog.copy_resize")} {selected.length > 1 ? `(${selected.length})` : ''}
           </Button>
         </div>
       </DialogContent>

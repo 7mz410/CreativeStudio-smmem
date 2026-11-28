@@ -80,7 +80,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
             <BookMarked size={16} className="text-[#02C0CC]" /> {t("save-as-template-dialog.save_as_template")}
           </DialogTitle>
           <DialogDescription className="text-white/55">
-            Your design becomes a private starter template — reuse it anytime from the Templates panel.
+            {t("save-as-template-dialog.your_design_becomes_a_private_starter_te")}
           </DialogDescription>
         </DialogHeader>
 
@@ -131,7 +131,7 @@ function SaveAsTemplateForm({ onOpenChange }: { onOpenChange: (open: boolean) =>
             {t("profile-panel.cancel")}
           </Button>
           <Button className="btn-cv" onClick={() => void save()} disabled={saving || !name.trim()}>
-            {saving ? <Loader2 size={14} className="animate-spin" /> : <BookMarked size={14} />} Save template
+            {saving ? <Loader2 size={14} className="animate-spin" /> : <BookMarked size={14} />} {t("save-as-template.save_button")}
           </Button>
         </DialogFooter>
     </DialogContent>

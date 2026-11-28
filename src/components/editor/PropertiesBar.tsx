@@ -98,16 +98,16 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
       {isMulti ? (
         <>
           <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0">{sel.length} selected</span>
-          <TBtn onClick={() => state.groupSelection()} disabled={!canGroup} title="Group (Ctrl+G)" ariaLabel="Group">
+          <TBtn onClick={() => state.groupSelection()} disabled={!canGroup} title={t("properties-bar.group_ctrl_g")} ariaLabel="Group">
             <Group size={15} />
           </TBtn>
-          <TBtn onClick={() => state.ungroupSelection()} disabled={!canUngroup} title="Ungroup (Ctrl+Shift+G)" ariaLabel="Ungroup">
+          <TBtn onClick={() => state.ungroupSelection()} disabled={!canUngroup} title={t("properties-bar.ungroup_ctrl_shift_g")} ariaLabel="Ungroup">
             <Ungroup size={15} />
           </TBtn>
           <Divider />
           <PositionPopover ids={ids} count={sel.length} />
           <Divider />
-          <TBtn onClick={() => state.duplicateSelection()} title="Duplicate (Ctrl+D)" ariaLabel="Duplicate">
+          <TBtn onClick={() => state.duplicateSelection()} title={t("properties-bar.duplicate_ctrl_d")} ariaLabel="Duplicate">
             <CopyPlus size={15} />
           </TBtn>
           <TBtn onClick={() => state.deleteSelection()} title="Delete (Del)" ariaLabel="Delete" danger>
@@ -157,7 +157,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               aria-label={t("properties-bar.clear_rich_text_styling")}
               data-testid="clear-rich-text"
             >
-              Rich text · Clear
+              {t("properties-bar.rich_text_clear")}
             </button>
           ) : (
             <>
@@ -211,8 +211,8 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               </button>
             )}
           >
-            <SliderRow label="Letter spacing" value={text.letterSpacing} min={-10} max={80} step={1} onChange={(v) => updateLive(ids, { letterSpacing: v })} onCommit={() => update(ids, { letterSpacing: text.letterSpacing })} />
-            <SliderRow label="Line spacing" value={text.lineHeight} min={0.6} max={3} step={0.05} onChange={(v) => updateLive(ids, { lineHeight: v })} onCommit={() => update(ids, { lineHeight: text.lineHeight })} format={(v) => `${v.toFixed(2)}×`} />
+            <SliderRow label={t("properties-bar.letter_spacing")} value={text.letterSpacing} min={-10} max={80} step={1} onChange={(v) => updateLive(ids, { letterSpacing: v })} onCommit={() => update(ids, { letterSpacing: text.letterSpacing })} />
+            <SliderRow label={t("properties-bar.line_spacing")} value={text.lineHeight} min={0.6} max={3} step={0.05} onChange={(v) => updateLive(ids, { lineHeight: v })} onCommit={() => update(ids, { lineHeight: text.lineHeight })} format={(v) => `${v.toFixed(2)}×`} />
           </ToolbarPopover>
 
           {/* v0.18 (Wave 3): list + direction + auto-fit */}
@@ -241,7 +241,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <TBtn onClick={() => update(ids, { direction: 'ltr' })} dataActive={text.direction !== 'rtl'} title={t("properties-bar.left_to_right")} ariaLabel="Left to right">
                 <span className="text-[11px] font-semibold px-1">LTR</span>
               </TBtn>
-              <TBtn onClick={() => update(ids, { direction: 'rtl' })} dataActive={text.direction === 'rtl'} title="Right to left (Arabic, Hebrew…)" ariaLabel="Right to left" data-testid="dir-rtl">
+              <TBtn onClick={() => update(ids, { direction: 'rtl' })} dataActive={text.direction === 'rtl'} title={t("properties-bar.right_to_left_arabic_hebrew")} ariaLabel="Right to left" data-testid="dir-rtl">
                 <Languages size={13} />
               </TBtn>
             </div>
@@ -252,7 +252,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <input type="checkbox" checked={!!text.autoFit} onChange={(e) => update(ids, { autoFit: e.target.checked })} className="accent-[#7630D7]" />
             </label>
             <div className="text-[11px] text-white/40 leading-snug">
-              Shrinks the font so the text fits its box — never grows past the set size.
+              {t("properties-bar.shrinks_the_font_so_the_text_fits_its_bo")}
             </div>
           </ToolbarPopover>
 
@@ -269,10 +269,10 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <div className="text-[12px] font-bold text-white/90">{t("properties-bar.curved_text")}</div>
               <button className="text-[11px] text-white/60 hover:text-white" onClick={() => update(ids, { curve: 0 })}>{t("properties-bar.reset")}</button>
             </div>
-            <SliderRow label="Curve" value={text.curve ?? 0} min={-180} max={180} step={5} onChange={(v) => updateLive(ids, { curve: v })} onCommit={() => update(ids, { curve: text.curve ?? 0 })} format={(v) => `${v}°`} />
+            <SliderRow label={t("properties-bar.curve")} value={text.curve ?? 0} min={-180} max={180} step={5} onChange={(v) => updateLive(ids, { curve: v })} onCommit={() => update(ids, { curve: text.curve ?? 0 })} format={(v) => `${v}°`} />
             <div className="flex justify-center pt-1.5">
               <span className="text-[15px] text-white/85" style={{ fontFamily: text.fontFamily, color: text.fill }} aria-hidden="true">
-                {(text.curve ?? 0) >= 0 ? '◠' : '◡'} Curved preview
+                {(text.curve ?? 0) >= 0 ? '◠' : '◡'} {t("properties-bar.curved_preview")}
               </span>
             </div>
           </ToolbarPopover>
@@ -285,7 +285,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               </button>
             )}
           >
-            <SliderRow label="Transparency" value={Math.round(text.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label={t("properties-bar.transparency")} value={Math.round(text.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: text.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -351,8 +351,8 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                   <span className="text-[11px] text-white/60">{t("color-menu.colour")}</span>
                   <ColorMenu value={shape.stroke === 'transparent' ? '#FFFFFF' : shape.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 }) : updateLive(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 })} title={t("properties-bar.border_colour")} />
                 </div>
-                <SliderRow label="Width" value={shape.strokeWidth} min={0} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: shape.strokeWidth })} />
-                {shape.type === 'rect' && <SliderRow label="Corner radius" value={shape.cornerRadius} min={0} max={Math.round(shape.width / 2)} step={1} onChange={(v) => updateLive(ids, { cornerRadius: v })} onCommit={() => update(ids, { cornerRadius: shape.cornerRadius })} />}
+                <SliderRow label={t("resize-dialog.width")} value={shape.strokeWidth} min={0} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: shape.strokeWidth })} />
+                {shape.type === 'rect' && <SliderRow label={t("properties-bar.corner_radius")} value={shape.cornerRadius} min={0} max={Math.round(shape.width / 2)} step={1} onChange={(v) => updateLive(ids, { cornerRadius: v })} onCommit={() => update(ids, { cornerRadius: shape.cornerRadius })} />}
               </ToolbarPopover>
               {/* v0.18 (Wave 3): parametric polygon / star controls */}
               {(shape.type === 'polygon' || shape.type === 'star') && (
@@ -380,7 +380,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                   />
                   {shape.type === 'star' && (
                     <SliderRow
-                      label="Spike ratio"
+                      label={t("properties-bar.spike_ratio")}
                       value={shape.innerRatio ?? 0.55}
                       min={0.15}
                       max={0.85}
@@ -402,7 +402,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                   <Minus size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.style")}</span>
                 </button>
               )}>
-                <SliderRow label="Thickness" value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
+                <SliderRow label={t("properties-bar.thickness")} value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
                 <label className="flex items-center justify-between text-[12px] text-white/80 mb-2.5 cursor-pointer">
                   {t("properties-bar.dashed")}
                   <input type="checkbox" checked={line.dashed} onChange={(e) => update(ids, { dashed: e.target.checked })} className="accent-[#7630D7]" />
@@ -415,7 +415,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </>
           )}
           {sticker && (
-            <SliderRowMini label="Size" value={sticker.fontSize} min={24} max={320} onChange={(v) => updateLive(ids, { fontSize: v, width: v * 1.3, height: v * 1.3 })} onCommit={() => update(ids, { fontSize: sticker.fontSize })} />
+            <SliderRowMini label={t("qrapp.size")} value={sticker.fontSize} min={24} max={320} onChange={(v) => updateLive(ids, { fontSize: v, width: v * 1.3, height: v * 1.3 })} onCommit={() => update(ids, { fontSize: sticker.fontSize })} />
           )}
           {group && (
             <span className="text-[12px] font-semibold text-white/85 px-2 shrink-0 flex items-center gap-1.5">
@@ -427,7 +427,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <Percent size={14} />
             </button>
           )}>
-            <SliderRow label="Transparency" value={Math.round(first.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label={t("properties-bar.transparency")} value={Math.round(first.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: first.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -460,7 +460,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <Percent size={14} />
             </button>
           )}>
-            <SliderRow label="Transparency" value={Math.round(image.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label={t("properties-bar.transparency")} value={Math.round(image.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: image.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -511,7 +511,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               <Percent size={14} />
             </button>
           )}>
-            <SliderRow label="Transparency" value={Math.round(embed.opacity * 100)} min={0} max={100} step={1}
+            <SliderRow label={t("properties-bar.transparency")} value={Math.round(embed.opacity * 100)} min={0} max={100} step={1}
               onChange={(v) => updateLive(ids, { opacity: v / 100 })}
               onCommit={() => update(ids, { opacity: embed.opacity })}
               format={(v) => `${100 - v}% transparent`} />
@@ -553,7 +553,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             trim={undefined}
           />
           {audio.bpm ? (
-            <span className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title="Detected tempo (Beat Sync grid)">
+            <span className="text-[11px] font-semibold text-[#02C0CC] bg-[#02C0CC]/10 border border-[#02C0CC]/25 rounded-full px-2 py-0.5 shrink-0 tabular-nums" title={t("properties-bar.detected_tempo_beat_sync_grid")}>
               {Math.round(audio.bpm)} BPM
             </span>
           ) : null}
@@ -652,7 +652,7 @@ function MediaToolbar({
         </button>
       )}
     >
-      <SliderRow label="Volume" value={Math.round(volume * 100)} min={0} max={100} step={1}
+      <SliderRow label={t("properties-bar.volume")} value={Math.round(volume * 100)} min={0} max={100} step={1}
         onChange={(v) => updateLive(ids, { volume: v / 100 })}
         onCommit={() => update(ids, { volume })}
         format={(v) => `${v}%`} />
@@ -671,11 +671,11 @@ function MediaToolbar({
       </div>
       {trim && Number.isFinite(duration) && duration > 0.2 ? (
         <div className="mt-2 border-t border-white/[0.08] pt-2">
-          <SliderRow label="Trim start" value={Number(trim.start.toFixed(1))} min={0} max={Math.max(0.1, duration - 0.1)} step={0.1}
+          <SliderRow label={t("properties-bar.trim_start")} value={Number(trim.start.toFixed(1))} min={0} max={Math.max(0.1, duration - 0.1)} step={0.1}
             onChange={(v) => updateLive(ids, { trimStart: Math.min(v, trim.end - 0.1) })}
             onCommit={() => update(ids, { trimStart: trim.start })}
             format={(v) => `${v.toFixed(1)}s`} />
-          <SliderRow label="Trim end" value={Number(trim.end.toFixed(1))} min={0.1} max={duration} step={0.1}
+          <SliderRow label={t("properties-bar.trim_end")} value={Number(trim.end.toFixed(1))} min={0.1} max={duration} step={0.1}
             onChange={(v) => updateLive(ids, { trimEnd: Math.max(v, trim.start + 0.1) })}
             onCommit={() => update(ids, { trimEnd: trim.end })}
             format={(v) => `${v.toFixed(1)}s`} />
@@ -697,19 +697,19 @@ function BeatSyncPopover({ el, ids, bpm }: { el: AnyElement; ids: string[]; bpm:
       width={252}
       trigger={(open) => (
         <button className="cv-tbtn gap-1 !px-2.5" data-active={open || strength > 0} aria-label={t("properties-bar.beat_sync")} title={t("properties-bar.beat_sync_pulse_this_element")}>
-          <Activity size={14} /> <span className="text-[12px] hidden lg:inline">Beat{strength > 0 ? ` ${strength}%` : ''}</span>
+          <Activity size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.beat_label")}{strength > 0 ? ` ${strength}%` : ''}</span>
         </button>
       )}
     >
       <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">
-        Beat Sync · {Math.round(bpm)} BPM
+        {t("properties-bar.beat_sync_bpm", { bpm: Math.round(bpm) })}
       </div>
-      <SliderRow label="Pulse" value={strength} min={0} max={100} step={1}
+      <SliderRow label={t("properties-bar.pulse")} value={strength} min={0} max={100} step={1}
         onChange={(v) => updateLive(ids, { beatPulse: v / 100 })}
         onCommit={() => update(ids, { beatPulse: (el.beatPulse ?? 0) })}
         format={(v) => (v === 0 ? 'off' : `+${(v * 0.12).toFixed(2)}× scale`)} />
       <p className="text-[10px] text-white/40 leading-relaxed mt-2">
-        The element scales on every beat of the page's audio (Preview, Present and video export). Enable “Play on page open” on the audio element so the music runs with it.
+        {t("properties-bar.the_element_scales_on_every_beat_of_the_")}
       </p>
     </ToolbarPopover>
   )
@@ -771,8 +771,8 @@ function TableToolbar({ table, ids }: { table: TableElement; ids: string[] }) {
           <span className="text-[11px] text-white/60">{t("properties-bar.header")}</span>
           <ColorMenu value={table.headerFill} onChange={(c, committed) => committed ? update(ids, { headerFill: c }) : updateLive(ids, { headerFill: c })} title={t("properties-bar.header_fill")} />
         </div>
-        <SliderRow label="Border width" value={table.borderWidth} min={0} max={6} step={0.5} onChange={(v) => updateLive(ids, { borderWidth: v })} onCommit={() => update(ids, { borderWidth: table.borderWidth })} />
-        <SliderRow label="Text size" value={table.fontSize} min={8} max={40} step={1} onChange={(v) => updateLive(ids, { fontSize: v })} onCommit={() => update(ids, { fontSize: table.fontSize })} />
+        <SliderRow label={t("properties-bar.border_width")} value={table.borderWidth} min={0} max={6} step={0.5} onChange={(v) => updateLive(ids, { borderWidth: v })} onCommit={() => update(ids, { borderWidth: table.borderWidth })} />
+        <SliderRow label={t("properties-bar.text_size")} value={table.fontSize} min={8} max={40} step={1} onChange={(v) => updateLive(ids, { fontSize: v })} onCommit={() => update(ids, { fontSize: table.fontSize })} />
       </ToolbarPopover>
     </>
   )
@@ -802,11 +802,11 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
         <input type="file" accept="image/*" className="hidden" onChange={onFill} />
       </label>
       <ToolbarPopover trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Frame shape" title="Frame shape">
-          <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Shape</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.frame_shape")} title={t("properties-bar.frame_shape")}>
+          <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.shape")}</span>
         </button>
       )}>
-        <div className="text-[12px] font-bold text-white/90 mb-2">Frame shape</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.frame_shape")}</div>
         <div className="grid grid-cols-3 gap-1.5">
           {FRAME_SHAPES.map((fs: FrameShape) => (
             <button
@@ -824,7 +824,7 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
         </div>
         {frame.frameShape === 'rect' && (
           <div className="mt-2 border-t border-white/[0.08] pt-2">
-            <SliderRow label="Corner radius" value={frame.radius} min={0} max={Math.round(frame.width / 2)} step={1} onChange={(v) => useEditorStore.getState().updateElementsLive(ids, { radius: v })} onCommit={() => update(ids, { radius: frame.radius })} />
+            <SliderRow label={t("properties-bar.corner_radius")} value={frame.radius} min={0} max={Math.round(frame.width / 2)} step={1} onChange={(v) => useEditorStore.getState().updateElementsLive(ids, { radius: v })} onCommit={() => update(ids, { radius: frame.radius })} />
           </div>
         )}
       </ToolbarPopover>
@@ -839,11 +839,11 @@ function EmbedToolbar({ embed, ids }: { embed: EmbedElement; ids: string[] }) {
   return (
     <>
       <ToolbarPopover width={280} trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Edit link" title="Edit link">
-          <ExternalLink size={14} /> <span className="text-[12px] hidden lg:inline">Link</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.edit_link")} title={t("properties-bar.edit_link")}>
+          <ExternalLink size={14} /> <span className="text-[12px] hidden lg:inline">{t("canvas-stage.link")}</span>
         </button>
       )}>
-        <div className="text-[12px] font-bold text-white/90 mb-2">Embed link</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.embed_link")}</div>
         <input
           value={editingUrl}
           onChange={(e) => setEditingUrl(e.target.value)}
@@ -851,13 +851,13 @@ function EmbedToolbar({ embed, ids }: { embed: EmbedElement; ids: string[] }) {
             if (e.key === 'Enter' && editingUrl.trim()) update(ids, { url: editingUrl.trim(), title: undefined })
           }}
           className="w-full h-8 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 text-[12px] text-white outline-none focus:border-[#7630D7]"
-          aria-label="Embed URL"
+          aria-label={t("properties-bar.embed_url")}
         />
         <div className="flex gap-1.5 mt-2">
-          <button className="btn-cv h-8 px-3 text-[11px]" onClick={() => editingUrl.trim() && update(ids, { url: editingUrl.trim(), title: undefined })}>Apply</button>
-          <button className="h-8 px-3 text-[11px] rounded-lg border border-white/10 text-white/70 hover:bg-white/[0.07]" onClick={() => setEditingUrl(embed.url)}>Reset</button>
+          <button className="btn-cv h-8 px-3 text-[11px]" onClick={() => editingUrl.trim() && update(ids, { url: editingUrl.trim(), title: undefined })}>{t("templates-panel.apply")}</button>
+          <button className="h-8 px-3 text-[11px] rounded-lg border border-white/10 text-white/70 hover:bg-white/[0.07]" onClick={() => setEditingUrl(embed.url)}>{t("properties-bar.reset")}</button>
         </div>
-        <p className="text-[10px] text-white/40 mt-2 leading-relaxed">Cards open their link in Preview &amp; shared views.</p>
+        <p className="text-[10px] text-white/40 mt-2 leading-relaxed">{t("properties-bar.cards_open_their_link_in_preview_shared_")}</p>
       </ToolbarPopover>
     </>
   )
@@ -887,21 +887,21 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
     >
       {/* arrange 2×2 */}
       <div className="grid grid-cols-2 gap-1 mb-2.5">
-        <IconTile icon={<ArrowUpToLine size={15} />} label="Forward" onClick={() => ids.forEach((id) => store.moveLayer(id, 'up'))} />
-        <IconTile icon={<ArrowDownToLine size={15} />} label="Backward" onClick={() => ids.forEach((id) => store.moveLayer(id, 'down'))} />
-        <IconTile icon={<BringToFront size={15} />} label="To front" onClick={() => ids.forEach((id) => store.moveLayer(id, 'front'))} />
-        <IconTile icon={<SendToBack size={15} />} label="To back" onClick={() => ids.forEach((id) => store.moveLayer(id, 'back'))} />
+        <IconTile icon={<ArrowUpToLine size={15} />} label={t("tools-panel.forward")} onClick={() => ids.forEach((id) => store.moveLayer(id, 'up'))} />
+        <IconTile icon={<ArrowDownToLine size={15} />} label={t("tools-panel.backward")} onClick={() => ids.forEach((id) => store.moveLayer(id, 'down'))} />
+        <IconTile icon={<BringToFront size={15} />} label={t("properties-bar.to_front")} onClick={() => ids.forEach((id) => store.moveLayer(id, 'front'))} />
+        <IconTile icon={<SendToBack size={15} />} label={t("properties-bar.to_back")} onClick={() => ids.forEach((id) => store.moveLayer(id, 'back'))} />
       </div>
 
       <div className="border-t border-white/[0.08] pt-2 mb-2.5">
         <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">{t("properties-bar.align_to_page")}</div>
         <div className="grid grid-cols-3 gap-1">
-          <IconTile icon={<AlignVerticalJustifyStart size={15} />} label="Top" onClick={() => store.alignElements(ids, 'top')} />
-          <IconTile icon={<AlignVerticalJustifyCenter size={15} />} label="Middle" onClick={() => store.alignElements(ids, 'cy')} />
-          <IconTile icon={<AlignVerticalJustifyEnd size={15} />} label="Bottom" onClick={() => store.alignElements(ids, 'bottom')} />
-          <IconTile icon={<AlignHorizontalJustifyStart size={15} />} label="Left" onClick={() => store.alignElements(ids, 'left')} />
-          <IconTile icon={<AlignHorizontalJustifyCenter size={15} />} label="Centre" onClick={() => store.alignElements(ids, 'cx')} />
-          <IconTile icon={<AlignHorizontalJustifyEnd size={15} />} label="Right" onClick={() => store.alignElements(ids, 'right')} />
+          <IconTile icon={<AlignVerticalJustifyStart size={15} />} label={t("properties-bar.top")} onClick={() => store.alignElements(ids, 'top')} />
+          <IconTile icon={<AlignVerticalJustifyCenter size={15} />} label={t("properties-bar.middle")} onClick={() => store.alignElements(ids, 'cy')} />
+          <IconTile icon={<AlignVerticalJustifyEnd size={15} />} label={t("properties-bar.bottom")} onClick={() => store.alignElements(ids, 'bottom')} />
+          <IconTile icon={<AlignHorizontalJustifyStart size={15} />} label={t("properties-bar.left")} onClick={() => store.alignElements(ids, 'left')} />
+          <IconTile icon={<AlignHorizontalJustifyCenter size={15} />} label={t("properties-bar.centre")} onClick={() => store.alignElements(ids, 'cx')} />
+          <IconTile icon={<AlignHorizontalJustifyEnd size={15} />} label={t("properties-bar.right")} onClick={() => store.alignElements(ids, 'right')} />
         </div>
       </div>
 
@@ -909,8 +909,8 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
         <div className="border-t border-white/[0.08] pt-2 mb-2.5">
           <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">{t("properties-bar.distribute")}</div>
           <div className="grid grid-cols-3 gap-1">
-            <IconTile icon={<AlignHorizontalDistributeCenter size={15} />} label="Spacing H" onClick={() => store.distributeElements(ids, 'x')} />
-            <IconTile icon={<AlignVerticalDistributeCenter size={15} />} label="Spacing V" onClick={() => store.distributeElements(ids, 'y')} />
+            <IconTile icon={<AlignHorizontalDistributeCenter size={15} />} label={t("properties-bar.spacing_h")} onClick={() => store.distributeElements(ids, 'x')} />
+            <IconTile icon={<AlignVerticalDistributeCenter size={15} />} label={t("properties-bar.spacing_v")} onClick={() => store.distributeElements(ids, 'y')} />
           </div>
         </div>
       )}
@@ -933,7 +933,7 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
           <div className="grid grid-cols-3 gap-1.5">
             <NumField label="X" value={Math.round(el.x)} onCommit={(v) => store.updateElements(ids, { x: Math.round(v) })} />
             <NumField label="Y" value={Math.round(el.y)} onCommit={(v) => store.updateElements(ids, { y: Math.round(v) })} />
-            <NumField label="Rotate" value={Math.round(el.rotation)} suffix="°" onCommit={(v) => store.updateElements(ids, { rotation: ((v % 360) + 360) % 360 })} />
+            <NumField label={t("properties-bar.rotate")} value={Math.round(el.rotation)} suffix="°" onCommit={(v) => store.updateElements(ids, { rotation: ((v % 360) + 360) % 360 })} />
           </div>
         </div>
       )}
@@ -1010,7 +1010,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
           />
           {current === 'polyStar' && (
             <SliderRow
-              label="Spike ratio"
+              label={t("properties-bar.spike_ratio")}
               value={el.maskInnerRatio ?? 0.55}
               min={0.15}
               max={0.85}
@@ -1023,7 +1023,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
         </div>
       )}
       <div className="text-[11px] text-white/40 leading-snug mt-2">
-        Clips the image to the shape — corner radius is ignored while a mask is set.
+        {t("properties-bar.clips_the_image_to_the_shape_corner_radi")}
       </div>
     </ToolbarPopover>
   )
@@ -1041,9 +1041,9 @@ function ImageAdjustPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
         </button>
       )}
     >
-      <SliderRow label="Brightness" value={el.brightness ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { brightness: v })} onCommit={() => update(ids, { brightness: el.brightness ?? 0 })} />
-      <SliderRow label="Contrast" value={el.contrast ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { contrast: v })} onCommit={() => update(ids, { contrast: el.contrast ?? 0 })} />
-      <SliderRow label="Saturation" value={el.saturation ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { saturation: v })} onCommit={() => update(ids, { saturation: el.saturation ?? 0 })} />
+      <SliderRow label={t("properties-bar.brightness")} value={el.brightness ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { brightness: v })} onCommit={() => update(ids, { brightness: el.brightness ?? 0 })} />
+      <SliderRow label={t("properties-bar.contrast")} value={el.contrast ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { contrast: v })} onCommit={() => update(ids, { contrast: el.contrast ?? 0 })} />
+      <SliderRow label={t("properties-bar.saturation")} value={el.saturation ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { saturation: v })} onCommit={() => update(ids, { saturation: el.saturation ?? 0 })} />
       <div className="flex gap-1.5 mt-1 border-t border-white/[0.08] pt-2.5">
         <TBtn onClick={() => update(ids, { flipH: !el.flipH })} dataActive={el.flipH} title={t("properties-bar.flip_horizontal")} ariaLabel="Flip horizontal"><FlipHorizontal size={14} /></TBtn>
         <TBtn onClick={() => update(ids, { flipV: !el.flipV })} dataActive={el.flipV} title={t("properties-bar.flip_vertical")} ariaLabel="Flip vertical"><FlipVertical size={14} /></TBtn>
@@ -1091,7 +1091,7 @@ function ImageFilterPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
         ))}
       </div>
       {active !== 'none' && (
-        <SliderRow label="Intensity" value={intensity} min={0} max={100} step={1}
+        <SliderRow label={t("properties-bar.intensity")} value={intensity} min={0} max={100} step={1}
           onChange={(v) => updateLive(ids, { filterIntensity: v })}
           onCommit={() => update(ids, { filterIntensity: el.filterIntensity ?? 100 })} />
       )}
@@ -1287,10 +1287,10 @@ function PluginToolbar({ plugin, ids }: { plugin: PluginElement; ids: string[] }
         })
       ) : (
         <span className="text-[11px] text-white/40 shrink-0" title={t("properties-bar.install_the_app_to_edit")}>
-          {install ? `"${plugin.kind}" settings` : 'App not installed — settings unavailable'}
+          {install ? `"${plugin.kind}" settings` : t("properties-bar.app_not_installed_settings_unavailable")}
         </span>
       )}
-      <TBtn onClick={() => setPanel('apps')} title="Open in app (Apps panel)" ariaLabel="Open in app">
+      <TBtn onClick={() => setPanel('apps')} title={t("properties-bar.open_in_app_apps_panel")} ariaLabel="Open in app">
         <LayoutGrid size={14} />
       </TBtn>
     </>
@@ -1357,13 +1357,13 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         {chart.kind === 'bar' && (
           <div className="flex items-center gap-2 mb-2">
             <span className="text-[11px] text-white/60 w-16">{t("properties-bar.bars")}</span>
-            <ChartToggle label="Group" active={chart.barMode !== 'stack'} onClick={() => update(ids, { barMode: 'group' })} />
-            <ChartToggle label="Stack" active={chart.barMode === 'stack'} onClick={() => update(ids, { barMode: 'stack' })} />
+            <ChartToggle label={t("context-menu.group")} active={chart.barMode !== 'stack'} onClick={() => update(ids, { barMode: 'group' })} />
+            <ChartToggle label={t("properties-bar.stack")} active={chart.barMode === 'stack'} onClick={() => update(ids, { barMode: 'stack' })} />
           </div>
         )}
         {chart.kind === 'donut' && (
           <SliderRow
-            label="Hole size"
+            label={t("properties-bar.hole_size")}
             value={Math.round(chart.hole * 100)}
             min={0}
             max={85}
@@ -1376,13 +1376,13 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         {chart.kind === 'line' && (
           <div className="flex items-center gap-2 mb-2">
             <span className="text-[11px] text-white/60 w-16">{t("properties-bar.line")}</span>
-            <ChartToggle label="Smooth" active={chart.smooth} onClick={() => update(ids, { smooth: !chart.smooth })} />
+            <ChartToggle label={t("export-dialog.smooth")} active={chart.smooth} onClick={() => update(ids, { smooth: !chart.smooth })} />
           </div>
         )}
         <div className="flex items-center gap-2 mb-2 flex-wrap">
-          <ChartToggle label="Grid" active={chart.showGrid} onClick={() => update(ids, { showGrid: !chart.showGrid })} />
-          <ChartToggle label="Values" active={chart.showValues} onClick={() => update(ids, { showValues: !chart.showValues })} />
-          <ChartToggle label="Legend" active={chart.showLegend} onClick={() => update(ids, { showLegend: !chart.showLegend })} />
+          <ChartToggle label={t("properties-bar.grid")} active={chart.showGrid} onClick={() => update(ids, { showGrid: !chart.showGrid })} />
+          <ChartToggle label={t("properties-bar.values")} active={chart.showValues} onClick={() => update(ids, { showValues: !chart.showValues })} />
+          <ChartToggle label={t("properties-bar.legend")} active={chart.showLegend} onClick={() => update(ids, { showLegend: !chart.showLegend })} />
         </div>
         <div className="flex items-center gap-2 mb-2">
           <span className="text-[11px] text-white/60">{t("properties-bar.panel")}</span>
@@ -1391,7 +1391,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
           <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title={t("properties-bar.text_colour")} />
         </div>
         <SliderRow
-          label="Text size"
+          label={t("properties-bar.text_size")}
           value={chart.fontSize}
           min={8}
           max={24}
@@ -1405,7 +1405,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
           <Percent size={14} />
         </button>
       )}>
-        <SliderRow label="Transparency" value={Math.round(chart.opacity * 100)} min={0} max={100} step={1}
+        <SliderRow label={t("properties-bar.transparency")} value={Math.round(chart.opacity * 100)} min={0} max={100} step={1}
           onChange={(v) => updateLive(ids, { opacity: v / 100 })}
           onCommit={() => update(ids, { opacity: chart.opacity })}
           format={(v) => `${100 - v}% transparent`} />
@@ -1546,7 +1546,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                 </div>
               ))}
               <button onClick={() => addPoint(si)} disabled={sr.values.length >= 48} className="btn-cv h-7 px-3 text-[11px] mt-1">
-                + Point
+                {t("properties-bar.point")}
               </button>
             </div>
           ))}
@@ -1606,7 +1606,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
       )}
       <div className="flex items-center gap-2 mt-2">
         <button onClick={addSeries} disabled={chart.series.length >= MAX_CHART_SERIES} className="btn-cv h-7 px-3 text-[11px]">
-          + Series
+          {t("properties-bar.series")}
         </button>
         <span className="text-[10px] text-white/35">
           {scatter ? t("properties-bar.one_x_y_point_per") : chart.kind === 'donut' ? t("properties-bar.donut_renders_the_first_series") : t("properties-bar.values_update_the_chart_live")}
