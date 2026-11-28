@@ -66,7 +66,7 @@ function Sparkline({ points }: { points: SecondPoint[] }) {
       className="w-full"
       style={{ height: H }}
       role="img"
-      aria-label="requests per second, last 60 seconds"
+      aria-label={t("realtime.requests_per_second_last_60_seconds")}
     >
       <path d={area} fill="var(--cv-teal)" opacity={0.15} />
       <path d={line} fill="none" stroke="var(--cv-teal)" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
@@ -189,10 +189,10 @@ export function AdminRealtime() {
               <p className="text-xs text-muted-foreground">{t("realtime.last_5_min")}</p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Requests (5 min)</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("realtime.requests_5_min")}</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(data.window5m.requests)}</p>
               <p className="text-xs text-muted-foreground">
-                {data.window5m.errors > 0 ? `${fmt(data.window5m.errors)} errors` : 'no errors'}
+                {data.window5m.errors > 0 ? `${fmt(data.window5m.errors)} errors` : t("realtime.no_errors")}
               </p>
             </div>
             <div>
@@ -205,12 +205,12 @@ export function AdminRealtime() {
               </p>
             </div>
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">AI calls (5 min)</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("realtime.ai_calls_5_min")}</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums text-card-foreground">{fmt(data.window5m.aiCalls)}</p>
               <p className="text-xs text-muted-foreground">
                 {data.window5m.aiCalls > 0
                   ? `${fmt(data.window5m.aiOk)} ok · ${fmt(Math.max(0, data.window5m.aiCalls - data.window5m.aiOk))} failed`
-                  : 'recent requests'}
+                  : t("realtime.recent_requests")}
               </p>
             </div>
           </div>

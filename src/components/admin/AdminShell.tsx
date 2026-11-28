@@ -11,7 +11,7 @@ import { t } from "@/lib/i18n";
 const NAV = [
   { href: '/admin', label: t("admin-shell.overview"), icon: LayoutDashboard, exact: true },
   { href: '/admin/users', label: t("admin-shell.users"), icon: Users, exact: false },
-  { href: '/admin/ai', label: 'AI & models', icon: Sparkles, exact: false },
+  { href: '/admin/ai', label: t("logs.ai_models_link"), icon: Sparkles, exact: false },
   { href: '/admin/logs', label: t("admin-shell.logs"), icon: ScrollText, exact: false },
   { href: '/admin/settings', label: t("admin-shell.settings"), icon: Settings, exact: false },
 ] as const
@@ -40,7 +40,7 @@ export function AdminShell({
             <div>
               <h1 className="text-lg font-bold leading-tight">{t("admin-shell.admin_console")}</h1>
               <p className="text-xs text-muted-foreground">
-                signed in as <span className="font-medium text-foreground">{username}</span>
+                {t("admin-shell.signed_in_as", { username })}
               </p>
             </div>
           </div>

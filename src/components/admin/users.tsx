@@ -130,7 +130,7 @@ export function AdminUsers() {
               {data?.users.length === 0 && (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-muted-foreground">
-                    no accounts match “{q}”
+                    {t("users.no_accounts_match", { query: q })}
                   </td>
                 </tr>
               )}
@@ -177,7 +177,7 @@ export function AdminUsers() {
                               className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-50"
                             >
                               {row.admin ? <ShieldOff size={13} /> : <ShieldCheck size={13} />}
-                              {row.admin ? 'revoke' : 'make admin'}
+                              {row.admin ? 'revoke' : t("users.make_admin")}
                             </button>
                             <button
                               onClick={() => setPending({ kind: 'sessions', row })}
@@ -185,7 +185,7 @@ export function AdminUsers() {
                               title={t("users.sign_this_user_out_everywhere")}
                               className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted disabled:opacity-50"
                             >
-                              <LogOut size={13} /> sign out
+                              <LogOut size={13} /> {t("users.sign_out_short")}
                             </button>
                           </>
                         )}
@@ -240,9 +240,7 @@ export function AdminUsers() {
         )}
       </Card>
       <p className="text-xs text-muted-foreground">
-        Admin rights come from the <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS</code> environment variable
-        (always wins, shown as <span className="font-medium">{t("users.env")}</span>) or from this table. Role changes refuse
-        self-modification — a second administrator or the env variable is the recovery path.
+        {t("users.rights_source_help", { env: "CANVIX_ADMIN_USERS", envLabel: t("users.env") })}
       </p>
     </>
   )

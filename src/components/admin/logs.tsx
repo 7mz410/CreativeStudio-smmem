@@ -97,9 +97,9 @@ function fmtMs(ms: number | null): string {
 /** Status chip: 2xx green, 4xx amber, 5xx/none red for AI rows. */
 function StatusChip({ ok, status }: { ok: boolean; status: number | null }) {
   if (ok) return <Chip tone="good">{status ?? 'ok'}</Chip>
-  if (status === 429) return <Chip tone="bad">429 · rate limit</Chip>
-  if (status === 403) return <Chip tone="bad">403 · rejected</Chip>
-  if (status === 503) return <Chip tone="bad">503 · unconfigured</Chip>
+  if (status === 429) return <Chip tone="bad">{t("logs.429_rate_limit")}</Chip>
+  if (status === 403) return <Chip tone="bad">{t("logs.403_rejected")}</Chip>
+  if (status === 503) return <Chip tone="bad">{t("logs.503_unconfigured")}</Chip>
   return <Chip tone="bad">{status ?? 'failed'}</Chip>
 }
 
@@ -200,15 +200,13 @@ export function AdminLogs() {
     <>
       {/* ── slot status ── */}
       <Card
-        title="AI slot status"
+        title={t("logs.ai_slot_status")}
         right={<Chip tone={data && data.slots.some((s) => s.configured) ? 'good' : 'bad'}>{data ? `${data.slots.filter((s) => s.configured).length}/5 wired` : '…'}</Chip>}
       >
         <p className="mb-4 text-sm text-muted-foreground">
-          What each AI capability resolves to right now. A slot on a provider that does not serve its endpoint is the
-          usual reason a feature &ldquo;silently&rdquo; fails — text can work on a chat-only provider while image
-          generation 404s on the very same key. Configure providers and slots on the{' '}
+          {t("logs.what_each_ai_capability")}{' '}
           <a href="/admin/ai" className="underline underline-offset-2">
-            AI &amp; models
+            {t("logs.ai_models_link")}
           </a>{' '}
           {t("logs.page")}
         </p>
@@ -225,7 +223,7 @@ export function AdminLogs() {
                   {s.label ?? s.baseUrl}
                   <br />
                   <span className="text-muted-foreground">
-                    {s.model ?? 'provider default'} · {SOURCE_LABEL[s.source ?? ''] ?? s.source}
+                    {s.model ?? t("ai-config.provider_default")} · {SOURCE_LABEL[s.source ?? ''] ?? s.source}
                   </span>
                 </p>
               ) : (
@@ -242,12 +240,11 @@ export function AdminLogs() {
             misread the slot strip as a bug. */}
         {data && videoUnconfigured(data.slots) && othersWired(data.slots) && (
           <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
-            Video generation is code-complete but provider-dependent: this instance has no live video provider key, so the
-            Videos panel hides the AI video card. Wire a provider that serves text-to-video on the{' '}
+            {t("logs.video_before")}{' '}
             <a href="/admin/ai" className="underline underline-offset-2">
-              AI &amp; models
+              {t("logs.ai_models_link")}
             </a>{' '}
-            page to switch it on — nothing is broken.
+            {t("logs.video_after")}
           </p>
         )}
       </Card>
@@ -256,7 +253,7 @@ export function AdminLogs() {
       <Card
         title={
           <span className="inline-flex items-center gap-2">
-            AI request log
+            {t("logs.ai_request_log")}
             {live && (
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
                 <span
@@ -272,9 +269,9 @@ export function AdminLogs() {
         right={
           counts ? (
             <div className="flex flex-wrap items-center gap-2">
-              <Chip>{counts.total} calls</Chip>
+              <Chip>{t("logs.calls_count", { count: counts.total })}</Chip>
               <Chip tone={counts.errors > 0 ? 'bad' : 'good'}>
-                {counts.errors} errors · {errorRate}%
+                {t("logs.errors_rate", { count: counts.errors, rate: errorRate })}
               </Chip>
             </div>
           ) : undefined
@@ -327,7 +324,7 @@ export function AdminLogs() {
             className={`h-9 rounded-lg border px-3 text-sm font-medium transition-colors ${live ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}
             aria-pressed={live}
           >
-            {live ? 'Live · 5s' : t("logs.live_off")}
+            {live ? t("logs.live_5s") : t("logs.live_off")}
           </button>
           <button
             onClick={() => void refreshNow()}
@@ -377,7 +374,7 @@ export function AdminLogs() {
                         {r.error}
                       </span>
                     ) : (
-                      <span className="text-muted-foreground">{r.ok ? '—' : '(no reason recorded)'}</span>
+                      <span className="text-muted-foreground">{r.ok ? '—' : t("logs.no_reason_recorded")}</span>
                     )}
                   </td>
                 </tr>
@@ -385,7 +382,7 @@ export function AdminLogs() {
               {rows.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-6 text-center text-sm text-muted-foreground">
-                    {data ? 'No AI requests in this window yet.' : 'Loading…'}
+                    {data ? t("logs.no_ai_requests_in_this_window_yet") : 'Loading…'}
                   </td>
                 </tr>
               )}
@@ -393,7 +390,7 @@ export function AdminLogs() {
           </table>
         </div>
         {data && rows.length >= 150 && (
-          <p className="mt-2 text-xs text-muted-foreground">Showing the newest 150 — narrow the window or filters for older rows.</p>
+          <p className="mt-2 text-xs text-muted-foreground">{t("logs.showing_the_newest_150_narrow_the_window")}</p>
         )}
       </Card>
     </>
