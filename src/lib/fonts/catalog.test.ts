@@ -18,7 +18,7 @@ describe('font catalog (v0.17 Wave 2)', () => {
     for (const f of FONTS) {
       expect(f.family).toMatch(/^[A-Za-z0-9]+( [A-Za-z0-9]+)*$/)
       expect(f.label.length).toBeGreaterThan(0)
-      expect(f.category).toMatch(/^(sans|serif|display|handwriting|mono)$/)
+      expect(f.category).toMatch(/^(sans|serif|display|handwriting|mono|arabic)$/)
       // weights: comma-separated 3-digit numbers 100–900
       expect(f.weights).toMatch(/^(?:[1-9]00)(?:,[1-9]00)*$/)
     }
@@ -32,6 +32,7 @@ describe('font catalog (v0.17 Wave 2)', () => {
     expect(by.display).toBeGreaterThanOrEqual(80)
     expect(by.handwriting).toBeGreaterThanOrEqual(40)
     expect(by.mono).toBeGreaterThanOrEqual(15)
+    expect(by.arabic).toBeGreaterThanOrEqual(14)
   })
 
   it('tracks the preloaded set accurately (every name is a catalog family)', () => {

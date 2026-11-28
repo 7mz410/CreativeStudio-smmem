@@ -16,7 +16,7 @@ export interface FontOption {
   family: string
   label: string
   weights: string
-  category: 'sans' | 'serif' | 'display' | 'handwriting' | 'mono'
+  category: 'sans' | 'serif' | 'display' | 'handwriting' | 'mono' | 'arabic'
 }
 
 export const FONTS: FontOption[] = [
@@ -165,7 +165,6 @@ export const FONTS: FontOption[] = [
   { family: 'Podkova', label: 'Podkova', weights: '400,600,700,800', category: 'serif' },
   { family: 'Rozha One', label: 'Rozha One', weights: '400', category: 'serif' },
   { family: 'Shrikhand', label: 'Shrikhand', weights: '400', category: 'serif' },
-  { family: 'Amiri', label: 'Amiri', weights: '400,700', category: 'serif' },
   { family: 'Lilita One', label: 'Lilita One', weights: '400', category: 'serif' },
   { family: 'Convergence', label: 'Convergence', weights: '400', category: 'serif' },
   { family: 'Bentham', label: 'Bentham', weights: '400', category: 'serif' },
@@ -402,6 +401,21 @@ export const FONTS: FontOption[] = [
   { family: 'Chivo Mono', label: 'Chivo Mono', weights: '400,700', category: 'mono' },
   { family: 'Noto Sans Mono', label: 'Noto Sans Mono', weights: '400,700', category: 'mono' },
   { family: 'Geist Mono', label: 'Geist Mono', weights: '400,500,600,700', category: 'mono' },
+  // ── Arabic (on-demand; Google Fonts, only weights that exist) ──
+  { family: 'Cairo', label: 'Cairo', weights: '400,600,700,800,900', category: 'arabic' },
+  { family: 'Tajawal', label: 'Tajawal', weights: '400,500,700,800,900', category: 'arabic' },
+  { family: 'Almarai', label: 'Almarai', weights: '300,400,700,800', category: 'arabic' },
+  { family: 'IBM Plex Sans Arabic', label: 'IBM Plex Sans Arabic', weights: '400,500,600,700', category: 'arabic' },
+  { family: 'Readex Pro', label: 'Readex Pro', weights: '300,400,500,600,700', category: 'arabic' },
+  { family: 'Changa', label: 'Changa', weights: '400,500,600,700,800', category: 'arabic' },
+  { family: 'El Messiri', label: 'El Messiri', weights: '400,500,600,700', category: 'arabic' },
+  { family: 'Reem Kufi', label: 'Reem Kufi', weights: '400,500,600,700', category: 'arabic' },
+  { family: 'Lalezar', label: 'Lalezar', weights: '400', category: 'arabic' },
+  { family: 'Amiri', label: 'Amiri', weights: '400,700', category: 'arabic' },
+  { family: 'Noto Naskh Arabic', label: 'Noto Naskh Arabic', weights: '400,500,600,700', category: 'arabic' },
+  { family: 'Noto Kufi Arabic', label: 'Noto Kufi Arabic', weights: '400,500,600,700,800,900', category: 'arabic' },
+  { family: 'Aref Ruqaa', label: 'Aref Ruqaa', weights: '400,700', category: 'arabic' },
+  { family: 'Marhey', label: 'Marhey', weights: '400,500,600,700', category: 'arabic' },
 ];
 
 /**
