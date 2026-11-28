@@ -35,6 +35,7 @@ import { createImageElement, uid } from '@/lib/types'
 import { normalizeForAnalysis, normalizeSrcForAnalysis } from '@/lib/magic-layers/normalize'
 import { reconstructDesign, toPage, type MagicLayersReconstruction } from '@/lib/magic-layers/reconstruct'
 import { REVIEW_CONFIDENCE_THRESHOLD, type MagicLayerAnalysis, type MagicRegion } from '@/lib/magic-layers/types'
+import { t } from "@/lib/i18n";
 
 type Stage = 'upload' | 'analyzing' | 'review' | 'rebuilding'
 
@@ -113,7 +114,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       setImageUrl(dataUrl)
       await runAnalysis(dataUrl)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not read that image.')
+      setError(e instanceof Error ? e.message : t("magic-layers-dialog.could_not_read_that_image"))
       setStage('upload')
     }
   }
@@ -142,13 +143,13 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       })
       const data = (await res.json()) as MagicLayerAnalysis & { error?: string; code?: string }
       if (!res.ok || !Array.isArray(data.regions)) {
-        throw new Error(data.error ?? 'Analysis failed.')
+        throw new Error(data.error ?? t("magic-layers-dialog.analysis_failed"))
       }
       setAnalysis(data)
       setDiscarded(new Set(data.regions.filter((r) => r.confidence < 0.35).map((r) => r.id)))
       setStage('review')
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Analysis failed.')
+      setError(e instanceof Error ? e.message : t("magic-layers-dialog.analysis_failed"))
       setStage('upload')
     }
   }
@@ -161,12 +162,12 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
       const rec = await reconstructDesign(analysis, imageUrl, width, height, [...discarded])
       applyReconstruction(rec)
       toast({
-        title: 'Magic Layers created',
+        title: t("magic-layers-dialog.magic_layers_created"),
         description: `${rec.elements.length} editable layers extracted — each element can be selected, moved and restyled.`,
       })
       close(false)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Reconstruction failed.')
+      setError(e instanceof Error ? e.message : t("magic-layers-dialog.reconstruction_failed"))
       setStage('review')
     }
   }
@@ -204,7 +205,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
         name: 'Original image (flat)',
       }),
     ])
-    toast({ title: 'Image placed flat', description: 'The original image was placed as a single layer.' })
+    toast({ title: t("magic-layers-dialog.image_placed_flat"), description: t("magic-layers-dialog.the_original_image_was_placed") })
     close(false)
   }
 
@@ -244,7 +245,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             </div>
             <p className="mt-1 text-amber-200/70">
               Automatic layer extraction needs a vision AI provider configured on the server. You can still place the
-              image as a single flat layer.
+              {t("magic-layers-dialog.image_as_a_single_flat")}
             </p>
           </div>
         )}
@@ -270,7 +271,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center">
                 <Upload size={22} className="text-white" />
               </div>
-              <div className="text-sm font-semibold">Upload a flat design</div>
+              <div className="text-sm font-semibold">{t("magic-layers-dialog.upload_a_flat_design")}</div>
               <div className="text-xs text-white/50">PNG, JPG or WebP — drop it here or click to browse</div>
             </button>
             <input
@@ -295,9 +296,9 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                   <MousePointer2 size={16} className="text-[#c39bff]" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold">Analyze the selected image</div>
+                  <div className="text-sm font-semibold">{t("magic-layers-dialog.analyze_the_selected_image")}</div>
                   <div className="text-xs text-white/50 truncate">
-                    Uses the image currently selected on your canvas
+                    {t("magic-layers-dialog.uses_the_image_currently_selected")}
                   </div>
                 </div>
               </button>
@@ -308,8 +309,8 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 <Sparkles size={12} className="text-[#02C0CC]" /> How it works
               </div>
               <p>
-                A vision model detects text, photos, shapes and the background, then Canvix rebuilds each region as a
-                <strong className="text-white/80"> native editable element</strong>. Exact fonts can&apos;t be recovered —
+                {t("magic-layers-dialog.a_vision_model_detects_text")}
+                <strong className="text-white/80"> {t("magic-layers-dialog.native_editable_element")}</strong>. Exact fonts can&apos;t be recovered —
                 the closest family from the Canvix library is used. Uncertain regions are flagged so you can review them.
               </p>
             </div>
@@ -321,11 +322,11 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
           <div className="py-10 flex flex-col items-center gap-4">
             {imageUrl && (
                
-              <img src={imageUrl} alt="Design being analyzed" className="max-h-44 rounded-xl border border-white/10 object-contain" />
+              <img src={imageUrl} alt={t("magic-layers-dialog.design_being_analyzed")} className="max-h-44 rounded-xl border border-white/10 object-contain" />
             )}
             <Loader2 size={28} className="animate-spin text-[#02C0CC]" />
-            <div className="text-sm font-semibold">Detecting layers…</div>
-            <div className="text-xs text-white/50">Reading text, photos, shapes and the background.</div>
+            <div className="text-sm font-semibold">{t("magic-layers-dialog.detecting_layers")}</div>
+            <div className="text-xs text-white/50">{t("magic-layers-dialog.reading_text_photos_shapes_and")}</div>
           </div>
         )}
 
@@ -343,7 +344,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               {/* preview with region outlines */}
               <div className="relative rounded-xl overflow-hidden border border-white/10 bg-[#0F1015]">
                 { }
-                <img src={imageUrl} alt="Analyzed design" className="w-full block" />
+                <img src={imageUrl} alt={t("magic-layers-dialog.analyzed_design")} className="w-full block" />
                 {analysis.regions.map((r) => {
                   const isDiscarded = discarded.has(r.id)
                   const low = r.confidence < REVIEW_CONFIDENCE_THRESHOLD
@@ -410,9 +411,9 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: 'replace', label: 'Replace page', hint: 'Rebuilds the current page' },
-                  { id: 'append', label: 'New page', hint: 'Adds a page after this one' },
-                  { id: 'overlay', label: 'Add to page', hint: 'Layers on top of existing elements' },
+                  { id: 'replace', label: t("magic-layers-dialog.replace_page"), hint: t("magic-layers-dialog.rebuilds_the_current_page") },
+                  { id: 'append', label: t("magic-layers-dialog.new_page"), hint: t("magic-layers-dialog.adds_a_page_after_this") },
+                  { id: 'overlay', label: t("magic-layers-dialog.add_to_page"), hint: t("magic-layers-dialog.layers_on_top_of_existing") },
                 ] as const
               ).map((m) => (
                 <button
@@ -435,7 +436,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
         {stage === 'rebuilding' && (
           <div className="py-10 flex flex-col items-center gap-4">
             <Loader2 size={28} className="animate-spin text-[#7630D7]" />
-            <div className="text-sm font-semibold">Building editable layers…</div>
+            <div className="text-sm font-semibold">{t("magic-layers-dialog.building_editable_layers")}</div>
           </div>
         )}
 
@@ -475,10 +476,10 @@ function RegionRow({ region, discarded, onToggle }: { region: MagicRegion; disca
     region.type === 'text'
       ? (region.text ?? '').replace(/\n/g, ' ').slice(0, 44)
       : region.type === 'photo'
-        ? region.subject || 'Photo region'
+        ? region.subject || t("magic-layers-dialog.photo_region")
         : region.type === 'shape'
           ? `${region.shape ?? 'rect'} shape`
-          : 'Decoration'
+          : t("magic-layers-dialog.decoration")
 
   return (
     <button

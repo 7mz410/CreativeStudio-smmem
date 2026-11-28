@@ -11,6 +11,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { Input } from '@/components/ui/input'
+import { t } from "@/lib/i18n";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).slice(0, 2)
@@ -33,7 +34,7 @@ export function PresenceAvatars() {
       {offlineRestored && (
         <span
           className="hidden lg:flex items-center gap-1 text-[11px] font-semibold text-sky-300/90"
-          title="Unsaved local changes were recovered — they merge automatically on save"
+          title={t("presence-avatars.unsaved_local_changes_were_recovered")}
         >
           <CloudUpload size={12} /> Recovered
         </span>
@@ -50,7 +51,7 @@ export function PresenceAvatars() {
           </span>
         )
       ) : status === 'connecting' ? (
-        <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-amber-300/90" title="Reconnecting…">
+        <span className="hidden xl:flex items-center gap-1 text-[11px] font-semibold text-amber-300/90" title={t("presence-avatars.reconnecting")}>
           <Loader2 size={12} className="animate-spin" /> Syncing
         </span>
       ) : (
@@ -86,13 +87,13 @@ export function PresenceAvatars() {
           </button>
         </PopoverTrigger>
         <PopoverContent align="end" className="w-64 rounded-2xl bg-[#16181D] border-white/10 text-white p-3">
-          <div className="text-xs font-semibold text-white/60 mb-2">In this design</div>
+          <div className="text-xs font-semibold text-white/60 mb-2">{t("presence-avatars.in_this_design")}</div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2.5 rounded-lg bg-white/[0.06] p-2">
               <AvatarChip name={initials(me.name)} color={me.color} title={me.name} size={30} />
               <div className="min-w-0 flex-1">
                 <div className="text-[13px] font-semibold truncate">{me.name} (you)</div>
-                <div className="text-[11px] text-white/45">Editing</div>
+                <div className="text-[11px] text-white/45">{t("presence-avatars.editing")}</div>
               </div>
             </div>
             {collaborators.map((c) => (
@@ -101,14 +102,14 @@ export function PresenceAvatars() {
                 <div className="min-w-0 flex-1">
                   <div className="text-[13px] font-semibold truncate">{c.name}</div>
                   <div className="text-[11px] text-white/45">
-                    {c.cursor ? `Page ${c.cursor.page + 1}${c.cursor.selection?.length ? ' · selecting' : ''}` : 'Viewing'}
+                    {c.cursor ? `Page ${c.cursor.page + 1}${c.cursor.selection?.length ? ' · selecting' : ''}` : t("presence-avatars.viewing")}
                   </div>
                 </div>
               </div>
             ))}
             {collaborators.length === 0 && (
               <div className="text-[12px] text-white/40 px-2 pb-1">
-                Share the design link to edit together in real time.
+                {t("presence-avatars.share_the_design_link_to")}
               </div>
             )}
           </div>
@@ -130,9 +131,9 @@ function NameEditor({ current }: { current: string }) {
         onChange={(e) => setName(e.target.value)}
         onBlur={() => setDisplayName(name)}
         onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-        placeholder="Your display name"
+        placeholder={t("presence-avatars.your_display_name")}
         className="h-8 text-[12px] bg-white/[0.06] border-white/10 text-white placeholder:text-white/30"
-        aria-label="Your display name"
+        aria-label={t("presence-avatars.your_display_name")}
       />
     </div>
   )

@@ -34,6 +34,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 function sanitizeFilename(name: string): string {
   return (name || 'canvix-design').trim().toLowerCase().replace(/[^a-z0-9-_ ]/g, '').replace(/\s+/g, '-') || 'canvix-design'
@@ -49,19 +50,19 @@ function triggerDownload(url: string, filename: string) {
 }
 
 const SCALES = [
-  { id: 1, label: '1×', hint: 'Standard' },
+  { id: 1, label: '1×', hint: t("export-dialog.standard") },
   { id: 2, label: '2×', hint: 'High-res' },
-  { id: 3, label: '3×', hint: 'Max quality' },
+  { id: 3, label: '3×', hint: t("export-dialog.max_quality") },
 ]
 
 const FORMATS = [
   { id: 'png', label: 'PNG', hint: 'Lossless · transparency', icon: FileImage },
-  { id: 'jpg', label: 'JPG', hint: 'Smaller file', icon: FileImage },
+  { id: 'jpg', label: 'JPG', hint: t("export-dialog.smaller_file"), icon: FileImage },
   { id: 'webp', label: 'WebP', hint: 'Modern · smallest file', icon: FileImage },
   { id: 'pdf', label: 'PDF', hint: 'Vector text · all pages', icon: FileType2 },
   { id: 'pptx', label: 'PPTX', hint: 'PowerPoint · editable slides', icon: Presentation },
   { id: 'svg', label: 'SVG', hint: 'Vector · editable', icon: FileCode2 },
-  { id: 'mp4', label: 'Video', hint: 'MP4 / WebM · animated', icon: Film },
+  { id: 'mp4', label: t("profile-panel.video"), hint: 'MP4 / WebM · animated', icon: Film },
   { id: 'gif', label: 'GIF', hint: 'Animated · loops', icon: ImagePlay },
 ] as const
 
@@ -69,15 +70,15 @@ const FORMATS = [
  *  frame rates, and dithering (the roadmap acceptance: "size cap +
  *  dithering options"). */
 const GIF_SIZES = [
-  { id: 480, label: 'Small', hint: '480 px' },
-  { id: 720, label: 'Medium', hint: '720 px' },
-  { id: 1080, label: 'Large', hint: '1080 px' },
+  { id: 480, label: t("export-dialog.small"), hint: '480 px' },
+  { id: 720, label: t("export-dialog.medium"), hint: '720 px' },
+  { id: 1080, label: t("export-dialog.large"), hint: '1080 px' },
 ] as const
 
 const GIF_FPSES = [
-  { id: 10, label: '10 fps', hint: 'Smallest file' },
-  { id: 15, label: '15 fps', hint: 'Balanced' },
-  { id: 20, label: '20 fps', hint: 'Smooth' },
+  { id: 10, label: '10 fps', hint: t("export-dialog.smallest_file") },
+  { id: 15, label: '15 fps', hint: t("export-dialog.balanced") },
+  { id: 20, label: '20 fps', hint: t("export-dialog.smooth") },
 ] as const
 
 type FormatId = (typeof FORMATS)[number]['id']
@@ -280,7 +281,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         }
         toast({
           title: `SVG downloaded (${svgs.length} file${svgs.length > 1 ? 's' : ''})`,
-          description: 'Text keeps font-family references — viewers fall back to installed fonts.',
+          description: t("export-dialog.text_keeps_font_family_references"),
         })
         onOpenChange(false)
         return
@@ -310,7 +311,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         downloadPdf(result, `${base}.pdf`)
         toast({
           title: `PDF downloaded (${result.pages} page${result.pages > 1 ? 's' : ''})`,
-          description: 'Vector text — selectable & searchable, fonts embedded when available.',
+          description: t("export-dialog.vector_text_selectable_searchable_fonts"),
         })
         onOpenChange(false)
         return
@@ -344,7 +345,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
       onOpenChange(false)
     } catch (err) {
       console.error('Export failed', err)
-      toast({ title: 'Export failed', variant: 'destructive' })
+      toast({ title: t("export-dialog.export_failed"), variant: 'destructive' })
     } finally {
       setBusy(false)
     }
@@ -361,12 +362,12 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <DialogTitle className="flex items-center gap-2">
             <FileImage size={18} className="text-[#7D2AE8]" /> Download your design
           </DialogTitle>
-          <DialogDescription>No watermarks. Files are generated locally in your browser.</DialogDescription>
+          <DialogDescription>{t("export-dialog.no_watermarks_files_are_generated")}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-5 py-2">
           <div>
-            <h4 className="text-xs font-semibold text-muted-foreground mb-2">File type</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground mb-2">{t("export-dialog.file_type")}</h4>
             <div className="grid grid-cols-3 gap-1.5">
               {FORMATS.filter((f) => f.id !== 'webp' || webpSupported === true).map((f) => {
                 const Ico = f.icon
@@ -390,7 +391,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold text-muted-foreground mb-2">Quality</h4>
+            <h4 className="text-xs font-semibold text-muted-foreground mb-2">{t("export-dialog.quality")}</h4>
             {format === 'svg' ? (
               <p className="text-[11px] text-muted-foreground py-3">
                 Vector export — resolution-independent, opens in browsers & vector editors.
@@ -398,7 +399,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             ) : format === 'pdf' ? (
               <p className="text-[11px] text-muted-foreground py-3">
                 Vector text with embedded fonts — selectable & searchable, print-ready.
-                The detail level sets the resolution of photos, stickers and other raster content.
+                {t("export-dialog.the_detail_level_sets_the")}
               </p>
             ) : format === 'pptx' ? (
               <p className="text-[11px] text-muted-foreground py-3">
@@ -409,12 +410,12 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               <div className="text-[11px] text-muted-foreground space-y-3 py-1">
                 <p>
                   Renders <strong>{gifDuration.toFixed(1)}s</strong> from {gifPages ? gifPages.length : 0} page{gifPages && gifPages.length > 1 ? 's' : ''} — {gifFrames} frames,{' '}
-                  <strong>looping forever</strong>.
+                  <strong>{t("export-dialog.looping_forever")}</strong>.
                 </p>
                 {pagesHaveAutoplayVideo(pages) ? (
-                  <p>Autoplay videos export with their moving content frame-accurately — non-autoplay videos keep their poster.</p>
+                  <p>{t("export-dialog.autoplay_videos_export_with_their")}</p>
                 ) : null}
-                <p>GIFs are <strong>silent</strong> — the format has no audio track. Capped at 25 MB and 1 800 frames; the export stops with advice if it would exceed either.</p>
+                <p>{t("export-dialog.gifs_are")} <strong>{t("export-dialog.silent")}</strong> — the format has no audio track. Capped at 25 MB and 1 800 frames; the export stops with advice if it would exceed either.</p>
                 <div>
                   <div className="grid grid-cols-3 gap-2">
                     {GIF_SIZES.map((sz) => (
@@ -452,8 +453,8 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 </div>
                 <label className="flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
                   <span>
-                    Dithering
-                    <span className="block font-normal">Smoother gradients, slightly larger file</span>
+                    {t("export-dialog.dithering")}
+                    <span className="block font-normal">{t("export-dialog.smoother_gradients_slightly_larger_file")}</span>
                   </span>
                   <input type="checkbox" checked={gifDither} onChange={(e) => setGifDither(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
                 </label>
@@ -468,13 +469,13 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                           onChange={() => setGifRangeMode(m)}
                           className="accent-[#00C4CC]"
                         />
-                        {m === 'all' ? 'All pages' : m === 'current' ? 'Current page' : 'Range'}
+                        {m === 'all' ? t("export-dialog.all_pages") : m === 'current' ? t("export-dialog.current_page") : t("export-dialog.range")}
                       </label>
                     ))}
                   </div>
                   {gifRangeMode === 'range' && (
                     <div className="flex items-center gap-2 pl-6">
-                      <span>Pages</span>
+                      <span>{t("export-dialog.pages")}</span>
                       <input
                         type="number"
                         min={1}
@@ -482,9 +483,9 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                         value={gifFrom}
                         onChange={(e) => setGifFrom(Math.max(1, Math.round(Number(e.target.value) || 1)))}
                         className="w-16 rounded-lg border border-black/15 px-2 py-1 text-sm"
-                        aria-label="First page"
+                        aria-label={t("export-dialog.first_page")}
                       />
-                      <span>to</span>
+                      <span>{t("export-dialog.to")}</span>
                       <input
                         type="number"
                         min={1}
@@ -492,7 +493,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                         value={gifTo}
                         onChange={(e) => setGifTo(Math.max(1, Math.round(Number(e.target.value) || 1)))}
                         className="w-16 rounded-lg border border-black/15 px-2 py-1 text-sm"
-                        aria-label="Last page"
+                        aria-label={t("export-dialog.last_page")}
                       />
                       <span className="text-muted-foreground">of {pages.length}</span>
                     </div>
@@ -507,25 +508,25 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 </p>
                 <p>
                   {engine === null ? (
-                    <>Choosing the export engine…</>
+                    <>{t("export-dialog.choosing_the_export_engine")}</>
                   ) : engine.engine === 'webcodecs' ? (
-                    <>Engine: <strong>WebCodecs → WebM (VP9)</strong> — frame-exact timeline, explicit bitrate, rendered locally (no upload)</>
+                    <>{t("export-dialog.engine")} <strong>WebCodecs → WebM (VP9)</strong> — frame-exact timeline, explicit bitrate, rendered locally (no upload)</>
                   ) : engine.engine === 'mediarecorder' && videoFormat ? (
                     <>
                       Engine: <strong>MediaRecorder → {videoFormat.label}</strong>
                       {engine.reason.includes('page audio') ? (
-                        <> — renders the page audio</>
+                        <> {t("export-dialog.renders_the_page_audio")}</>
                       ) : videoFormat.extension === 'webm' ? (
                         <> — this browser can’t encode MP4, so Canvix produces WebM (plays everywhere)</>
                       ) : null}
                       {' '}· rendered locally (no upload)
                     </>
                   ) : (
-                    <span className="text-red-500">This browser cannot export video — try Chrome or Edge.</span>
+                    <span className="text-red-500">{t("export-dialog.this_browser_cannot_export_video")}</span>
                   )}
                 </p>
                 {pagesHaveAutoplayVideo(pages) ? (
-                  <p>Autoplay videos export with their moving content frame-accurately — non-autoplay videos keep their poster.</p>
+                  <p>{t("export-dialog.autoplay_videos_export_with_their")}</p>
                 ) : null}
               </div>
             ) : (
@@ -555,7 +556,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           {pages.length > 1 && format !== 'mp4' && format !== 'gif' && (
             <label className="flex items-center justify-between rounded-xl border border-black/10 px-4 py-3 cursor-pointer">
               <span className="text-sm font-medium">
-                {format === 'pdf' || format === 'pptx' ? 'Include all pages' : 'Download all pages'}
+                {format === 'pdf' || format === 'pptx' ? t("export-dialog.include_all_pages") : t("export-dialog.download_all_pages")}
                 <span className="block text-[11px] text-muted-foreground font-normal">{format === 'pdf' || format === 'pptx' ? `${pages.length} pages in one ${format.toUpperCase()} file` : `${pages.length} files, one per page`}</span>
               </span>
               <input type="checkbox" checked={allPages} onChange={(e) => setAllPages(e.target.checked)} className="accent-[#00C4CC] h-4 w-4" />
@@ -572,7 +573,7 @@ export function ExportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>
-            Cancel
+            {t("profile-panel.cancel")}
           </Button>
           <Button className="btn-brand-gradient gap-2 px-6" onClick={run} disabled={busy || (format === 'gif' && gifError !== null)}>
             {busy ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}

@@ -30,6 +30,7 @@ import { MASK_SHAPES, MASK_SHAPE_LABELS, isMaskShape, maskPolygon } from '@/lib/
 import { useLoadedImage } from './canvas/use-loaded-image'
 import { ToolbarPopover, SliderRow, IconTile } from './toolbar/popover-kit'
 import { BgRemoverPopover, MagicEraserPopover, EnhanceButton, UpscaleButton, BrushEraserDialog, AltTextPopover, AutoAdjustButton } from './ImageAI'
+import { t } from "@/lib/i18n";
 
 const ALIGN_ICONS = {
   left: AlignLeft,
@@ -90,7 +91,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
         'flex items-center gap-0.5 min-w-0 overflow-x-auto cv-scroll-dark',
         isTopbar ? 'h-14 items-center px-1' : 'h-14 items-center px-2 bg-[#16181D] border-t border-white/[0.09]'
       )}
-      aria-label="Selected element common controls"
+      aria-label={t("properties-bar.selected_element_common_controls")}
       style={{ scrollbarWidth: 'none' }}
     >
       {/* ── multi-select ─────────────────────────────────────── */}
@@ -118,7 +119,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <FontDropdown value={text.fontFamily} onChange={(f) => update(ids, { fontFamily: f })} />
           {/* size stepper */}
           <div className="flex items-center shrink-0">
-            <TBtn onClick={() => update(ids, { fontSize: Math.max(6, text.fontSize - 2) })} title="Decrease font size" ariaLabel="Decrease font size" className="!rounded-r-none">
+            <TBtn onClick={() => update(ids, { fontSize: Math.max(6, text.fontSize - 2) })} title={t("properties-bar.decrease_font_size")} ariaLabel="Decrease font size" className="!rounded-r-none">
               <Minus size={14} />
             </TBtn>
             <input
@@ -129,9 +130,9 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               onChange={(e) => { const v = Number(e.target.value); if (v >= 6 && v <= 400) updateLive(ids, { fontSize: v }) }}
               onBlur={() => update(ids, { fontSize: text.fontSize })}
               className="h-8 w-10 bg-white/[0.06] border-y border-white/10 text-white text-[12px] text-center outline-none focus:border-[#7630D7] [color-scheme:dark]"
-              aria-label="Font size"
+              aria-label={t("properties-bar.font_size")}
             />
-            <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title="Increase font size" ariaLabel="Increase font size" className="!rounded-l-none">
+            <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title={t("properties-bar.increase_font_size")} ariaLabel="Increase font size" className="!rounded-l-none">
               <Plus size={14} />
             </TBtn>
           </div>
@@ -141,7 +142,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             gradient={text.fillGradient ?? null}
             onChange={(c, committed) => committed ? update(ids, { fill: c, fillGradient: null }) : updateLive(ids, { fill: c, fillGradient: null })}
             onGradient={(g, committed) => { const patch = g ? { fillGradient: g, fill: g.from } : { fillGradient: null }; if (committed) update(ids, patch); else updateLive(ids, patch) }}
-            title="Text colour"
+            title={t("properties-bar.text_colour")}
           />
 
           {/* v0.15 (R1): while the element carries rich spans, per-range
@@ -152,36 +153,36 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               className="cv-tbtn"
               style={{ width: 'auto', padding: '0 10px', fontSize: 11, gap: 6 }}
               onClick={() => update(ids, { spans: null })}
-              title="Rich text active — clear per-range styling back to the base style"
-              aria-label="Clear rich text styling"
+              title={t("properties-bar.rich_text_active_clear_per")}
+              aria-label={t("properties-bar.clear_rich_text_styling")}
               data-testid="clear-rich-text"
             >
               Rich text · Clear
             </button>
           ) : (
             <>
-              <TBtn onClick={() => update(ids, { bold: !text.bold })} dataActive={text.bold} title="Bold" ariaLabel="Bold">
+              <TBtn onClick={() => update(ids, { bold: !text.bold })} dataActive={text.bold} title={t("canvas-stage.bold")} ariaLabel="Bold">
                 <Bold size={14} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { italic: !text.italic })} dataActive={text.italic} title="Italic" ariaLabel="Italic">
+              <TBtn onClick={() => update(ids, { italic: !text.italic })} dataActive={text.italic} title={t("canvas-stage.italic")} ariaLabel="Italic">
                 <Italic size={14} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { underline: !text.underline })} dataActive={text.underline} title="Underline" ariaLabel="Underline">
+              <TBtn onClick={() => update(ids, { underline: !text.underline })} dataActive={text.underline} title={t("canvas-stage.underline")} ariaLabel="Underline">
                 <Underline size={14} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { strike: !text.strike })} dataActive={text.strike} title="Strikethrough" ariaLabel="Strikethrough">
+              <TBtn onClick={() => update(ids, { strike: !text.strike })} dataActive={text.strike} title={t("canvas-stage.strikethrough")} ariaLabel="Strikethrough">
                 <Strikethrough size={14} />
               </TBtn>
             </>
           )}
-          <TBtn onClick={() => update(ids, { uppercase: !text.uppercase })} dataActive={text.uppercase} title="Uppercase" ariaLabel="Uppercase">
+          <TBtn onClick={() => update(ids, { uppercase: !text.uppercase })} dataActive={text.uppercase} title={t("properties-bar.uppercase")} ariaLabel="Uppercase">
             <CaseUpper size={14} />
           </TBtn>
 
           {/* alignment */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Toggle text alignment" title="Text alignment">
+              <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.toggle_text_alignment")} title={t("properties-bar.text_alignment")}>
                 {(() => { const I = ALIGN_ICONS[text.align] ?? AlignLeft; return <I size={14} /> })()}
               </button>
             )}
@@ -205,7 +206,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           {/* spacing */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Advanced settings" title="Letter & line spacing">
+              <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.advanced_settings")} title={t("properties-bar.letter_line_spacing")}>
                 <LetterText size={14} />
               </button>
             )}
@@ -218,26 +219,26 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <ToolbarPopover
             width={228}
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open || !!text.listStyle || !!text.autoFit} aria-label="List and fit options" title="List & auto-fit">
+              <button className="cv-tbtn" data-active={open || !!text.listStyle || !!text.autoFit} aria-label={t("properties-bar.list_and_fit_options")} title={t("properties-bar.list_auto_fit")}>
                 <List size={14} />
               </button>
             )}
           >
-            <div className="text-[12px] font-bold text-white/90 mb-1.5">List style</div>
+            <div className="text-[12px] font-bold text-white/90 mb-1.5">{t("properties-bar.list_style")}</div>
             <div className="flex gap-1 mb-2.5">
-              <TBtn onClick={() => update(ids, { listStyle: 'none' })} dataActive={!text.listStyle || text.listStyle === 'none'} title="No list" ariaLabel="No list">
+              <TBtn onClick={() => update(ids, { listStyle: 'none' })} dataActive={!text.listStyle || text.listStyle === 'none'} title={t("properties-bar.no_list")} ariaLabel="No list">
                 <List size={13} className="opacity-40 line-through" />
               </TBtn>
-              <TBtn onClick={() => update(ids, { listStyle: 'bullet' })} dataActive={text.listStyle === 'bullet'} title="Bulleted list" ariaLabel="Bulleted list" data-testid="list-bullet">
+              <TBtn onClick={() => update(ids, { listStyle: 'bullet' })} dataActive={text.listStyle === 'bullet'} title={t("properties-bar.bulleted_list")} ariaLabel="Bulleted list" data-testid="list-bullet">
                 <List size={13} />
               </TBtn>
-              <TBtn onClick={() => update(ids, { listStyle: 'number' })} dataActive={text.listStyle === 'number'} title="Numbered list" ariaLabel="Numbered list" data-testid="list-number">
+              <TBtn onClick={() => update(ids, { listStyle: 'number' })} dataActive={text.listStyle === 'number'} title={t("properties-bar.numbered_list")} ariaLabel="Numbered list" data-testid="list-number">
                 <ListOrdered size={13} />
               </TBtn>
             </div>
-            <div className="text-[12px] font-bold text-white/90 mb-1.5">Direction</div>
+            <div className="text-[12px] font-bold text-white/90 mb-1.5">{t("animate-panel.direction")}</div>
             <div className="flex gap-1 mb-2.5">
-              <TBtn onClick={() => update(ids, { direction: 'ltr' })} dataActive={text.direction !== 'rtl'} title="Left to right" ariaLabel="Left to right">
+              <TBtn onClick={() => update(ids, { direction: 'ltr' })} dataActive={text.direction !== 'rtl'} title={t("properties-bar.left_to_right")} ariaLabel="Left to right">
                 <span className="text-[11px] font-semibold px-1">LTR</span>
               </TBtn>
               <TBtn onClick={() => update(ids, { direction: 'rtl' })} dataActive={text.direction === 'rtl'} title="Right to left (Arabic, Hebrew…)" ariaLabel="Right to left" data-testid="dir-rtl">
@@ -259,14 +260,14 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <ToolbarPopover
             width={228}
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open || !!text.curve} aria-label="Curve text" title="Curve text">
+              <button className="cv-tbtn" data-active={open || !!text.curve} aria-label={t("properties-bar.curve_text")} title={t("properties-bar.curve_text")}>
                 <Spline size={14} />
               </button>
             )}
           >
             <div className="flex items-center justify-between mb-1.5">
-              <div className="text-[12px] font-bold text-white/90">Curved text</div>
-              <button className="text-[11px] text-white/60 hover:text-white" onClick={() => update(ids, { curve: 0 })}>Reset</button>
+              <div className="text-[12px] font-bold text-white/90">{t("properties-bar.curved_text")}</div>
+              <button className="text-[11px] text-white/60 hover:text-white" onClick={() => update(ids, { curve: 0 })}>{t("properties-bar.reset")}</button>
             </div>
             <SliderRow label="Curve" value={text.curve ?? 0} min={-180} max={180} step={5} onChange={(v) => updateLive(ids, { curve: v })} onCommit={() => update(ids, { curve: text.curve ?? 0 })} format={(v) => `${v}°`} />
             <div className="flex justify-center pt-1.5">
@@ -279,7 +280,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           {/* transparency */}
           <ToolbarPopover
             trigger={(open) => (
-              <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+              <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.transparency")} title={t("properties-bar.transparency")}>
                 <Percent size={14} />
               </button>
             )}
@@ -292,11 +293,11 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
 
           {/* effects */}
           <ToolbarPopover width={264} trigger={(open) => (
-            <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Effects" title="Effects">
-              <Sparkles size={14} /> <span className="text-[12px] hidden lg:inline">Effects</span>
+            <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.effects")} title={t("properties-bar.effects")}>
+              <Sparkles size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.effects")}</span>
             </button>
           )}>
-            <div className="text-[12px] font-bold text-white/90 mb-2">Text effects</div>
+            <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.text_effects")}</div>
             <div className="grid grid-cols-3 gap-1.5">
               {TEXT_EFFECTS.map((fx) => (
                 <button
@@ -308,14 +309,14 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                   )}
                   aria-label={`Effect ${fx.label}`}
                 >
-                  <span className="text-[19px] leading-none text-white" style={{ fontFamily: 'Poppins', ...EFFECT_PREVIEW[fx.id] }}>Ag</span>
+                  <span className="text-[19px] leading-none text-white" style={{ fontFamily: 'Poppins', ...EFFECT_PREVIEW[fx.id] }}>{t("properties-bar.ag")}</span>
                   <span className="text-[9.5px] text-white/65 font-medium">{fx.label}</span>
                 </button>
               ))}
             </div>
             {text.effect === 'background' && (
               <div className="mt-2.5 border-t border-white/[0.08] pt-2.5">
-                <div className="text-[11px] text-white/60 mb-1.5 font-medium">Background block</div>
+                <div className="text-[11px] text-white/60 mb-1.5 font-medium">{t("properties-bar.background_block")}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {['#EFEFEF', '#7630D7', '#00C4CC', '#FF5C8A', '#1F2226', '#FFE066'].map((c) => (
                     <button key={c} className="cv-swatch h-6 w-6" style={{ background: c }} onClick={() => update(ids, { effectBackground: c })} data-selected={text.effectBackground === c} aria-label={`Background ${c}`} />
@@ -337,18 +338,18 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                 gradient={shape.fillGradient ?? null}
                 onChange={(c, committed) => committed ? update(ids, { fill: c, fillGradient: null }) : updateLive(ids, { fill: c, fillGradient: null })}
                 onGradient={(g, committed) => { const patch = g ? { fillGradient: g, fill: g.from } : { fillGradient: null }; if (committed) update(ids, patch); else updateLive(ids, patch) }}
-                title="Fill"
+                title={t("properties-bar.fill")}
               />
               {/* border colour + width */}
               <ToolbarPopover trigger={(open) => (
-                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Border" title="Border">
-                  <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">Border</span>
+                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.border")} title={t("properties-bar.border")}>
+                  <SquareDashed size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.border")}</span>
                 </button>
               )}>
-                <div className="text-[12px] font-bold text-white/90 mb-2">Border</div>
+                <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.border")}</div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[11px] text-white/60">Colour</span>
-                  <ColorMenu value={shape.stroke === 'transparent' ? '#FFFFFF' : shape.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 }) : updateLive(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 })} title="Border colour" />
+                  <span className="text-[11px] text-white/60">{t("color-menu.colour")}</span>
+                  <ColorMenu value={shape.stroke === 'transparent' ? '#FFFFFF' : shape.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 }) : updateLive(ids, { stroke: c, strokeWidth: shape.strokeWidth || 4 })} title={t("properties-bar.border_colour")} />
                 </div>
                 <SliderRow label="Width" value={shape.strokeWidth} min={0} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: shape.strokeWidth })} />
                 {shape.type === 'rect' && <SliderRow label="Corner radius" value={shape.cornerRadius} min={0} max={Math.round(shape.width / 2)} step={1} onChange={(v) => updateLive(ids, { cornerRadius: v })} onCommit={() => update(ids, { cornerRadius: shape.cornerRadius })} />}
@@ -358,17 +359,17 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                 <ToolbarPopover
                   width={228}
                   trigger={(open) => (
-                    <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Shape properties" title="Shape properties">
+                    <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.shape_properties")} title={t("properties-bar.shape_properties")}>
                       {shape.type === 'polygon' ? <Hexagon size={14} /> : <Shapes size={14} />}
-                      <span className="text-[12px] hidden lg:inline">Shape</span>
+                      <span className="text-[12px] hidden lg:inline">{t("properties-bar.shape")}</span>
                     </button>
                   )}
                 >
                   <div className="text-[12px] font-bold text-white/90 mb-1.5">
-                    {shape.type === 'polygon' ? 'Polygon' : 'Star'}
+                    {shape.type === 'polygon' ? t("properties-bar.polygon") : t("properties-bar.star")}
                   </div>
                   <SliderRow
-                    label={shape.type === 'polygon' ? 'Sides' : 'Points'}
+                    label={shape.type === 'polygon' ? t("properties-bar.sides") : t("properties-bar.points")}
                     value={shape.type === 'polygon' ? (shape.sides ?? 6) : (shape.numPoints ?? 5)}
                     min={3}
                     max={shape.type === 'polygon' ? 12 : 16}
@@ -395,20 +396,20 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           )}
           {line && (
             <>
-              <ColorMenu value={line.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c }) : updateLive(ids, { stroke: c })} title="Line colour" />
+              <ColorMenu value={line.stroke} onChange={(c, committed) => committed ? update(ids, { stroke: c }) : updateLive(ids, { stroke: c })} title={t("properties-bar.line_colour")} />
               <ToolbarPopover trigger={(open) => (
-                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Line style" title="Line style">
-                  <Minus size={14} /> <span className="text-[12px] hidden lg:inline">Style</span>
+                <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.line_style")} title={t("properties-bar.line_style")}>
+                  <Minus size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.style")}</span>
                 </button>
               )}>
                 <SliderRow label="Thickness" value={line.strokeWidth} min={1} max={40} step={1} onChange={(v) => updateLive(ids, { strokeWidth: v })} onCommit={() => update(ids, { strokeWidth: line.strokeWidth })} />
                 <label className="flex items-center justify-between text-[12px] text-white/80 mb-2.5 cursor-pointer">
-                  Dashed
+                  {t("properties-bar.dashed")}
                   <input type="checkbox" checked={line.dashed} onChange={(e) => update(ids, { dashed: e.target.checked })} className="accent-[#7630D7]" />
                 </label>
                 <div className="flex gap-1.5">
-                  <TBtn onClick={() => update(ids, { arrowEnd: !line.arrowEnd })} dataActive={line.arrowEnd} title="Arrow end" ariaLabel="Arrow end">→</TBtn>
-                  <TBtn onClick={() => update(ids, { arrowStart: !line.arrowStart })} dataActive={line.arrowStart} title="Arrow start" ariaLabel="Arrow start">←</TBtn>
+                  <TBtn onClick={() => update(ids, { arrowEnd: !line.arrowEnd })} dataActive={line.arrowEnd} title={t("properties-bar.arrow_end")} ariaLabel="Arrow end">→</TBtn>
+                  <TBtn onClick={() => update(ids, { arrowStart: !line.arrowStart })} dataActive={line.arrowStart} title={t("properties-bar.arrow_start")} ariaLabel="Arrow start">←</TBtn>
                 </div>
               </ToolbarPopover>
             </>
@@ -422,7 +423,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
             </span>
           )}
           <ToolbarPopover trigger={(open) => (
-            <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+            <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.transparency")} title={t("properties-bar.transparency")}>
               <Percent size={14} />
             </button>
           )}>
@@ -436,7 +437,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
         </>
       ) : image ? (
         <>
-          <TBtn onClick={() => state.openCrop(image.id)} title="Crop image" ariaLabel="Crop image">
+          <TBtn onClick={() => state.openCrop(image.id)} title={t("context-menu.crop_image")} ariaLabel="Crop image">
             <Crop size={14} />
           </TBtn>
           {/* v0.18 (Wave 3): shape masks */}
@@ -455,7 +456,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <Divider />
           <ImageFilterPopover el={image} ids={ids} />
           <ToolbarPopover trigger={(open) => (
-            <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+            <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.transparency")} title={t("properties-bar.transparency")}>
               <Percent size={14} />
             </button>
           )}>
@@ -506,7 +507,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           </span>
           <EmbedToolbar embed={embed} ids={ids} />
           <ToolbarPopover trigger={(open) => (
-            <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+            <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.transparency")} title={t("properties-bar.transparency")}>
               <Percent size={14} />
             </button>
           )}>
@@ -646,8 +647,8 @@ function MediaToolbar({
     <ToolbarPopover
       width={264}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Media settings" title="Media settings">
-          <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Media</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.media_settings")} title={t("properties-bar.media_settings")}>
+          <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">{t("settings.media")}</span>
         </button>
       )}
     >
@@ -656,14 +657,14 @@ function MediaToolbar({
         onCommit={() => update(ids, { volume })}
         format={(v) => `${v}%`} />
       <div className="flex gap-1.5 mt-1">
-        <TBtn onClick={() => update(ids, { loop: !loop })} dataActive={loop} title="Loop" ariaLabel="Loop">
+        <TBtn onClick={() => update(ids, { loop: !loop })} dataActive={loop} title={t("properties-bar.loop")} ariaLabel="Loop">
           <Repeat size={14} />
         </TBtn>
         <TBtn onClick={() => update(ids, { autoplay: !autoplay })} dataActive={autoplay} title="Play when the page appears (Preview / Present / video export)" ariaLabel="Play on page open">
           <Play size={14} />
         </TBtn>
         {onMuted ? (
-          <TBtn onClick={() => onMuted(!muted)} dataActive={muted} title="Mute" ariaLabel="Mute">
+          <TBtn onClick={() => onMuted(!muted)} dataActive={muted} title={t("properties-bar.mute")} ariaLabel="Mute">
             {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
           </TBtn>
         ) : null}
@@ -695,7 +696,7 @@ function BeatSyncPopover({ el, ids, bpm }: { el: AnyElement; ids: string[]; bpm:
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || strength > 0} aria-label="Beat Sync" title="Beat Sync — pulse this element on the music's beats">
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || strength > 0} aria-label={t("properties-bar.beat_sync")} title={t("properties-bar.beat_sync_pulse_this_element")}>
           <Activity size={14} /> <span className="text-[12px] hidden lg:inline">Beat{strength > 0 ? ` ${strength}%` : ''}</span>
         </button>
       )}
@@ -752,23 +753,23 @@ function TableToolbar({ table, ids }: { table: TableElement; ids: string[] }) {
 
   return (
     <>
-      <TBtn onClick={addRow} title="Add row" ariaLabel="Add row"><Rows3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={removeRow} title="Remove row" ariaLabel="Remove row"><Rows3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={addCol} title="Add column" ariaLabel="Add column"><Columns3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={removeCol} title="Remove column" ariaLabel="Remove column"><Columns3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={addRow} title={t("properties-bar.add_row")} ariaLabel="Add row"><Rows3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={removeRow} title={t("properties-bar.remove_row")} ariaLabel="Remove row"><Rows3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={addCol} title={t("properties-bar.add_column")} ariaLabel="Add column"><Columns3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={removeCol} title={t("properties-bar.remove_column")} ariaLabel="Remove column"><Columns3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
       <ToolbarPopover trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Table style" title="Table style">
-          <Palette size={14} /> <span className="text-[12px] hidden lg:inline">Style</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.table_style")} title={t("properties-bar.table_style")}>
+          <Palette size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.style")}</span>
         </button>
       )}>
-        <div className="text-[12px] font-bold text-white/90 mb-2">Table style</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.table_style")}</div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[11px] text-white/60">Border</span>
-          <ColorMenu value={table.borderColor} onChange={(c, committed) => committed ? update(ids, { borderColor: c }) : updateLive(ids, { borderColor: c })} title="Border colour" />
+          <span className="text-[11px] text-white/60">{t("properties-bar.border")}</span>
+          <ColorMenu value={table.borderColor} onChange={(c, committed) => committed ? update(ids, { borderColor: c }) : updateLive(ids, { borderColor: c })} title={t("properties-bar.border_colour")} />
         </div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[11px] text-white/60">Header</span>
-          <ColorMenu value={table.headerFill} onChange={(c, committed) => committed ? update(ids, { headerFill: c }) : updateLive(ids, { headerFill: c })} title="Header fill" />
+          <span className="text-[11px] text-white/60">{t("properties-bar.header")}</span>
+          <ColorMenu value={table.headerFill} onChange={(c, committed) => committed ? update(ids, { headerFill: c }) : updateLive(ids, { headerFill: c })} title={t("properties-bar.header_fill")} />
         </div>
         <SliderRow label="Border width" value={table.borderWidth} min={0} max={6} step={0.5} onChange={(v) => updateLive(ids, { borderWidth: v })} onCommit={() => update(ids, { borderWidth: table.borderWidth })} />
         <SliderRow label="Text size" value={table.fontSize} min={8} max={40} step={1} onChange={(v) => updateLive(ids, { fontSize: v })} onCommit={() => update(ids, { fontSize: table.fontSize })} />
@@ -796,8 +797,8 @@ function FrameToolbar({ frame, ids }: { frame: FrameElement; ids: string[] }) {
 
   return (
     <>
-      <label className="cv-tbtn gap-1 !px-2.5 cursor-pointer" title="Fill frame with an image" aria-label="Fill frame with an image">
-        <Upload size={14} /> <span className="text-[12px] hidden lg:inline">Fill</span>
+      <label className="cv-tbtn gap-1 !px-2.5 cursor-pointer" title={t("properties-bar.fill_frame_with_an_image")} aria-label={t("properties-bar.fill_frame_with_an_image")}>
+        <Upload size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.fill")}</span>
         <input type="file" accept="image/*" className="hidden" onChange={onFill} />
       </label>
       <ToolbarPopover trigger={(open) => (
@@ -879,8 +880,8 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Position" title="Position, layer ordering & size">
-          <Move size={14} /> <span className="text-[12px] hidden lg:inline">Position</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.position")} title={t("properties-bar.position_layer_ordering_size")}>
+          <Move size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.position")}</span>
         </button>
       )}
     >
@@ -893,7 +894,7 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
       </div>
 
       <div className="border-t border-white/[0.08] pt-2 mb-2.5">
-        <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Align to page</div>
+        <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">{t("properties-bar.align_to_page")}</div>
         <div className="grid grid-cols-3 gap-1">
           <IconTile icon={<AlignVerticalJustifyStart size={15} />} label="Top" onClick={() => store.alignElements(ids, 'top')} />
           <IconTile icon={<AlignVerticalJustifyCenter size={15} />} label="Middle" onClick={() => store.alignElements(ids, 'cy')} />
@@ -906,7 +907,7 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
 
       {count >= 3 && (
         <div className="border-t border-white/[0.08] pt-2 mb-2.5">
-          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Distribute</div>
+          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">{t("properties-bar.distribute")}</div>
           <div className="grid grid-cols-3 gap-1">
             <IconTile icon={<AlignHorizontalDistributeCenter size={15} />} label="Spacing H" onClick={() => store.distributeElements(ids, 'x')} />
             <IconTile icon={<AlignVerticalDistributeCenter size={15} />} label="Spacing V" onClick={() => store.distributeElements(ids, 'y')} />
@@ -916,17 +917,17 @@ function PositionPopover({ ids, count, element }: { ids: string[]; count: number
 
       {count === 1 && el && (
         <div className="border-t border-white/[0.08] pt-2">
-          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">Advanced</div>
+          <div className="text-[10px] font-semibold text-white/45 uppercase tracking-wide mb-1.5">{t("properties-bar.advanced")}</div>
           <div className="grid grid-cols-3 gap-1.5 mb-1.5">
             <NumField label="W" value={W} onCommit={(v) => setSize(ratio ? v * (H / W) : v, ratio ? v * (H / W) : H)} />
             <NumField label="H" value={H} onCommit={(v) => setSize(ratio ? v * (W / H) : W, ratio ? v * (W / H) : v)} />
             <button
               className="flex flex-col items-center justify-center gap-0.5 rounded-lg border border-white/10 text-white/75 hover:bg-white/[0.09] text-[10px] font-medium py-1"
               onClick={() => setRatio(!ratio)}
-              title="Lock aspect ratio"
+              title={t("properties-bar.lock_aspect_ratio")}
             >
               <Lock size={12} className={ratio ? 'text-[#7630D7]' : 'opacity-50'} />
-              Ratio
+              {t("properties-bar.ratio")}
             </button>
           </div>
           <div className="grid grid-cols-3 gap-1.5">
@@ -972,12 +973,12 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
     <ToolbarPopover
       width={244}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || (current !== 'none' && !!current)} aria-label="Image mask" title="Mask shape">
-          <Shapes size={14} /> <span className="text-[12px] hidden lg:inline">Mask</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || (current !== 'none' && !!current)} aria-label={t("properties-bar.image_mask")} title={t("properties-bar.mask_shape")}>
+          <Shapes size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.mask")}</span>
         </button>
       )}
     >
-      <div className="text-[12px] font-bold text-white/90 mb-1.5">Mask shape</div>
+      <div className="text-[12px] font-bold text-white/90 mb-1.5">{t("properties-bar.mask_shape")}</div>
       <div className="grid grid-cols-4 gap-1.5" data-testid="mask-grid">
         {MASK_SHAPES.map((m) => (
           <button
@@ -998,7 +999,7 @@ function MaskPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
       {(current === 'poly' || current === 'polyStar') && (
         <div className="mt-2">
           <SliderRow
-            label={current === 'poly' ? 'Sides' : 'Points'}
+            label={current === 'poly' ? t("properties-bar.sides") : t("properties-bar.points")}
             value={el.maskSides ?? 6}
             min={3}
             max={current === 'poly' ? 12 : 16}
@@ -1035,8 +1036,8 @@ function ImageAdjustPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
     <ToolbarPopover
       width={252}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Adjust image" title="Adjust image">
-          <Sun size={14} /> <span className="text-[12px] hidden lg:inline">Adjust</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.adjust_image")} title={t("properties-bar.adjust_image")}>
+          <Sun size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.adjust")}</span>
         </button>
       )}
     >
@@ -1044,10 +1045,10 @@ function ImageAdjustPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
       <SliderRow label="Contrast" value={el.contrast ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { contrast: v })} onCommit={() => update(ids, { contrast: el.contrast ?? 0 })} />
       <SliderRow label="Saturation" value={el.saturation ?? 0} min={-100} max={100} step={1} onChange={(v) => updateLive(ids, { saturation: v })} onCommit={() => update(ids, { saturation: el.saturation ?? 0 })} />
       <div className="flex gap-1.5 mt-1 border-t border-white/[0.08] pt-2.5">
-        <TBtn onClick={() => update(ids, { flipH: !el.flipH })} dataActive={el.flipH} title="Flip horizontal" ariaLabel="Flip horizontal"><FlipHorizontal size={14} /></TBtn>
-        <TBtn onClick={() => update(ids, { flipV: !el.flipV })} dataActive={el.flipV} title="Flip vertical" ariaLabel="Flip vertical"><FlipVertical size={14} /></TBtn>
-        <TBtn onClick={() => update(ids, { brightness: 0, contrast: 0, saturation: 0 })} title="Reset adjustments" ariaLabel="Reset adjustments"><RotateCcw size={14} /></TBtn>
-        <TBtn onClick={() => useEditorStore.getState().setPanel('uploads')} title="Replace image" ariaLabel="Replace image"><Replace size={14} /></TBtn>
+        <TBtn onClick={() => update(ids, { flipH: !el.flipH })} dataActive={el.flipH} title={t("properties-bar.flip_horizontal")} ariaLabel="Flip horizontal"><FlipHorizontal size={14} /></TBtn>
+        <TBtn onClick={() => update(ids, { flipV: !el.flipV })} dataActive={el.flipV} title={t("properties-bar.flip_vertical")} ariaLabel="Flip vertical"><FlipVertical size={14} /></TBtn>
+        <TBtn onClick={() => update(ids, { brightness: 0, contrast: 0, saturation: 0 })} title={t("properties-bar.reset_adjustments")} ariaLabel="Reset adjustments"><RotateCcw size={14} /></TBtn>
+        <TBtn onClick={() => useEditorStore.getState().setPanel('uploads')} title={t("properties-bar.replace_image")} ariaLabel="Replace image"><Replace size={14} /></TBtn>
       </div>
     </ToolbarPopover>
   )
@@ -1066,8 +1067,8 @@ function ImageFilterPopover({ el, ids }: { el: ImageElement; ids: string[] }) {
     <ToolbarPopover
       width={268}
       trigger={(open) => (
-        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || active !== 'none'} aria-label="Filters" title="Filters">
-          <Wand2 size={14} /> <span className="text-[12px] hidden lg:inline">Filters</span>
+        <button className="cv-tbtn gap-1 !px-2.5" data-active={open || active !== 'none'} aria-label={t("properties-bar.filters")} title={t("properties-bar.filters")}>
+          <Wand2 size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.filters")}</span>
         </button>
       )}
     >
@@ -1285,7 +1286,7 @@ function PluginToolbar({ plugin, ids }: { plugin: PluginElement; ids: string[] }
           )
         })
       ) : (
-        <span className="text-[11px] text-white/40 shrink-0" title="Install the app to edit this element's settings">
+        <span className="text-[11px] text-white/40 shrink-0" title={t("properties-bar.install_the_app_to_edit")}>
           {install ? `"${plugin.kind}" settings` : 'App not installed — settings unavailable'}
         </span>
       )}
@@ -1338,8 +1339,8 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
       <ToolbarPopover
         width={540}
         trigger={(open) => (
-          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Edit chart data" title="Edit chart data">
-            <Table2 size={14} /> <span className="text-[12px] hidden lg:inline">Edit data</span>
+          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.edit_chart_data")} title={t("properties-bar.edit_chart_data")}>
+            <Table2 size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.edit_data")}</span>
           </button>
         )}
       >
@@ -1347,15 +1348,15 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
       </ToolbarPopover>
       <ToolbarPopover
         trigger={(open) => (
-          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label="Chart options" title="Chart options">
-            <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">Options</span>
+          <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.chart_options")} title={t("properties-bar.chart_options")}>
+            <SlidersHorizontal size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.options")}</span>
           </button>
         )}
       >
-        <div className="text-[12px] font-bold text-white/90 mb-2">Chart options</div>
+        <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.chart_options")}</div>
         {chart.kind === 'bar' && (
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] text-white/60 w-16">Bars</span>
+            <span className="text-[11px] text-white/60 w-16">{t("properties-bar.bars")}</span>
             <ChartToggle label="Group" active={chart.barMode !== 'stack'} onClick={() => update(ids, { barMode: 'group' })} />
             <ChartToggle label="Stack" active={chart.barMode === 'stack'} onClick={() => update(ids, { barMode: 'stack' })} />
           </div>
@@ -1374,7 +1375,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         )}
         {chart.kind === 'line' && (
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] text-white/60 w-16">Line</span>
+            <span className="text-[11px] text-white/60 w-16">{t("properties-bar.line")}</span>
             <ChartToggle label="Smooth" active={chart.smooth} onClick={() => update(ids, { smooth: !chart.smooth })} />
           </div>
         )}
@@ -1384,10 +1385,10 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
           <ChartToggle label="Legend" active={chart.showLegend} onClick={() => update(ids, { showLegend: !chart.showLegend })} />
         </div>
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-[11px] text-white/60">Panel</span>
-          <ColorMenu value={chart.fill} onChange={(c, committed) => committed ? update(ids, { fill: c }) : updateLive(ids, { fill: c })} title="Chart background" />
-          <span className="text-[11px] text-white/60 ml-2">Text</span>
-          <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title="Text colour" />
+          <span className="text-[11px] text-white/60">{t("properties-bar.panel")}</span>
+          <ColorMenu value={chart.fill} onChange={(c, committed) => committed ? update(ids, { fill: c }) : updateLive(ids, { fill: c })} title={t("properties-bar.chart_background")} />
+          <span className="text-[11px] text-white/60 ml-2">{t("ai-config.text")}</span>
+          <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title={t("properties-bar.text_colour")} />
         </div>
         <SliderRow
           label="Text size"
@@ -1400,7 +1401,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         />
       </ToolbarPopover>
       <ToolbarPopover trigger={(open) => (
-        <button className="cv-tbtn" data-active={open} aria-label="Transparency" title="Transparency">
+        <button className="cv-tbtn" data-active={open} aria-label={t("properties-bar.transparency")} title={t("properties-bar.transparency")}>
           <Percent size={14} />
         </button>
       )}>
@@ -1519,7 +1520,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
 
   return (
     <div>
-      <div className="text-[12px] font-bold text-white/90 mb-2">Chart data</div>
+      <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.chart_data")}</div>
       {scatter ? (
         <div className="max-h-[320px] overflow-y-auto cv-scroll-dark pr-1">
           {chart.series.map((sr, si) => (
@@ -1528,7 +1529,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                 <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
                 <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-28')} />
                 {chart.series.length > 1 && (
-                  <TBtn onClick={() => removeSeries(si)} title="Remove series" ariaLabel={`Remove series ${si + 1}`} danger className="!h-7 !w-7">
+                  <TBtn onClick={() => removeSeries(si)} title={t("properties-bar.remove_series")} ariaLabel={`Remove series ${si + 1}`} danger className="!h-7 !w-7">
                     <Trash2 size={12} />
                   </TBtn>
                 )}
@@ -1539,7 +1540,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                   <ChartNumInput value={sr.values[pi * 2] ?? 0} onCommit={(n) => setValue(si, pi * 2, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} x`} />
                   <span className="w-4 text-[10px] text-white/35 text-right">y</span>
                   <ChartNumInput value={sr.values[pi * 2 + 1] ?? 0} onCommit={(n) => setValue(si, pi * 2 + 1, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} y`} />
-                  <TBtn onClick={() => removePoint(si, pi)} title="Remove point" ariaLabel={`Remove point ${pi + 1}`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
+                  <TBtn onClick={() => removePoint(si, pi)} title={t("properties-bar.remove_point")} ariaLabel={`Remove point ${pi + 1}`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
                     <Minus size={11} />
                   </TBtn>
                 </div>
@@ -1549,7 +1550,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
               </button>
             </div>
           ))}
-          <p className="text-[10px] text-white/35">Each point is an x, y pair on numeric axes.</p>
+          <p className="text-[10px] text-white/35">{t("properties-bar.each_point_is_an_x")}</p>
         </div>
       ) : (
         <div>
@@ -1564,12 +1565,12 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                     </th>
                   ))}
                   <th className="pl-1 pb-2 w-[52px]">
-                    <TBtn onClick={addLabel} title="Add label" ariaLabel="Add label" disabled={chart.labels.length >= MAX_CHART_LABELS} className="!h-6 !w-6">
+                    <TBtn onClick={addLabel} title={t("properties-bar.add_label")} ariaLabel="Add label" disabled={chart.labels.length >= MAX_CHART_LABELS} className="!h-6 !w-6">
                       <Plus size={11} />
                     </TBtn>
                   </th>
                   <th className="pb-2 w-[36px]">
-                    <TBtn onClick={removeLabel} title="Remove last label" ariaLabel="Remove last label" disabled={chart.labels.length <= 1} className="!h-6 !w-6">
+                    <TBtn onClick={removeLabel} title={t("properties-bar.remove_last_label")} ariaLabel="Remove last label" disabled={chart.labels.length <= 1} className="!h-6 !w-6">
                       <Minus size={11} />
                     </TBtn>
                   </th>
@@ -1583,7 +1584,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
                         <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={`Series ${si + 1} colour`} />
                         <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={`Series ${si + 1} name`} className={cn(CV_INPUT_CLS, 'w-16')} />
                         {chart.series.length > 1 && (
-                          <TBtn onClick={() => removeSeries(si)} title="Remove series" ariaLabel={`Remove series ${si + 1}`} danger className="!h-6 !w-6">
+                          <TBtn onClick={() => removeSeries(si)} title={t("properties-bar.remove_series")} ariaLabel={`Remove series ${si + 1}`} danger className="!h-6 !w-6">
                             <Trash2 size={11} />
                           </TBtn>
                         )}
@@ -1608,7 +1609,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
           + Series
         </button>
         <span className="text-[10px] text-white/35">
-          {scatter ? 'One x,y point per row.' : chart.kind === 'donut' ? 'Donut renders the first series.' : 'Values update the chart live.'}
+          {scatter ? t("properties-bar.one_x_y_point_per") : chart.kind === 'donut' ? t("properties-bar.donut_renders_the_first_series") : t("properties-bar.values_update_the_chart_live")}
         </span>
       </div>
     </div>

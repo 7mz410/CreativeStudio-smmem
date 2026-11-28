@@ -9,6 +9,7 @@ import { useLoadedImage } from './canvas/use-loaded-image'
 import type { ImageElement } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 /** canva-style image crop: drag (or draw) a crop rect over the image, pick an aspect, apply. */
 
@@ -16,8 +17,8 @@ interface Rect { x: number; y: number; w: number; h: number }
 type Handle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'move'
 
 const ASPECTS: { id: string; label: string; ratio: number | null }[] = [
-  { id: 'free', label: 'Free', ratio: null },
-  { id: 'orig', label: 'Original', ratio: 0 }, // resolved per image
+  { id: 'free', label: t("crop-dialog.free"), ratio: null },
+  { id: 'orig', label: t("crop-dialog.original"), ratio: 0 }, // resolved per image
   { id: '1:1', label: '1:1', ratio: 1 },
   { id: '4:3', label: '4:3', ratio: 4 / 3 },
   { id: '3:4', label: '3:4', ratio: 3 / 4 },
@@ -228,9 +229,9 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
         flipV: false,
       })
       onClose()
-      toast({ title: 'Image cropped' })
+      toast({ title: t("crop-dialog.image_cropped") })
     } catch {
-      toast({ title: 'Could not crop this image', description: 'It may be from a site that blocks pixel access.' })
+      toast({ title: t("crop-dialog.could_not_crop_this_image"), description: t("crop-dialog.it_may_be_from_a") })
     }
   }
 
@@ -266,7 +267,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
           {image && (
             <img
               src={element.src}
-              alt="Crop source"
+              alt={t("crop-dialog.crop_source")}
               draggable={false}
               className="absolute inset-0 pointer-events-none"
               style={{ width: fit.w, height: fit.h }}

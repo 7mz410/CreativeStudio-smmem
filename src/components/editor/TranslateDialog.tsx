@@ -8,32 +8,33 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import type { AnyElement, TableElement, TextElement } from '@/lib/types'
+import { t as tx } from "@/lib/i18n";
 
 const LANGUAGES: { name: string; native: string; code: string }[] = [
-  { name: 'Spanish', native: 'Español', code: 'es' },
-  { name: 'French', native: 'Français', code: 'fr' },
-  { name: 'German', native: 'Deutsch', code: 'de' },
-  { name: 'Portuguese', native: 'Português', code: 'pt' },
-  { name: 'Italian', native: 'Italiano', code: 'it' },
-  { name: 'Dutch', native: 'Nederlands', code: 'nl' },
-  { name: 'Polish', native: 'Polski', code: 'pl' },
-  { name: 'Swedish', native: 'Svenska', code: 'sv' },
-  { name: 'Turkish', native: 'Türkçe', code: 'tr' },
-  { name: 'Russian', native: 'Русский', code: 'ru' },
-  { name: 'Ukrainian', native: 'Українська', code: 'uk' },
-  { name: 'Arabic', native: 'العربية', code: 'ar' },
-  { name: 'Hebrew', native: 'עברית', code: 'he' },
-  { name: 'Hindi', native: 'हिन्दी', code: 'hi' },
-  { name: 'Bengali', native: 'বাংলা', code: 'bn' },
-  { name: 'Tamil', native: 'தமிழ்', code: 'ta' },
-  { name: 'Thai', native: 'ไทย', code: 'th' },
-  { name: 'Vietnamese', native: 'Tiếng Việt', code: 'vi' },
-  { name: 'Indonesian', native: 'Bahasa Indonesia', code: 'id' },
+  { name: tx("translate-dialog.spanish"), native: 'Español', code: 'es' },
+  { name: tx("translate-dialog.french"), native: 'Français', code: 'fr' },
+  { name: tx("translate-dialog.german"), native: tx("translate-dialog.deutsch"), code: 'de' },
+  { name: tx("translate-dialog.portuguese"), native: 'Português', code: 'pt' },
+  { name: tx("translate-dialog.italian"), native: tx("translate-dialog.italiano"), code: 'it' },
+  { name: tx("translate-dialog.dutch"), native: tx("translate-dialog.nederlands"), code: 'nl' },
+  { name: tx("translate-dialog.polish"), native: tx("translate-dialog.polski"), code: 'pl' },
+  { name: tx("translate-dialog.swedish"), native: tx("translate-dialog.svenska"), code: 'sv' },
+  { name: tx("translate-dialog.turkish"), native: 'Türkçe', code: 'tr' },
+  { name: tx("translate-dialog.russian"), native: 'Русский', code: 'ru' },
+  { name: tx("translate-dialog.ukrainian"), native: 'Українська', code: 'uk' },
+  { name: tx("translate-dialog.arabic"), native: 'العربية', code: 'ar' },
+  { name: tx("translate-dialog.hebrew"), native: 'עברית', code: 'he' },
+  { name: tx("translate-dialog.hindi"), native: 'हिन्दी', code: 'hi' },
+  { name: tx("translate-dialog.bengali"), native: 'বাংলা', code: 'bn' },
+  { name: tx("translate-dialog.tamil"), native: 'தமிழ்', code: 'ta' },
+  { name: tx("translate-dialog.thai"), native: 'ไทย', code: 'th' },
+  { name: tx("translate-dialog.vietnamese"), native: 'Tiếng Việt', code: 'vi' },
+  { name: tx("translate-dialog.indonesian"), native: tx("translate-dialog.bahasa_indonesia"), code: 'id' },
   { name: 'Chinese (Simplified)', native: '简体中文', code: 'zh' },
   { name: 'Chinese (Traditional)', native: '繁體中文', code: 'zh-TW' },
-  { name: 'Japanese', native: '日本語', code: 'ja' },
-  { name: 'Korean', native: '한국어', code: 'ko' },
-  { name: 'Greek', native: 'Ελληνικά', code: 'el' },
+  { name: tx("translate-dialog.japanese"), native: '日本語', code: 'ja' },
+  { name: tx("translate-dialog.korean"), native: '한국어', code: 'ko' },
+  { name: tx("translate-dialog.greek"), native: 'Ελληνικά', code: 'el' },
 ]
 
 /** Collect every text element in the design (top-level + inside groups). */
@@ -92,7 +93,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
       })
       const data = (await res.json()) as { translations?: string[]; error?: string }
       if (!res.ok || !Array.isArray(data.translations) || data.translations.length !== allTexts.length) {
-        toast({ title: 'Translate failed', description: data.error ?? 'Please try again.', variant: 'destructive' })
+        toast({ title: tx("translate-dialog.translate_failed"), description: data.error ?? tx("resize-dialog.please_try_again"), variant: 'destructive' })
         return
       }
       const translations = data.translations
@@ -123,7 +124,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
       toast({ title: `Translated to ${picked.native}`, description: `${total} text${total === 1 ? '' : 's'} updated. Ctrl+Z to undo.` })
       onOpenChange(false)
     } catch {
-      toast({ title: 'Translate is unavailable right now.', variant: 'destructive' })
+      toast({ title: tx("translate-dialog.translate_is_unavailable_right_now"), variant: 'destructive' })
     } finally {
       setBusy(false)
     }
@@ -139,7 +140,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
           <DialogDescription className="text-white/60">
             {texts.length + cellEntries.length
               ? `Translate all ${texts.length + cellEntries.length} text${texts.length + cellEntries.length === 1 ? '' : 's'} (incl. table cells) across ${pages.length} page${pages.length === 1 ? '' : 's'} with AI. Your layout stays intact.`
-              : 'This design has no text to translate yet.'}
+              : tx("translate-dialog.this_design_has_no_text")}
           </DialogDescription>
         </DialogHeader>
 
@@ -173,7 +174,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
         <div className="flex items-center gap-2 pt-1">
           <span className="text-[11px] text-white/45 flex items-center gap-1.5 min-w-0">
             <Globe size={12} className="shrink-0" />
-            {picked ? `Target: ${picked.native}` : 'Pick a language'}
+            {picked ? `Target: ${picked.native}` : tx("translate-dialog.pick_a_language")}
           </span>
           <Button
             className="btn-cv h-11 rounded-xl ml-auto px-5"
@@ -181,7 +182,7 @@ export function TranslateDialog({ open, onOpenChange }: { open: boolean; onOpenC
             onClick={() => void run()}
           >
             {busy ? <Loader2 size={15} className="mr-1.5 animate-spin" /> : <Languages size={15} className="mr-1.5" />}
-            {busy ? 'Translating…' : 'Translate'}
+            {busy ? 'Translating…' : tx("ai-config.translate")}
           </Button>
         </div>
       </DialogContent>

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/hooks/use-toast'
 import { getImageToolsEngine, setImageToolsEngine, IMAGE_TOOL_ENGINES, type ImageToolsEngine } from '@/lib/image-tools-engine'
+import { t as tx } from "@/lib/i18n";
 
 interface EditResponse {
   dataUrl?: string
@@ -153,8 +154,8 @@ async function runImageAI(
     const byokHint = " Tip: add your own AI key in Profile & AI keys (account menu) — it is used before this instance's providers."
     onDone(
       reason
-        ? `${r.error ?? 'The edit failed.'} — ${reason.slice(0, 220)}.${byokHint}`
-        : `${r.error ?? 'The edit failed. Please try again.'}${byokHint}`,
+        ? `${r.error ?? tx("image-ai.the_edit_failed")} — ${reason.slice(0, 220)}.${byokHint}`
+        : `${r.error ?? tx("image-ai.the_edit_failed_please_try")}${byokHint}`,
     )
     return false
   }
@@ -181,7 +182,7 @@ async function runImageAI(
 function EngineToggle({ engine, onChange }: { engine: ImageToolsEngine; onChange: (e: ImageToolsEngine) => void }) {
   return (
     <div>
-      <div className="flex gap-1 p-0.5 rounded-lg bg-white/[0.06] border border-white/10" role="group" aria-label="Engine — provider or this device">
+      <div className="flex gap-1 p-0.5 rounded-lg bg-white/[0.06] border border-white/10" role="group" aria-label={tx("image-ai.engine_provider_or_this_device")}>
         {IMAGE_TOOL_ENGINES.map((e) => (
           <button
             key={e.id}
@@ -317,7 +318,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
             height: newHeight,
             aiEntId: r.entId,
           })
-          toast({ title: 'Background removed', description: 'Provider cut-out swapped in. Ctrl+Z to undo.' })
+          toast({ title: tx("image-ai.background_removed"), description: tx("image-ai.provider_cut_out_swapped_in") })
           setOpen(false)
         } else if (r.code === 'SOURCE_NOT_EDITABLE') {
           setError(
@@ -329,17 +330,17 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
           )
         } else {
           const reason = providerReason(r.detail)
-          setError(reason ? `${r.error ?? 'The edit failed.'} — ${reason.slice(0, 220)}` : (r.error ?? 'The edit failed. Please try again.'))
+          setError(reason ? `${r.error ?? tx("image-ai.the_edit_failed")} — ${reason.slice(0, 220)}` : (r.error ?? tx("image-ai.the_edit_failed_please_try")))
         }
       } else {
         await runDevice()
-        toast({ title: 'Background removed', description: 'On-device cut-out replaced your image. Ctrl+Z to undo.' })
+        toast({ title: tx("image-ai.background_removed"), description: tx("image-ai.on_device_cut_out_replaced") })
         setOpen(false)
       }
     } catch (e) {
       toast({
-        title: 'Background remover',
-        description: e instanceof Error ? e.message : 'Could not remove the background. Please try again.',
+        title: tx("image-ai.background_remover"),
+        description: e instanceof Error ? e.message : tx("image-ai.could_not_remove_the_background"),
         variant: 'destructive',
       })
     } finally {
@@ -352,13 +353,13 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
     ? phase === 'provider'
       ? 'Removing…'
       : phase === 'model'
-        ? 'Loading model…'
+        ? tx("image-ai.loading_model")
         : 'Removing…'
     : 'BG Remover'
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} disabled={busy} title="BG Remover — remove the image background" aria-label="Remove background">
+        <button className={btnBase} data-active={open} disabled={busy} title="BG Remover — remove the image background" aria-label={tx("image-ai.remove_background")}>
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Eraser size={14} />}
           <span className="text-[12px] hidden lg:inline">{label}</span>
         </button>
@@ -398,7 +399,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
           </div>
         )}
         <Button className="btn-cv w-full h-9 text-[12px]" onClick={() => void run()} disabled={busy}>
-          {busy ? <Loader2 size={13} className="animate-spin" /> : 'Remove background'}
+          {busy ? <Loader2 size={13} className="animate-spin" /> : tx("image-ai.remove_background")}
         </Button>
       </PopoverContent>
     </Popover>
@@ -415,11 +416,11 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
     if (!target.trim()) return
     setBusy(true)
     const ok = await runImageAI(el, { mode: 'erase', eraseTarget: target.trim() }, (msg) =>
-      toast({ title: 'Magic eraser', description: msg, variant: 'destructive' })
+      toast({ title: tx("image-ai.magic_eraser"), description: msg, variant: 'destructive' })
     )
     setBusy(false)
     if (ok) {
-      toast({ title: 'Erased', description: `"${target.trim()}" was removed. Ctrl+Z to undo.` })
+      toast({ title: tx("image-ai.erased"), description: `"${target.trim()}" was removed. Ctrl+Z to undo.` })
       setTarget('')
       setOpen(false)
     }
@@ -428,9 +429,9 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Magic eraser — remove unwanted objects" aria-label="Magic eraser">
+        <button className={btnBase} data-active={open} title={tx("image-ai.magic_eraser_remove_unwanted_objects")} aria-label={tx("image-ai.magic_eraser")}>
           <Sparkles size={14} />
-          <span className="text-[12px] hidden lg:inline">Magic eraser</span>
+          <span className="text-[12px] hidden lg:inline">{tx("image-ai.magic_eraser")}</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
@@ -448,11 +449,11 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
             onKeyDown={(e) => e.key === 'Enter' && !busy && void run()}
             placeholder="What should disappear?"
             className="h-9 bg-white/5 border-white/10 text-white text-[12px]"
-            aria-label="Object to remove"
+            aria-label={tx("image-ai.object_to_remove")}
             maxLength={200}
           />
           <Button className="btn-cv h-9 px-3 shrink-0 text-[12px]" onClick={() => void run()} disabled={busy || !target.trim()}>
-            {busy ? <Loader2 size={13} className="animate-spin" /> : 'Erase'}
+            {busy ? <Loader2 size={13} className="animate-spin" /> : tx("image-ai.erase")}
           </Button>
         </div>
       </PopoverContent>
@@ -478,15 +479,15 @@ export function EnhanceButton({ el }: { el: ImageElement }) {
     setElapsed(0)
     setBusy(true)
     const ok = await runImageAI(el, { mode: 'enhance' }, (msg) =>
-      toast({ title: 'Enhance image', description: msg, variant: 'destructive' })
+      toast({ title: tx("image-ai.enhance_image"), description: msg, variant: 'destructive' })
     )
     setBusy(false)
-    if (ok) toast({ title: 'Image enhanced', description: 'Sharper, cleaner photo swapped in. Ctrl+Z to undo.' })
+    if (ok) toast({ title: tx("image-ai.image_enhanced"), description: tx("image-ai.sharper_cleaner_photo_swapped_in") })
   }
   return (
-    <button className={btnBase} onClick={() => void run()} disabled={busy} title="Enhance image — sharpen & clean up with AI" aria-label="Enhance image" data-testid="enhance-button">
+    <button className={btnBase} onClick={() => void run()} disabled={busy} title="Enhance image — sharpen & clean up with AI" aria-label={tx("image-ai.enhance_image")} data-testid="enhance-button">
       {busy ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
-      <span className="text-[12px] hidden lg:inline">{busy ? `Enhancing… ${elapsed}s` : 'Enhance'}</span>
+      <span className="text-[12px] hidden lg:inline">{busy ? `Enhancing… ${elapsed}s` : tx("image-ai.enhance")}</span>
       {busy && <span className="text-[12px] lg:hidden">{elapsed}s</span>}
     </button>
   )
@@ -555,13 +556,13 @@ export function AutoAdjustButton({ el, ids }: { el: ImageElement; ids: string[] 
       const update = useEditorStore.getState().updateElements
       update(ids, { brightness, contrast, saturation })
       toast({
-        title: 'Auto-adjusted',
+        title: tx("image-ai.auto_adjusted"),
         description: `Brightness ${brightness >= 0 ? '+' : ''}${brightness}, contrast ${contrast >= 0 ? '+' : ''}${contrast}, saturation ${saturation >= 0 ? '+' : ''}${saturation}. Ctrl+Z to undo.`,
       })
     } catch (e) {
       toast({
-        title: 'Auto adjust',
-        description: e instanceof Error ? e.message : 'Could not analyze this image.',
+        title: tx("image-ai.auto_adjust"),
+        description: e instanceof Error ? e.message : tx("image-ai.could_not_analyze_this_image"),
         variant: 'destructive',
       })
     } finally {
@@ -573,12 +574,12 @@ export function AutoAdjustButton({ el, ids }: { el: ImageElement; ids: string[] 
       className={btnBase}
       onClick={() => void run()}
       disabled={busy}
-      title="Auto adjust — instant brightness, contrast & saturation correction"
-      aria-label="Auto adjust image"
+      title={tx("image-ai.auto_adjust_instant_brightness_contrast")}
+      aria-label={tx("image-ai.auto_adjust_image")}
       data-testid="auto-adjust-button"
     >
       {busy ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-      <span className="text-[12px] hidden lg:inline">{busy ? 'Adjusting…' : 'Auto'}</span>
+      <span className="text-[12px] hidden lg:inline">{busy ? 'Adjusting…' : tx("image-ai.auto")}</span>
     </button>
   )
 }
@@ -666,7 +667,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
       const f = factorFor(src.width, src.height, factor)
       if (f === 1) {
         toast({
-          title: 'Upscale',
+          title: tx("image-ai.upscale"),
           description: `This image is already at the size cap (${src.width}×${src.height}px).`,
         })
         return
@@ -707,7 +708,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
             return
           } else {
             const reason = providerReason(r.detail)
-            setError(reason ? `${r.error ?? 'The edit failed.'} — ${reason.slice(0, 220)}` : (r.error ?? 'The edit failed. Please try again.'))
+            setError(reason ? `${r.error ?? tx("image-ai.the_edit_failed")} — ${reason.slice(0, 220)}` : (r.error ?? tx("image-ai.the_edit_failed_please_try")))
             return
           }
         } else {
@@ -739,8 +740,8 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
       setOpen(false)
     } catch (e) {
       toast({
-        title: 'Upscale',
-        description: e instanceof Error ? e.message : 'Could not upscale this image.',
+        title: tx("image-ai.upscale"),
+        description: e instanceof Error ? e.message : tx("image-ai.could_not_upscale_this_image"),
         variant: 'destructive',
       })
     } finally {
@@ -752,9 +753,9 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Upscale — enlarge this image (provider or on-device)" aria-label="Upscale image">
+        <button className={btnBase} data-active={open} title="Upscale — enlarge this image (provider or on-device)" aria-label={tx("image-ai.upscale_image")}>
           <Maximize2 size={14} />
-          <span className="text-[12px] hidden lg:inline">Upscale</span>
+          <span className="text-[12px] hidden lg:inline">{tx("image-ai.upscale")}</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
@@ -844,7 +845,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
         mctx.clearRect(0, 0, w, h)
       } catch (err) {
         /* decode failure → show the reason, not an eternal hint */
-        if (!cancelled) setDecodeError(err instanceof Error ? err.message : 'Could not decode the image.')
+        if (!cancelled) setDecodeError(err instanceof Error ? err.message : tx("image-ai.could_not_decode_the_image"))
       }
     })()
     return () => {
@@ -940,14 +941,14 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
       const dataUrl = srcCanvas.toDataURL('image/png')
       update([el.id], { src: dataUrl })
       toast({
-        title: 'Erased',
-        description: 'The painted region was reconstructed. Ctrl+Z to undo.',
+        title: tx("image-ai.erased"),
+        description: tx("image-ai.the_painted_region_was_reconstructed"),
       })
       setOpen(false)
     } catch (e) {
       toast({
-        title: 'Brush eraser',
-        description: e instanceof Error ? e.message : 'Could not erase. Please try again.',
+        title: tx("image-ai.brush_eraser"),
+        description: e instanceof Error ? e.message : tx("image-ai.could_not_erase_please_try"),
         variant: 'destructive',
       })
     } finally {
@@ -957,9 +958,9 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <button className={btnBase} onClick={() => setOpen(true)} title="Brush eraser — paint over anything to remove it" aria-label="Brush eraser">
+      <button className={btnBase} onClick={() => setOpen(true)} title={tx("image-ai.brush_eraser_paint_over_anything")} aria-label={tx("image-ai.brush_eraser")}>
         <Brush size={14} />
-        <span className="text-[12px] hidden lg:inline">Brush eraser</span>
+        <span className="text-[12px] hidden lg:inline">{tx("image-ai.brush_eraser")}</span>
       </button>
       <DialogContent className="max-w-[720px] rounded-2xl bg-[#14161B] border-white/10 text-white">
         <DialogHeader>
@@ -981,7 +982,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             ref={maskRef}
             className="absolute inset-0 w-full h-full"
             style={{ cursor: 'crosshair' }}
-            aria-label="Erase brush area"
+            aria-label={tx("image-ai.erase_brush_area")}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId)
               painting.current = true
@@ -1019,13 +1020,13 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
                   setTimeout(() => setOpen(true), 60)
                 }}
               >
-                Try again
+                {tx("image-ai.try_again")}
               </button>
             </div>
           )}
         </div>
         <div className="flex items-center gap-3 mt-1">
-          <span className="text-[11px] text-white/55 shrink-0">Brush</span>
+          <span className="text-[11px] text-white/55 shrink-0">{tx("image-ai.brush")}</span>
           <input
             type="range"
             min={8}
@@ -1033,22 +1034,22 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             value={brush}
             onChange={(e) => setBrush(Number(e.target.value))}
             className="flex-1 accent-[#02C0CC]"
-            aria-label="Brush size"
+            aria-label={tx("image-ai.brush_size")}
           />
           <span className="text-[11px] text-white/40 w-8 text-right">{brush}px</span>
           <button
             className="text-[11px] text-white/55 hover:text-white px-2 h-7 rounded-md hover:bg-white/10"
             onClick={clearMask}
           >
-            Clear
+            {tx("image-ai.clear")}
           </button>
         </div>
         <div className="flex justify-end gap-2 mt-1">
           <Button variant="ghost" className="h-9 text-[12px] text-white/70 hover:text-white" onClick={() => setOpen(false)}>
-            Cancel
+            {tx("profile-panel.cancel")}
           </Button>
           <Button className="btn-cv h-9 px-4 text-[12px]" onClick={() => void run()} disabled={busy || !painted}>
-            {busy ? <Loader2 size={13} className="animate-spin" /> : 'Erase painted area'}
+            {busy ? <Loader2 size={13} className="animate-spin" /> : tx("image-ai.erase_painted_area")}
           </Button>
         </div>
       </DialogContent>
@@ -1088,12 +1089,12 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
         body: JSON.stringify({ image }),
       })
       const data = (await res.json()) as { alt?: string; error?: string }
-      if (!res.ok || !data.alt) throw new Error(data.error ?? 'Generation failed')
+      if (!res.ok || !data.alt) throw new Error(data.error ?? tx("image-ai.generation_failed"))
       setValue(data.alt)
     } catch (e) {
       toast({
-        title: 'Alt text',
-        description: e instanceof Error ? e.message : 'Could not generate. Try again.',
+        title: tx("ai-config.alt_text"),
+        description: e instanceof Error ? e.message : tx("image-ai.could_not_generate_try_again"),
         variant: 'destructive',
       })
     } finally {
@@ -1104,17 +1105,17 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
   const save = () => {
     const alt = value.trim().slice(0, 200)
     update([el.id], alt ? { alt } : { alt: undefined })
-    toast({ title: alt ? 'Alt text saved' : 'Alt text cleared', description: 'Used by screen readers — never shown visually.' })
+    toast({ title: alt ? tx("image-ai.alt_text_saved") : tx("image-ai.alt_text_cleared"), description: tx("image-ai.used_by_screen_readers_never") })
     setOpen(false)
   }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Alt text — describe this image for screen readers" aria-label="Alt text">
+        <button className={btnBase} data-active={open} title={tx("image-ai.alt_text_describe_this_image")} aria-label={tx("ai-config.alt_text")}>
           <Accessibility size={14} />
           <span className="text-[12px] hidden lg:inline">Alt</span>
-          {el.alt ? <span className="w-1.5 h-1.5 rounded-full bg-[#02C0CC]" title="Has alt text" /> : null}
+          {el.alt ? <span className="w-1.5 h-1.5 rounded-full bg-[#02C0CC]" title={tx("image-ai.has_alt_text")} /> : null}
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
@@ -1123,14 +1124,14 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
           One sentence describing what is in the image — read aloud by screen readers, required for accessible
-          exports.
+          {tx("image-ai.exports")}
         </p>
         <textarea
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="e.g. A barista pouring latte art in a sunlit café"
           className="w-full h-20 resize-none rounded-lg bg-white/5 border border-white/10 px-2.5 py-2 text-[12px] text-white/85 placeholder:text-white/30 focus:outline-none focus:border-[#02C0CC]"
-          aria-label="Alt text"
+          aria-label={tx("ai-config.alt_text")}
           maxLength={200}
           data-testid="alt-text-input"
         />
@@ -1142,10 +1143,10 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
             disabled={busy}
           >
             {busy ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} className="text-[#02C0CC]" />}
-            Generate
+            {tx("image-ai.generate")}
           </Button>
           <Button className="btn-cv h-9 px-3 ml-auto text-[12px]" onClick={save}>
-            Save
+            {tx("dashboard.save")}
           </Button>
         </div>
       </PopoverContent>

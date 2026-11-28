@@ -11,12 +11,13 @@ import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { useAppStore } from '@/store/app-store'
+import { t } from "@/lib/i18n";
 
 const GROUP_LABELS: Record<ResizePreset['group'], string> = {
   story: 'Story & vertical video',
-  post: 'Social posts',
+  post: t("resize-dialog.social_posts"),
   doc: 'Docs & decks',
-  print: 'Print',
+  print: t("resize-dialog.print"),
 }
 
 /** Canva Magic Resize dialog — re-layout the current design for any channel,
@@ -43,7 +44,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
   const applyInPlace = (w: number, h: number) => {
     resizeDesign(w, h)
-    toast({ title: `Magic-resized to ${w}×${h}`, description: 'Elements re-laid-out to fit the new canvas.' })
+    toast({ title: `Magic-resized to ${w}×${h}`, description: t("resize-dialog.elements_re_laid_out_to") })
     onOpenChange(false)
   }
 
@@ -79,8 +80,8 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
         }
       }
       toast({
-        title: made ? `Created ${made} resized cop${made === 1 ? 'y' : 'ies'}` : 'Could not create copies',
-        description: made ? 'Find them in your recent designs.' : 'Please try again.',
+        title: made ? `Created ${made} resized cop${made === 1 ? 'y' : 'ies'}` : t("resize-dialog.could_not_create_copies"),
+        description: made ? t("resize-dialog.find_them_in_your_recent") : t("resize-dialog.please_try_again"),
       })
       if (made) goDashboard()
       onOpenChange(false)
@@ -98,7 +99,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           </DialogTitle>
           <DialogDescription className="text-white/60">
             Resize this design for every channel. Pick sizes, then copy & resize — your elements are
-            re-laid-out automatically.
+            {t("resize-dialog.re_laid_out_automatically")}
           </DialogDescription>
         </DialogHeader>
 
@@ -146,27 +147,27 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           ))}
 
           <div>
-            <h3 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Custom size</h3>
+            <h3 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">{t("dashboard.custom_size")}</h3>
             <div className="flex items-center gap-2">
               <Input
                 type="number"
-                placeholder="Width"
+                placeholder={t("resize-dialog.width")}
                 value={custom.w}
                 onChange={(e) => setCustom((c) => ({ ...c, w: e.target.value }))}
                 className="bg-white/5 border-white/10 text-white h-10 [color-scheme:dark]"
-                aria-label="Custom width"
+                aria-label={t("resize-dialog.custom_width")}
               />
               <span className="text-white/40">×</span>
               <Input
                 type="number"
-                placeholder="Height"
+                placeholder={t("resize-dialog.height")}
                 value={custom.h}
                 onChange={(e) => setCustom((c) => ({ ...c, h: e.target.value }))}
                 className="bg-white/5 border-white/10 text-white h-10 [color-scheme:dark]"
-                aria-label="Custom height"
+                aria-label={t("resize-dialog.custom_height")}
               />
               <Button className="btn-cv h-10 px-4 shrink-0" onClick={applyCustom}>
-                Resize
+                {t("resize-dialog.resize")}
               </Button>
             </div>
           </div>
@@ -179,7 +180,7 @@ export function ResizeDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             className="h-11 flex-1 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 hover:text-white"
             disabled={selected.length !== 1}
             onClick={() => applyInPlace(selected[0].w, selected[0].h)}
-            title={selected.length === 1 ? `Resize this design to ${selected[0].w}×${selected[0].h}` : 'Check exactly one size to resize in place'}
+            title={selected.length === 1 ? `Resize this design to ${selected[0].w}×${selected[0].h}` : t("resize-dialog.check_exactly_one_size_to")}
           >
             <Square size={15} className="mr-1.5" /> Resize in place
           </Button>

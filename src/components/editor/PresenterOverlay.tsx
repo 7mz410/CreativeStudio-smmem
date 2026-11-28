@@ -7,6 +7,7 @@ import { useEditorStore } from '@/store/editor-store'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { pageSize } from '@/lib/editor-utils'
+import { t as tx } from "@/lib/i18n";
 
 const PreviewStage = dynamic(() => import('./canvas/preview-stage'), { ssr: false })
 
@@ -85,12 +86,12 @@ function PresenterOverlayInner() {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#0B0C10] flex flex-col" role="dialog" aria-label="Presenter view">
+    <div className="fixed inset-0 z-[100] bg-[#0B0C10] flex flex-col" role="dialog" aria-label={tx("presenter-overlay.presenter_view")}>
       {/* top bar */}
       <div className="h-12 flex items-center justify-between px-3 shrink-0 border-b border-white/10">
         <div className="flex items-center gap-2 text-sm font-semibold text-white/90 px-2">
           <NotebookPen size={15} className="text-[#02C0CC]" />
-          Presenter
+          {tx("presenter-overlay.presenter")}
           <span className="text-white/50 font-normal">
             — page {safeIndex + 1} of {pages.length}
           </span>
@@ -99,7 +100,7 @@ function PresenterOverlayInner() {
           <button
             onClick={() => setRunning((r) => !r)}
             className="flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs text-white/70 hover:bg-white/10 hover:text-white transition-colors"
-            title={running ? 'Pause timer' : 'Resume timer'}
+            title={running ? tx("presenter-overlay.pause_timer") : tx("presenter-overlay.resume_timer")}
           >
             <Timer size={14} />
             <span className="tabular-nums">{running ? formatElapsed(elapsed) : formatElapsed(elapsed) + ' ⏸'}</span>
@@ -109,7 +110,7 @@ function PresenterOverlayInner() {
             size="icon"
             className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', notesOpen && 'bg-white/15 text-[#02C0CC]')}
             onClick={() => setNotesOpen((v) => !v)}
-            aria-label="Toggle notes"
+            aria-label={tx("presenter-overlay.toggle_notes")}
             title="Notes (N)"
           >
             <NotebookPen size={17} />
@@ -122,8 +123,8 @@ function PresenterOverlayInner() {
               if (document.fullscreenElement) void document.exitFullscreen()
               else void document.documentElement.requestFullscreen()
             }}
-            aria-label="Fullscreen"
-            title="Fullscreen"
+            aria-label={tx("presenter-overlay.fullscreen")}
+            title={tx("presenter-overlay.fullscreen")}
           >
             <Maximize2 size={17} />
           </Button>
@@ -132,7 +133,7 @@ function PresenterOverlayInner() {
             size="icon"
             className="rounded-full text-white hover:bg-white/15 hover:text-white"
             onClick={() => setOpen(false)}
-            aria-label="Close presenter view"
+            aria-label={tx("presenter-overlay.close_presenter_view")}
           >
             <X size={19} />
           </Button>
@@ -151,7 +152,7 @@ function PresenterOverlayInner() {
                 onClick={prev}
                 disabled={safeIndex === 0}
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
-                aria-label="Previous page"
+                aria-label={tx("presenter-overlay.previous_page")}
               >
                 <ChevronLeft size={22} />
               </button>
@@ -159,7 +160,7 @@ function PresenterOverlayInner() {
                 onClick={next}
                 disabled={safeIndex === pages.length - 1}
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
-                aria-label="Next page"
+                aria-label={tx("presenter-overlay.next_page")}
               >
                 <ChevronRight size={22} />
               </button>
@@ -171,25 +172,25 @@ function PresenterOverlayInner() {
         {notesOpen && (
           <aside className="w-[340px] shrink-0 border-l border-white/10 flex flex-col bg-[#0F1015]">
             <div className="px-4 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-white/50">
-              Speaker notes
+              {tx("ai-config.speaker_notes")}
             </div>
             <textarea
               value={notes}
               onChange={(e) => onNotesChange(e.target.value)}
               readOnly={readOnly}
-              placeholder={readOnly ? 'View-only design — notes are read-only.' : 'Type notes for this page…'}
+              placeholder={readOnly ? 'View-only design — notes are read-only.' : tx("presenter-overlay.type_notes_for_this_page")}
               data-testid="presenter-notes"
               className="flex-1 min-h-0 resize-none bg-transparent px-4 pb-4 text-sm leading-relaxed text-white/85 placeholder:text-white/30 focus:outline-none"
             />
             {nextPage && (
               <div className="p-3 border-t border-white/10">
                 <div className="text-[11px] font-semibold uppercase tracking-wide text-white/45 mb-2">
-                  Next up
+                  {tx("presenter-overlay.next_up")}
                 </div>
                 <button
                   onClick={() => goTo(safeIndex + 1)}
                   className="block w-full rounded-lg overflow-hidden ring-1 ring-white/15 hover:ring-[#02C0CC] transition-all"
-                  aria-label="Jump to next page"
+                  aria-label={tx("presenter-overlay.jump_to_next_page")}
                 >
                   <div
                     className="relative bg-white"

@@ -11,20 +11,21 @@ import { SPEED_PRESETS } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t as tx } from "@/lib/i18n";
 
 const EASINGS: { id: AnimationEasing; label: string }[] = [
-  { id: 'linear', label: 'Linear' },
-  { id: 'easeIn', label: 'Ease in' },
-  { id: 'easeOut', label: 'Ease out' },
+  { id: 'linear', label: tx("animate-panel.linear") },
+  { id: 'easeIn', label: tx("animate-panel.ease_in") },
+  { id: 'easeOut', label: tx("animate-panel.ease_out") },
   { id: 'easeInOut', label: 'Ease in-out' },
-  { id: 'spring', label: 'Spring' },
+  { id: 'spring', label: tx("animate-panel.spring") },
 ]
 
 const DIRECTIONS: { id: AnimationDirection; label: string; icon: typeof ArrowLeft }[] = [
-  { id: 'left', label: 'From left', icon: ArrowLeft },
-  { id: 'right', label: 'From right', icon: ArrowRight },
-  { id: 'up', label: 'From bottom', icon: ArrowUp },
-  { id: 'down', label: 'From top', icon: ArrowDown },
+  { id: 'left', label: tx("animate-panel.from_left"), icon: ArrowLeft },
+  { id: 'right', label: tx("animate-panel.from_right"), icon: ArrowRight },
+  { id: 'up', label: tx("animate-panel.from_bottom"), icon: ArrowUp },
+  { id: 'down', label: tx("animate-panel.from_top"), icon: ArrowDown },
 ]
 
 /**
@@ -97,7 +98,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
           size="icon"
           className="rounded-full text-white/70 hover:bg-white/10 hover:text-white h-7 w-7"
           onClick={onClose}
-          aria-label="Close animate panel"
+          aria-label={tx("animate-panel.close_animate_panel")}
         >
           <X size={14} />
         </Button>
@@ -115,7 +116,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 tab === t ? 'bg-white/[0.12] text-white' : 'text-white/50 hover:text-white/80'
               )}
             >
-              {t === 'page' ? 'Page' : 'Element'}
+              {t === 'page' ? tx("animate-panel.page") : tx("animate-panel.element")}
             </button>
           ))}
         </div>
@@ -130,7 +131,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
               className="w-full rounded-xl bg-gradient-to-r from-[#00C4CC] to-[#7630D7] p-[1px] cursor-pointer group"
               onClick={() => {
                 magicAnimateCurrentPage(speed)
-                toast({ title: 'Magic Animate applied', description: 'Every element got a fitting animation. Preview to see it play.' })
+                toast({ title: tx("animate-panel.magic_animate_applied"), description: tx("animate-panel.every_element_got_a_fitting") })
               }}
             >
               <div className="rounded-[11px] bg-[#16181D] px-3 py-3 flex items-center gap-2.5 group-hover:bg-transparent transition-colors">
@@ -138,8 +139,8 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   <Sparkles size={16} className="text-white" />
                 </div>
                 <div className="text-left">
-                  <div className="text-[13px] font-bold text-white">Magic Animate</div>
-                  <div className="text-[11px] text-white/55">One click — animate everything on this page</div>
+                  <div className="text-[13px] font-bold text-white">{tx("animate-panel.magic_animate")}</div>
+                  <div className="text-[11px] text-white/55">{tx("animate-panel.one_click_animate_everything_on")}</div>
                 </div>
               </div>
             </button>
@@ -147,7 +148,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
             {/* speed */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-semibold text-white/60">Animation speed</span>
+                <span className="text-[11px] font-semibold text-white/60">{tx("animate-panel.animation_speed")}</span>
                 <button
                   className="text-[10px] text-[#02C0CC] font-semibold cursor-pointer"
                   onClick={() => setShowSpeed((v) => !v)}
@@ -175,8 +176,8 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
 
             {/* page transition */}
             <div>
-              <span className="text-[11px] font-semibold text-white/60 block mb-1.5">Page transition</span>
-              <p className="text-[10px] text-white/35 mb-2">Plays when this page appears after another.</p>
+              <span className="text-[11px] font-semibold text-white/60 block mb-1.5">{tx("animate-panel.page_transition")}</span>
+              <p className="text-[10px] text-white/35 mb-2">{tx("animate-panel.plays_when_this_page_appears")}</p>
               <div className="grid grid-cols-2 gap-1.5">
                 {TRANSITION_KINDS.map((t) => (
                   <button
@@ -198,7 +199,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
               {pageTransition && pageTransition.kind !== 'none' && (
                 <div className="mt-2.5">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] font-semibold text-white/50">Duration</span>
+                    <span className="text-[10px] font-semibold text-white/50">{tx("animate-panel.duration")}</span>
                     <span className="text-[10px] text-white/60">{pageTransition.duration.toFixed(1)}s</span>
                   </div>
                   <input
@@ -211,7 +212,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                       setPageTransition({ ...pageTransition, duration: Number(e.target.value) })
                     }
                     className="w-full accent-[#02C0CC]"
-                    aria-label="Transition duration"
+                    aria-label={tx("animate-panel.transition_duration")}
                   />
                   {(pageTransition.kind === 'slide') && (
                     <div className="flex gap-1 mt-2">
@@ -257,7 +258,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 variant="ghost"
                 className="text-white/70 hover:bg-white/10 hover:text-white gap-1.5"
                 onClick={() => clearPageAnimations()}
-                title="Remove all animations from this page"
+                title={tx("animate-panel.remove_all_animations_from_this")}
               >
                 <RotateCcw size={12} /> Clear
               </Button>
@@ -271,9 +272,9 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
             {!selection ? (
               <div className="text-center py-10 px-2">
                 <Zap size={26} className="mx-auto text-white/20 mb-2" />
-                <div className="text-[13px] font-semibold text-white/60">Select an element</div>
+                <div className="text-[13px] font-semibold text-white/60">{tx("animate-panel.select_an_element")}</div>
                 <p className="text-[11px] text-white/40 mt-1">
-                  Pick one or more elements on the canvas, then choose an animation.
+                  {tx("animate-panel.pick_one_or_more_elements")}
                 </p>
               </div>
             ) : (
@@ -306,7 +307,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   <div className="space-y-3 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-semibold text-white/50">Duration</span>
+                        <span className="text-[10px] font-semibold text-white/50">{tx("animate-panel.duration")}</span>
                         <span className="text-[10px] text-white/60">{selectedAnim.duration.toFixed(1)}s</span>
                       </div>
                       <input
@@ -317,12 +318,12 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                         value={selectedAnim.duration}
                         onChange={(e) => patchAnim({ duration: Number(e.target.value) })}
                         className="w-full accent-[#02C0CC]"
-                        aria-label="Animation duration"
+                        aria-label={tx("animate-panel.animation_duration")}
                       />
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-semibold text-white/50">Delay</span>
+                        <span className="text-[10px] font-semibold text-white/50">{tx("animate-panel.delay")}</span>
                         <span className="text-[10px] text-white/60">{selectedAnim.delay.toFixed(1)}s</span>
                       </div>
                       <input
@@ -333,11 +334,11 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                         value={selectedAnim.delay}
                         onChange={(e) => patchAnim({ delay: Number(e.target.value) })}
                         className="w-full accent-[#02C0CC]"
-                        aria-label="Animation delay"
+                        aria-label={tx("animate-panel.animation_delay")}
                       />
                     </div>
                     <div>
-                      <span className="text-[10px] font-semibold text-white/50 block mb-1.5">Easing</span>
+                      <span className="text-[10px] font-semibold text-white/50 block mb-1.5">{tx("animate-panel.easing")}</span>
                       <div className="grid grid-cols-3 gap-1">
                         {EASINGS.map((e) => (
                           <button
@@ -357,7 +358,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     </div>
                     {['pan', 'rise', 'wipe', 'rotate'].includes(selectedAnim.kind) && (
                       <div>
-                        <span className="text-[10px] font-semibold text-white/50 block mb-1.5">Direction</span>
+                        <span className="text-[10px] font-semibold text-white/50 block mb-1.5">{tx("animate-panel.direction")}</span>
                         <div className="flex gap-1">
                           {DIRECTIONS.map((d) => (
                             <button
@@ -401,21 +402,21 @@ function AnimationGlyph({ kind }: { kind: AnimationKind }) {
     case 'none':
       return <div className={cls}><RotateCcw size={12} /></div>
     case 'fade':
-      return <div className={cls}><span className="text-[10px] font-bold">Fa</span></div>
+      return <div className={cls}><span className="text-[10px] font-bold">{tx("animate-panel.fa")}</span></div>
     case 'rise':
       return <div className={cls}><ArrowUp size={12} /></div>
     case 'pan':
       return <div className={cls}><ArrowRight size={12} /></div>
     case 'pop':
-      return <div className={cls}><span className="text-[10px] font-bold">Po</span></div>
+      return <div className={cls}><span className="text-[10px] font-bold">{tx("animate-panel.po")}</span></div>
     case 'wipe':
-      return <div className={cls}><span className="text-[10px] font-bold">Wi</span></div>
+      return <div className={cls}><span className="text-[10px] font-bold">{tx("animate-panel.wi")}</span></div>
     case 'zoom':
-      return <div className={cls}><span className="text-[10px] font-bold">Zo</span></div>
+      return <div className={cls}><span className="text-[10px] font-bold">{tx("animate-panel.zo")}</span></div>
     case 'rotate':
       return <div className={cls}><RotateCcw size={12} className="rotate-[135deg]" /></div>
     case 'breathe':
-      return <div className={cls}><span className="text-[10px] font-bold">Br</span></div>
+      return <div className={cls}><span className="text-[10px] font-bold">{tx("animate-panel.br")}</span></div>
     default:
       return <div className={cls}>?</div>
   }
@@ -438,7 +439,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
           className="min-w-0 flex-1 rounded-md border border-white/10 bg-[#16181D] px-2 py-1.5 text-[11px] text-white/85 outline-none focus:border-[#02C0CC]"
           aria-label={label}
         >
-          <option value="">None</option>
+          <option value="">{tx("animate-panel.none")}</option>
           {SFX_PACK.map((s) => (
             <option key={s.id} value={s.id}>
               {s.label} · {s.seconds}s
@@ -448,7 +449,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
         <button
           onClick={() => value && playSfx(value, 0.8)}
           disabled={!value}
-          title={value ? 'Audition this sound' : 'Pick a sound first'}
+          title={value ? tx("animate-panel.audition_this_sound") : tx("animate-panel.pick_a_sound_first")}
           aria-label={`Audition ${label}`}
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 text-white/60 transition-colors hover:text-white hover:border-white/25 disabled:opacity-40"
         >

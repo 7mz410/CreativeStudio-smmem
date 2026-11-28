@@ -38,6 +38,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { toast } from '@/hooks/use-toast'
 import type { ImageElement, PageData } from '@/lib/types'
 import { ensureDocumentFonts } from '@/lib/fonts/loader'
+import { t as tx } from "@/lib/i18n";
 
 const CanvasStage = dynamic(() => import('./canvas/CanvasStage'), { ssr: false })
 
@@ -48,19 +49,19 @@ const CanvasStage = dynamic(() => import('./canvas/CanvasStage'), { ssr: false }
 const PluginServiceLayer = dynamic(() => import('./apps/PluginServiceLayer').then((m) => m.PluginServiceLayer), { ssr: false })
 
 const PANEL_TITLES: Record<Exclude<PanelId, null>, string> = {
-  templates: 'Templates',
-  elements: 'Elements',
-  text: 'Text',
-  brand: 'Brand',
-  uploads: 'Uploads',
-  photos: 'Photos',
-  videos: 'Videos',
-  audio: 'Audio',
-  tools: 'Tools',
-  projects: 'Projects',
-  apps: 'Apps',
-  background: 'Background',
-  layers: 'Layers',
+  templates: tx("landing.templates"),
+  elements: tx("editor.elements"),
+  text: tx("ai-config.text"),
+  brand: tx("dashboard.brand"),
+  uploads: tx("dashboard.uploads"),
+  photos: tx("editor.photos"),
+  videos: tx("editor.videos"),
+  audio: tx("editor.audio"),
+  tools: tx("editor.tools"),
+  projects: tx("dashboard.projects"),
+  apps: tx("dashboard.apps"),
+  background: tx("editor.background"),
+  layers: tx("dashboard.layers"),
 }
 
 const SHORTCUTS: [string, string][] = [
@@ -297,7 +298,7 @@ export default function Editor() {
       if (mod && e.altKey && (e.code === 'KeyS' || e.key.toLowerCase() === 's')) {
         e.preventDefault()
         state.saveVersion()
-        toast({ title: 'Version saved' })
+        toast({ title: tx("editor.version_saved") })
         return
       }
 
@@ -315,7 +316,7 @@ export default function Editor() {
       if (mod && e.key.toLowerCase() === 's') {
         e.preventDefault()
         void save(true)
-        toast({ title: 'Design saved' })
+        toast({ title: tx("editor.design_saved") })
         return
       }
       if (mod && e.key.toLowerCase() === 'd') {
@@ -556,7 +557,7 @@ export default function Editor() {
             {isMobile && (
               <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.07] shrink-0">
                 <h2 className="font-bold text-sm text-white">{PANEL_TITLES[panel]}</h2>
-                <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/10 hover:text-white" onClick={() => setPanel(null)} aria-label="Close panel">
+                <Button variant="ghost" size="icon" className="rounded-full text-white hover:bg-white/10 hover:text-white" onClick={() => setPanel(null)} aria-label={tx("editor.close_panel")}>
                   <X size={16} />
                 </Button>
               </div>
@@ -568,7 +569,7 @@ export default function Editor() {
         )}
 
         {/* canvas workspace */}
-        <main className="flex-1 relative min-w-0 min-h-0" aria-label="Design canvas">
+        <main className="flex-1 relative min-w-0 min-h-0" aria-label={tx("editor.design_canvas")}>
           <CanvasStage />
           <PageBar />
           <ZoomControls />
@@ -599,7 +600,7 @@ export default function Editor() {
       {/* save indicator (mobile) */}
       {isMobile && saving && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 text-xs bg-[#7630D7] text-white px-3 py-1 rounded-full">
-          Saving…
+          {tx("editor.saving")}
         </div>
       )}
 

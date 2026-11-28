@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { useEditorStore } from '@/store/editor-store'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 /** v0.3.1 — canva-style version history: save labelled snapshots of the design
  *  (stored locally per design), restore or delete them at any time. */
@@ -33,7 +34,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
 
   const save = () => {
     saveVersion(label)
-    toast({ title: 'Version saved', description: label.trim() || undefined })
+    toast({ title: t("editor.version_saved"), description: label.trim() || undefined })
     setLabel('')
   }
 
@@ -58,7 +59,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
             placeholder={`Version ${versions.length + 1} — e.g. "before print"`}
             maxLength={40}
             className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.08] border border-white/10 px-3 text-[13px] placeholder:text-white/35 outline-none focus:border-[#7630D7]"
-            aria-label="Version label"
+            aria-label={t("version-history-dialog.version_label")}
           />
           <Button size="sm" className="btn-cv-white h-9 px-4 rounded-xl font-semibold shrink-0" onClick={save}>
             <Save size={14} /> Save
@@ -87,12 +88,12 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                   {v.auto && (
                     <span
                       className="text-[10px] font-bold text-white/50 bg-white/[0.08] border border-white/15 rounded-full px-1.5 py-px uppercase tracking-wide shrink-0"
-                      title="Saved automatically before a destructive operation"
+                      title={t("version-history-dialog.saved_automatically_before_a_destructive")}
                     >
                       auto
                     </span>
                   )}
-                  {i === 0 && <span className="text-[10px] font-bold text-[#02C0CC] uppercase tracking-wide">latest</span>}
+                  {i === 0 && <span className="text-[10px] font-bold text-[#02C0CC] uppercase tracking-wide">{t("version-history-dialog.latest")}</span>}
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-white/45 mt-0.5">
                   <Layers size={11} /> {v.pages.length} page{v.pages.length > 1 ? 's' : ''}
@@ -108,7 +109,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                 className="h-8 px-3 rounded-lg text-white/85 hover:bg-white/10 hover:text-white text-[12px] font-semibold"
                 onClick={() => {
                   restoreVersion(v.id)
-                  toast({ title: `Restored “${v.label}”`, description: 'Ctrl+Z brings your previous state back.' })
+                  toast({ title: `Restored “${v.label}”`, description: t("version-history-dialog.ctrl_z_brings_your_previous") })
                 }}
               >
                 <RotateCcw size={13} /> Restore
@@ -119,7 +120,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
                 className="h-8 w-8 rounded-lg text-white/50 hover:bg-red-500/20 hover:text-red-400 shrink-0"
                 onClick={() => deleteVersion(v.id)}
                 aria-label={`Delete version ${v.label}`}
-                title="Delete version"
+                title={t("version-history-dialog.delete_version")}
               >
                 <Trash2 size={13} />
               </Button>

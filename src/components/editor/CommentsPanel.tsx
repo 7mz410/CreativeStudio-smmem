@@ -12,6 +12,7 @@ import { getIdentity } from '@/lib/collab/identity'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
+import { t as tx } from "@/lib/i18n";
 
 type Filter = 'open' | 'all' | 'resolved'
 
@@ -64,7 +65,7 @@ export function CommentsPanel() {
           size="icon"
           className="rounded-full text-white/70 hover:bg-white/10 hover:text-white h-7 w-7"
           onClick={() => setCommentsOpen(false)}
-          aria-label="Close comments"
+          aria-label={tx("comments-panel.close_comments")}
         >
           <X size={14} />
         </Button>
@@ -93,10 +94,10 @@ export function CommentsPanel() {
           <div className="text-center py-10 px-4">
             <MessageCircle size={26} className="mx-auto text-white/20 mb-2" />
             <div className="text-[13px] font-semibold text-white/60">
-              {filter === 'open' ? 'No open comments' : filter === 'resolved' ? 'No resolved comments' : 'No comments yet'}
+              {filter === 'open' ? tx("comments-panel.no_open_comments") : filter === 'resolved' ? tx("comments-panel.no_resolved_comments") : tx("comments-panel.no_comments_yet")}
             </div>
             <p className="text-[11px] text-white/40 mt-1">
-              In comments mode, click anywhere on the canvas to drop a pin.
+              {tx("comments-panel.in_comments_mode_click_anywhere")}
             </p>
           </div>
         )}
@@ -161,7 +162,7 @@ function ThreadCard({
       setReplyText('')
       setReplyOpen(false)
     } catch {
-      toast({ title: 'Could not post the reply.' })
+      toast({ title: tx("comment-pins.could_not_post_the_reply") })
     } finally {
       setBusy(false)
     }
@@ -182,7 +183,7 @@ function ThreadCard({
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not update the comment.' })
+      toast({ title: tx("comment-pins.could_not_update_the_comment") })
     }
   }
 
@@ -198,7 +199,7 @@ function ThreadCard({
         window.dispatchEvent(new CustomEvent('canvix:comments-changed'))
       }
     } catch {
-      toast({ title: 'Could not delete the comment.' })
+      toast({ title: tx("comment-pins.could_not_delete_the_comment") })
     }
   }
 
@@ -268,7 +269,7 @@ function ThreadCard({
                 void toggleResolve()
               }}
             >
-              <CheckCircle2 size={10} /> {root.resolved ? 'Reopen' : 'Resolve'}
+              <CheckCircle2 size={10} /> {root.resolved ? tx("comment-pins.reopen") : tx("comment-pins.resolve")}
             </button>
             {root.authorId === meId && (
               <button
@@ -301,7 +302,7 @@ function ThreadCard({
                 disabled={!replyText.trim() || busy}
                 onClick={() => void addReply()}
               >
-                Send
+                {tx("comments-panel.send")}
               </Button>
             </div>
           )}

@@ -7,6 +7,7 @@ import { designShareUrl } from '@/lib/design-url'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 /**
  * v0.11.7 (F6): the Share dialog documents the REAL access model instead of
@@ -33,10 +34,10 @@ export function ShareDialog({ open, onOpenChange }: { open: boolean; onOpenChang
     try {
       await navigator.clipboard.writeText(link)
       setCopied(true)
-      toast({ title: 'Share link copied to clipboard' })
+      toast({ title: t("share-dialog.share_link_copied_to_clipboard") })
       setTimeout(() => setCopied(false), 1800)
     } catch {
-      toast({ title: 'Could not copy — select and copy manually', description: link })
+      toast({ title: t("share-dialog.could_not_copy_select_and"), description: link })
     }
   }
 
@@ -63,7 +64,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
     <>
       <DialogHeader>
         <DialogTitle className="text-lg font-bold flex items-center gap-2">
-          Share “{designName || 'Untitled design'}”
+          Share “{designName || t("dashboard.untitled_design")}”
         </DialogTitle>
         <DialogDescription className="text-white/60">
           Canvix is local-first: the link points back to your Canvix instance.
@@ -77,12 +78,12 @@ function ShareBody({ designName, link, copied, onCopy }: {
             readOnly
             value={link}
             className="flex-1 min-w-0 bg-transparent outline-none text-[13px] text-white/80 truncate"
-            aria-label="Share link"
+            aria-label={t("share-dialog.share_link")}
             onFocus={(e) => e.currentTarget.select()}
           />
           <Button className="btn-cv h-9 px-4 shrink-0 gap-1.5" onClick={onCopy}>
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            {copied ? 'Copied' : 'Copy link'}
+            {copied ? t("profile-panel.copied") : t("share-dialog.copy_link")}
           </Button>
         </div>
 
@@ -103,15 +104,15 @@ function ShareBody({ designName, link, copied, onCopy }: {
             <li className="flex gap-2">
               <span aria-hidden className="text-white/35">•</span>
               <span>
-                <strong className="text-white/75">Ownerless designs</strong> (created while signed out) stay editable by
+                <strong className="text-white/75">{t("share-dialog.ownerless_designs")}</strong> (created while signed out) stay editable by
                 everyone with the link — the pre-accounts behaviour, kept on purpose so existing shares never break.
               </span>
             </li>
             <li className="flex gap-2">
               <span aria-hidden className="text-white/35">•</span>
               <span>
-                <strong className="text-white/75">Owned designs</strong> open read-only for everyone except the owner:
-                an honest view-only banner in the editor, and every save answers 403.
+                <strong className="text-white/75">{t("share-dialog.owned_designs")}</strong> open read-only for everyone except the owner:
+                {t("share-dialog.an_honest_view_only_banner")}
               </span>
             </li>
           </ul>
@@ -120,7 +121,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
               <Eye size={13} className="shrink-0 mt-0.5" />
               <span>
                 You are viewing this design read-only — it belongs to another account. The link still opens it for
-                anyone who has it.
+                {t("share-dialog.anyone_who_has_it")}
               </span>
             </div>
           )}

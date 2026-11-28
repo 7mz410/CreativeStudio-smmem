@@ -7,6 +7,7 @@ import { extractOutlines } from '@/lib/notes-outline'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/hooks/use-toast'
+import { t } from "@/lib/i18n";
 
 /**
  * v0.19 (Wave 4) — AI speaker-notes generation with a review gate.
@@ -26,7 +27,7 @@ export function NotesAIGenerator() {
     const s = useEditorStore.getState()
     const outline = extractOutlines(s.pages)
     if (!outline.length) {
-      toast({ title: 'No pages to write notes about.' })
+      toast({ title: t("notes-aigenerator.no_pages_to_write_notes") })
       return
     }
     setBusy(true)
@@ -37,13 +38,13 @@ export function NotesAIGenerator() {
         body: JSON.stringify({ outline, tone: 'confident' }),
       })
       const data = (await res.json()) as { notes?: { page: number; text: string }[]; error?: string }
-      if (!res.ok || !data.notes?.length) throw new Error(data.error ?? 'Generation failed')
+      if (!res.ok || !data.notes?.length) throw new Error(data.error ?? t("image-ai.generation_failed"))
       setDraft(data.notes)
       setOpen(true)
     } catch (e) {
       toast({
-        title: 'Notes generation',
-        description: e instanceof Error ? e.message : 'Failed. Try again.',
+        title: t("notes-aigenerator.notes_generation"),
+        description: e instanceof Error ? e.message : t("notes-aigenerator.failed_try_again"),
         variant: 'destructive',
       })
     } finally {
@@ -61,7 +62,7 @@ export function NotesAIGenerator() {
         written++
       }
     }
-    toast({ title: `Notes written for ${written} page${written === 1 ? '' : 's'}`, description: 'Edit them any time — they never appear on the canvas or in exports.' })
+    toast({ title: `Notes written for ${written} page${written === 1 ? '' : 's'}`, description: t("notes-aigenerator.edit_them_any_time_they") })
     setOpen(false)
   }
 
@@ -119,10 +120,10 @@ export function NotesAIGenerator() {
           </div>
           <div className="flex justify-end gap-2 mt-1">
             <Button variant="ghost" className="h-9 text-[12px] text-white/70 hover:text-white" onClick={() => setOpen(false)}>
-              Cancel
+              {t("profile-panel.cancel")}
             </Button>
             <Button className="btn-cv h-9 px-4 text-[12px]" onClick={apply}>
-              Apply to pages
+              {t("notes-aigenerator.apply_to_pages")}
             </Button>
           </div>
         </DialogContent>
