@@ -62,7 +62,7 @@ for (const dir of SCAN_DIRS) {
       const hits = new Set();
 
       // 1. JSX text nodes: >text< on one line
-      for (const m of line.matchAll(/>([^<>{}]+)</g)) {
+      for (const m of line.matchAll(/(?<!=)>([^<>{}]+)</g)) {
         const txt = m[1].trim();
         if (txt && !CODE_CHARS.test(txt) && isEnglishText(txt)) hits.add(txt);
       }

@@ -5,6 +5,7 @@ import { Search, ChevronDown, SlidersHorizontal, Star, Upload, Trash2 } from 'lu
 import { FONTS } from '@/lib/editor-utils'
 import { ensureFontLoaded, loadCustomFonts, type CustomFont } from '@/lib/fonts/loader'
 import { cn } from '@/lib/utils'
+import { t } from "@/lib/i18n";
 
 interface FontDropdownProps {
   value: string
@@ -75,7 +76,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
 
   const upload = async (file: File) => {
     const ext = (file.name.split('.').pop() ?? '').toLowerCase()
-    const family = file.name.replace(/\.[^.]+$/, '').slice(0, 60) || 'Custom font'
+    const family = file.name.replace(/\.[^.]+$/, '').slice(0, 60) || t("font-dropdown.custom_font")
     try {
       const res = await fetch(`/api/fonts/custom?family=${encodeURIComponent(family)}&ext=${encodeURIComponent(ext)}`, {
         method: 'POST',
@@ -84,7 +85,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
       })
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string }
-        throw new Error(body.error ?? 'Upload failed')
+        throw new Error(body.error ?? t("font-dropdown.upload_failed"))
       }
       const font = (await res.json()) as CustomFont
       setCustom((c) => [font, ...c.filter((f) => f.id !== font.id)])
@@ -92,7 +93,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
       setOpen(false)
     } catch (err) {
       console.error('font upload failed', err)
-      alert(err instanceof Error ? err.message : 'Font upload failed')
+      alert(err instanceof Error ? err.message : t("font-dropdown.font_upload_failed"))
     }
   }
 
@@ -113,12 +114,12 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
           if (f) void upload(f)
           e.target.value = ''
         }}
-        aria-label="Upload font file"
+        aria-label={t("font-dropdown.upload_font_file")}
       />
       <button
         onClick={toggle}
         className="cv-tbtn gap-1.5 !min-w-[112px] !max-w-[132px] !px-2.5"
-        aria-label="Toggle font selector"
+        aria-label={t("font-dropdown.toggle_font_selector")}
         title={`Font: ${value}`}
       >
         <span className="truncate text-[13px]" style={{ fontFamily: value }}>{value}</span>
@@ -139,7 +140,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                   onChange={(e) => setQuery(e.target.value)}
                   className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
                   placeholder="Search 369 fonts…"
-                  aria-label="Search fonts"
+                  aria-label={t("font-dropdown.search_fonts")}
                 />
                 <SlidersHorizontal size={13} className="text-white/40 shrink-0" />
               </div>
@@ -189,7 +190,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                         onClick={() => void removeCustom(customFont.id)}
                         className="opacity-0 group-hover:opacity-100 text-white/40 hover:text-red-400 shrink-0"
                         aria-label={`Delete font ${f.label}`}
-                        title="Delete uploaded font"
+                        title={t("font-dropdown.delete_uploaded_font")}
                       >
                         <Trash2 size={12} />
                       </button>
@@ -206,7 +207,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
             <button
               onClick={() => fileRef.current?.click()}
               className="w-full flex items-center justify-center gap-1.5 h-10 border-t border-white/[0.07] text-[12px] text-white/60 hover:text-white hover:bg-white/[0.05] transition-colors"
-              aria-label="Upload a custom font"
+              aria-label={t("font-dropdown.upload_a_custom_font")}
             >
               <Upload size={13} /> Upload a font (.ttf .otf .woff .woff2)
             </button>
