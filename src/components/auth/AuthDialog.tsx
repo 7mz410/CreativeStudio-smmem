@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input'
 import { Logo } from '@/components/logo'
 import { cn } from '@/lib/utils'
 import { setDisplayName } from '@/lib/collab/identity'
+import { t } from "@/lib/i18n";
 
 export interface AuthDialogProps {
   open: boolean
@@ -67,7 +68,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
       })
       const data = (await res.json().catch(() => ({}))) as { user?: { username: string }; error?: string }
       if (!res.ok) {
-        setError(typeof data.error === 'string' ? data.error : 'Something went wrong. Please try again.')
+        setError(typeof data.error === 'string' ? data.error : t("auth-dialog.something_went_wrong_please_try"))
         return
       }
       // the collab identity now carries the real name
@@ -89,12 +90,12 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
             <div className="flex items-center gap-2.5">
               <Logo size={24} />
               <DialogTitle className="text-lg font-semibold">
-                {mode === 'login' ? 'Welcome back' : 'Create your free account'}
+                {mode === 'login' ? t("auth-dialog.welcome_back") : t("auth-dialog.create_your_free_account")}
               </DialogTitle>
             </div>
             <DialogDescription className="text-white/50 text-[13px] leading-relaxed text-left">
               {mode === 'login'
-                ? 'Sign in to keep your designs private to your account.'
+                ? t("auth-dialog.sign_in_to_keep_your")
                 : 'Free forever — every feature, every template, no subscriptions. Accounts just keep your work yours.'}
             </DialogDescription>
           </DialogHeader>
@@ -102,7 +103,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
           <form onSubmit={submit} className="mt-5 space-y-3.5">
             <div className="space-y-1.5">
               <label htmlFor="cv-auth-username" className="text-[12px] font-medium text-white/70">
-                Username
+                {t("users.username")}
               </label>
               <Input
                 id="cv-auth-username"
@@ -117,7 +118,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
             </div>
             <div className="space-y-1.5">
               <label htmlFor="cv-auth-password" className="text-[12px] font-medium text-white/70">
-                Password
+                {t("auth-dialog.password")}
               </label>
               <div className="relative">
                 <Input
@@ -126,14 +127,14 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'login' ? 'Your password' : 'At least 8 characters'}
+                  placeholder={mode === 'login' ? t("auth-dialog.your_password") : 'At least 8 characters'}
                   className="h-10 pr-10 bg-white/[0.06] border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#7630D7]/50"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? t("auth-dialog.hide_password") : t("auth-dialog.show_password")}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -147,7 +148,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
             )}
 
             <Button type="submit" disabled={busy || !username.trim() || !password} className="btn-cv w-full h-10 rounded-full font-semibold">
-              {busy ? (mode === 'login' ? 'Signing in…' : 'Creating account…') : mode === 'login' ? 'Sign in' : 'Create account'}
+              {busy ? (mode === 'login' ? t("auth-dialog.signing_in") : t("auth-dialog.creating_account")) : mode === 'login' ? t("auth-dialog.sign_in") : t("auth-dialog.create_account")}
             </Button>
           </form>
 
@@ -161,7 +162,7 @@ function AuthDialogForm({ onOpenChange, onAuthed, initialMode }: Omit<AuthDialog
               }}
               className={cn('font-semibold text-[#00C4CC] hover:text-[#00C4CC]/80 underline-offset-2 hover:underline')}
             >
-              {mode === 'login' ? 'Create one — it’s free' : 'Sign in'}
+              {mode === 'login' ? 'Create one — it’s free' : t("auth-dialog.sign_in")}
             </button>
           </p>
         </div>

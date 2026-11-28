@@ -125,5 +125,17 @@
   "logs.provider_model": "Provider · model",
   "logs.status": "Status",
   "logs.took": "Took",
-  "logs.reason": "Reason"
+  "logs.reason": "Reason",
+  "auth-dialog.something_went_wrong_please_try": "Something went wrong. Please try again.",
+  "auth-dialog.welcome_back": "Welcome back",
+  "auth-dialog.create_your_free_account": "Create your free account",
+  "auth-dialog.sign_in_to_keep_your": "Sign in to keep your designs private to your account.",
+  "auth-dialog.password": "Password",
+  "auth-dialog.your_password": "Your password",
+  "auth-dialog.hide_password": "Hide password",
+  "auth-dialog.show_password": "Show password",
+  "auth-dialog.signing_in": "Signing in…",
+  "auth-dialog.creating_account": "Creating account…",
+  "auth-dialog.sign_in": "Sign in",
+  "auth-dialog.create_account": "Create account"
 }
