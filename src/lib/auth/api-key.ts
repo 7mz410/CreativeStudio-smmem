@@ -98,13 +98,18 @@ export async function authenticateApiKey(
     where: { id: apiKeyIdFor(token) },
     include: { user: true }, // relations are NOT returned by default
   })
+  // i18n-ignore: machine-facing API error for API and MCP clients
   if (!row) return { ok: false, status: 401, code: 'invalid_key', message: 'Unknown or deleted API key' }
+  // i18n-ignore: machine-facing API error for API and MCP clients
   if (row.revokedAt) return { ok: false, status: 401, code: 'revoked_key', message: 'This API key was revoked' }
   if (row.expiresAt && row.expiresAt.getTime() < Date.now()) {
+  // i18n-ignore: machine-facing API error for API and MCP clients
     return { ok: false, status: 401, code: 'expired_key', message: 'This API key has expired' }
   }
+  // i18n-ignore: machine-facing API error for API and MCP clients
   if (!row.user) return { ok: false, status: 401, code: 'invalid_key', message: 'API key owner no longer exists' }
   const scopes = parseScopes(row.scopes)
+  // i18n-ignore: machine-facing API error for API and MCP clients
   if (!scopes) return { ok: false, status: 500, code: 'key_scope_error', message: 'API key has unrecognised scopes' }
   return { ok: true, user: { id: row.user.id, username: row.user.username, keyId: row.id, scopes } }
 }

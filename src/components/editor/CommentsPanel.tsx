@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 type Filter = 'open' | 'all' | 'resolved'
 
@@ -282,7 +283,7 @@ function ThreadCard({
                 <Trash2 size={10} /> Delete
               </button>
             )}
-            <span className="ms-auto text-[9px] text-white/25 shrink-0">Page {pageIndex + 1}</span>
+            <span className="ms-auto text-[9px] text-white/25 shrink-0">{t("comments-panel.page_number", { n: pageIndex + 1 })}</span>
           </div>
 
           {replyOpen && (

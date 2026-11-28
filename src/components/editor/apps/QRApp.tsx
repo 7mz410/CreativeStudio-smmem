@@ -31,7 +31,7 @@ export function QRApp({ onClose }: AppPanelProps) {
       })
       setPreview(dataUrl)
     } catch {
-      toast({ title: 'Could not generate QR code', variant: 'destructive' })
+      toast({ title: t("qrapp.could_not_generate_qr_code"), variant: 'destructive' })
     } finally {
       setBusy(false)
     }
@@ -47,19 +47,19 @@ export function QRApp({ onClose }: AppPanelProps) {
         x, y, width: size, height: size, radius: 12,
       })
     )
-    toast({ title: 'QR code added to canvas' })
+    toast({ title: t("qrapp.qr_code_added_to_canvas") })
   }
 
   return (
     <div>
-      <AppHeader icon={QrCode} title="QR generator" onClose={onClose} />
+      <AppHeader icon={QrCode} title={t("qrapp.qr_generator")} onClose={onClose} />
       <label className="block text-[11px] font-semibold text-white/55 mb-1.5">{t("qrapp.link_or_text")}</label>
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="https://example.com"
         className="w-full h-10 rounded-xl bg-white/[0.05] border border-white/10 px-3 text-[12px] text-white outline-none focus:border-[#7630D7] mb-3"
-        aria-label="QR content"
+        aria-label={t("qrapp.qr_content")}
       />
       <div className="grid grid-cols-2 gap-2 mb-3">
         <div>
@@ -68,7 +68,7 @@ export function QRApp({ onClose }: AppPanelProps) {
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
             className="w-full h-9 rounded-xl bg-white/[0.05] border border-white/10 px-2 text-[12px] text-white outline-none [color-scheme:dark]"
-            aria-label="QR size"
+            aria-label={t("qrapp.qr_size")}
           >
             {[160, 240, 320, 480].map((s) => (
               <option key={s} value={s}>{s} px</option>
@@ -82,17 +82,17 @@ export function QRApp({ onClose }: AppPanelProps) {
             value={dark}
             onChange={(e) => setDark(e.target.value)}
             className="w-full h-9 rounded-xl bg-white/[0.05] border border-white/10 px-1 cursor-pointer"
-            aria-label="QR colour"
+            aria-label={t("qrapp.qr_colour")}
           />
         </div>
       </div>
       <button className="btn-cv w-full h-10 text-[12px] mb-3" onClick={() => void generate()} disabled={busy}>
-        {busy ? 'Generating…' : 'Generate QR code'}
+        {busy ? 'Generating…' : t("qrapp.generate_qr_code")}
       </button>
 
       {preview && (
         <div className="rounded-xl border border-white/12 bg-white p-3 flex flex-col items-center">
-          <img src={preview} alt="QR code preview" className="w-[150px] h-[150px]" />
+          <img src={preview} alt={t("qrapp.qr_code_preview")} className="w-[150px] h-[150px]" />
           <button className="btn-cv h-9 px-4 text-[12px] mt-3 w-full" onClick={addToCanvas}>
             {t("brand-panel.add_to_canvas")}
           </button>

@@ -65,13 +65,11 @@ export function AdminSettings() {
             <div className="max-w-lg">
               <p className="text-sm font-medium">{t("settings.allow_new_sign_ups")}</p>
               <p className="text-xs text-muted-foreground">
-                When off, <code className="rounded bg-muted px-1">POST /api/auth/register</code> answers 503 with a
-                friendly message — before the rate limiter, so a closed instance burns none of a visitor&apos;s attempt
-                budget. Existing accounts sign in as usual.
+                {t("settings.register_off_help", { route: "POST /api/auth/register" })}
               </p>
             </div>
             <Toggle
-              label="Allow new sign-ups"
+              label={t("settings.allow_new_sign_ups")}
               checked={view.settings.signupsOpen}
               disabled={busy}
               onChange={(next) => void save({ ...view.settings, signupsOpen: next })}
@@ -81,12 +79,11 @@ export function AdminSettings() {
             <div className="max-w-lg">
               <p className="text-sm font-medium">{t("settings.anonymous_editing")}</p>
               <p className="text-xs text-muted-foreground">
-                When off, only signed-in accounts can create or save designs. Reading, sharing and exporting existing
-                designs (including the anonymous commons) keeps working — this gates writes, not reads.
+                {t("settings.when_off_only_signed_in_accounts_can_cre")}
               </p>
             </div>
             <Toggle
-              label="Anonymous editing"
+              label={t("settings.anonymous_editing")}
               checked={view.settings.anonymousEditing}
               disabled={busy}
               onChange={(next) => void save({ ...view.settings, anonymousEditing: next })}
@@ -107,15 +104,13 @@ export function AdminSettings() {
           <dd className=" text-end font-medium tabular-nums">
             {instance ? `${fmt(instance.totals.mediaCount)} files · ${fmtBytes(instance.totals.mediaBytes)}` : '—'}
           </dd>
-          <dt className="text-muted-foreground">AI provider</dt>
+          <dt className="text-muted-foreground">{t("settings.ai_provider")}</dt>
           <dd className=" text-end">
             {view.provider.configured ? <Chip tone="good">{view.provider.source}</Chip> : <Chip tone="bad">{t("settings.none")}</Chip>}
           </dd>
         </dl>
         <p className="mt-4 text-xs text-muted-foreground">
-          First administrator: set{' '}
-          <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS=&quot;your-username&quot;</code> and sign in — the
-          Admin link appears on the dashboard. Everything else is operable from these pages.
+          {t("settings.first_admin_help", { env: 'CANVIX_ADMIN_USERS="your-username"' })}
         </p>
       </Card>
 
@@ -123,8 +118,8 @@ export function AdminSettings() {
         <ul className="list-disc space-y-1.5 ps-4 text-xs text-muted-foreground">
           <li>{t("settings.traffic_counters_are_per_day")}</li>
           <li>{t("settings.daily_active_records_store_a")}</li>
-          <li>{t("settings.counters_can_be_switched_off")} <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>; rows older than 90 days are swept automatically.</li>
-          <li>Provider API keys are write-only: stored once, echoed back only as a mask.</li>
+          <li>{t("settings.counters_can_be_switched_off")} <code className="rounded bg-muted px-1">CANVIX_TRAFFIC=0</code>{t("settings.rows_swept")}</li>
+          <li>{t("settings.provider_api_keys_are_write_only_stored_")}</li>
         </ul>
       </Card>
     </>

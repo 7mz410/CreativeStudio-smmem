@@ -253,7 +253,7 @@ function CropDialogInner({ element, onClose }: { element: ImageElement; onClose:
           <Crop size={18} className="text-[#02C0CC]" /> {t("context-menu.crop_image")}
         </DialogTitle>
         <DialogDescription className="text-white/55">
-          Drag the handles, or draw a brand-new area anywhere outside the current one — aspect presets lock the shape.
+          {t("crop-dialog.drag_the_handles_or_draw_a_brand_new_are")}
         </DialogDescription>
       </DialogHeader>
 

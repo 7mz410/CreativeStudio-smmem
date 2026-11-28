@@ -74,12 +74,12 @@ export function NotesAIGenerator() {
         className="flex items-center gap-1 text-[11px] text-[#02C0CC] hover:text-[#4de0e8] px-1.5 h-7 rounded-md hover:bg-[#02C0CC]/10 font-semibold"
         onClick={() => void generate()}
         disabled={busy}
-        title="Generate speaker notes for every page with AI"
-        aria-label="Generate speaker notes with AI"
+        title={t("notes-aigenerator.generate_speaker_notes_for_every_page_wi")}
+        aria-label={t("notes-aigenerator.generate_speaker_notes_with_ai")}
         data-testid="notes-ai-generate"
       >
         {busy ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
-        Generate with AI
+        {t("notes-ai.generate_with_ai")}
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -90,14 +90,14 @@ export function NotesAIGenerator() {
             </DialogTitle>
           </DialogHeader>
           <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
-            AI drafts for {draft.length} page{draft.length === 1 ? '' : 's'}. Edit anything — Apply writes each
-            page&apos;s notes (existing notes are replaced).
+            {t("notes-ai.drafts_for", { count: draft.length, noun: draft.length === 1 ? t("export-dialog.page_one") : t("export-dialog.page_many") })}
+            {t("notes-ai.drafts_for_2")}
           </p>
           <div className="space-y-2.5">
             {draft.map((n, i) => (
               <div key={n.page}>
                 <div className="text-[11px] font-semibold text-white/60 mb-1 flex items-baseline gap-2">
-                  Page {n.page}
+                  {t("notes-ai.page_n", { n: n.page })}
                   <span className="text-white/35 font-normal truncate">
                     {pages[n.page - 1]
                       ? (pages[n.page - 1].elements ?? [])

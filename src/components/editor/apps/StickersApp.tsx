@@ -128,10 +128,10 @@ export function StickersApp({ onClose }: AppPanelProps) {
       )}
 
       {!shown.length && pack !== 'emoji' && (
-        <p className="text-center text-[12px] text-white/40 py-6">No stickers match “{query}”</p>
+        <p className="text-center text-[12px] text-white/40 py-6">{t("stickers-app.no_match", { query })}</p>
       )}
       <p className="mt-3 text-[10px] text-white/30 text-center">
-        {vectorCount} vector stickers · 40 emoji · works offline
+        {t("stickers-app.footer", { count: vectorCount })}
       </p>
     </div>
   )

@@ -163,7 +163,7 @@ export function PluginRuntime({ install, onClose }: { install: PluginInstallView
         {!ready && !failed && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#0F0F13]">
             <Loader2 size={18} className="text-[#02C0CC] animate-spin" />
-            <p className="text-[11px] text-white/45">Starting {install.name} in its sandbox…</p>
+            <p className="text-[11px] text-white/45">{t("plugin-runtime.starting", { name: install.name })}</p>
           </div>
         )}
         {failed && (
@@ -171,7 +171,7 @@ export function PluginRuntime({ install, onClose }: { install: PluginInstallView
             <AlertTriangle size={18} className="text-amber-400" />
             <p className="text-[12px] text-white/70 font-semibold">{t("plugin-runtime.this_app_could_not_start")}</p>
             <p className="text-[11px] text-white/45 leading-relaxed">
-              The plugin&apos;s panel is unavailable — it may have been uninstalled or disabled. Removing the app
+              {t("plugin-runtime.panel_unavailable")}
               {t("plugin-runtime.never_affects_your_design")}
             </p>
           </div>
@@ -191,7 +191,7 @@ export function PluginRuntime({ install, onClose }: { install: PluginInstallView
 
       <p className="mt-2 text-[10px] text-white/30 leading-relaxed flex items-center gap-1.5">
         <ShieldCheck size={11} className="shrink-0" />
-        Sandboxed — this app runs isolated and can only act inside the permissions you granted.
+        {t("plugin-runtime.sandboxed")}
       </p>
     </div>
   )

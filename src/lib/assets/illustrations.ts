@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 // ─────────────────────────────────────────────────────────────
 // Canvix illustration packs (v0.17 Wave 2) — original flat art
 // authored in-house (clean-room: composed from primitives by
@@ -18,12 +19,12 @@ export interface IllustrationDef {
 }
 
 export const ILLUSTRATION_PACKS: { id: IllustrationPack; label: string }[] = [
-  { id: 'business', label: 'Business' },
-  { id: 'people', label: 'People' },
-  { id: 'nature', label: 'Nature' },
-  { id: 'tech', label: 'Tech' },
-  { id: 'abstract', label: 'Abstract' },
-  { id: 'festive', label: 'Festive' },
+  { id: 'business', label: t("photos-panel.business") },
+  { id: 'people', label: t("photos-panel.people") },
+  { id: 'nature', label: t("photos-panel.nature") },
+  { id: 'tech', label: t("illustrations.tech") },
+  { id: 'abstract', label: t("photos-panel.abstract") },
+  { id: 'festive', label: t("illustrations.festive") },
 ]
 
 export const ILLUSTRATIONS: IllustrationDef[] = [

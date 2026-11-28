@@ -37,6 +37,7 @@ import { validateBrief, type DesignBrief } from '@/lib/agent/brief'
 import { heuristicMode, MODE_TOOL_RISK } from '@/lib/agent/router'
 import { contrastBetween } from '@/lib/agent/audit'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 // ── types ────────────────────────────────────────────────────
 
@@ -730,7 +731,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
         },
       ])
     } catch (err) {
-      const msg = err instanceof Error && err.name === 'AbortError' ? 'Stopped — applied work is kept.' : err instanceof Error ? err.message : tx("assistant-app.the_agent_failed")
+      const msg = err instanceof Error && err.name === 'AbortError' ? t("assistant-app.stopped_applied_work_is_kept") : err instanceof Error ? err.message : tx("assistant-app.the_agent_failed")
       setTurns((ts) => [...ts, { role: 'assistant', content: msg, steps: collectedSteps, appliedActions: appliedCount, baseline, mode, intent: turnIntent }])
     } finally {
       setBusy(false)
@@ -781,7 +782,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
 
       {aiLoaded && !aiConfigured && (
         <div data-testid="agent-no-provider" className="mx-3 mt-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[12px] text-amber-200">
-          No AI provider configured yet — add a key in Admin → AI &amp; models (or your profile) to use the agent.
+          {t("assistant-app.no_ai_provider_configured_yet_add_a_key_")}
         </div>
       )}
 
@@ -796,7 +797,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
             </div>
             <p className="text-[13px] font-bold text-white/90">{tx("assistant-app.your_design_agent")}</p>
             <p className="text-[11px] text-white/40 mt-1 max-w-[240px] mx-auto">
-              Describe what to build or change. The agent plans, edits real elements, validates against your brief, and can critique the result visually.
+              {t("assistant-app.describe_what_to_build_or_change_the_age")}
             </p>
             <div className="flex flex-wrap gap-1.5 justify-center mt-4">
               {SUGGESTIONS.map((s) => (
@@ -833,7 +834,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {turn.steps && turn.steps.length > 0 && (
                   <details className="rounded-xl border border-white/8 bg-white/[0.03] overflow-hidden">
                     <summary className="px-3 py-2 text-[11px] font-semibold text-white/60 cursor-pointer flex items-center gap-1.5">
-                      <ListChecks size={12} /> {turn.steps.length} steps · {turn.appliedActions ?? 0} actions{turn.intent ? ` · ${turn.intent}` : ''}
+                      <ListChecks size={12} /> {t("assistant-app.steps_actions", { steps: turn.steps.length, actions: turn.appliedActions ?? 0 })}{turn.intent ? ` · ${turn.intent}` : ''}
                     </summary>
                     <ol className="px-3 pb-2 space-y-1.5">
                       {turn.steps.map((s, j) => (
@@ -909,7 +910,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                   <div className="flex items-center gap-2 text-[10px] text-white/35">
                     <Gauge size={10} />
                     <span>
-                      {turn.usage.turns} turns · {turn.usage.toolCalls} tools · {Math.round(turn.usage.elapsedMs / 1000)}s · {turn.usage.modelCalls} model calls{turn.usage.promptTokens !== undefined ? ` · ${((turn.usage.promptTokens + (turn.usage.completionTokens ?? 0)) / 1000).toFixed(1)}k tokens` : ''}
+                      {t("assistant-app.usage_line", { turns: turn.usage.turns, tools: turn.usage.toolCalls, seconds: Math.round(turn.usage.elapsedMs / 1000), calls: turn.usage.modelCalls })}{turn.usage.promptTokens !== undefined ? ` · ${t("assistant-app.tokens_k", { k: ((turn.usage.promptTokens + (turn.usage.completionTokens ?? 0)) / 1000).toFixed(1) })}` : ''}
                     </span>
                   </div>
                 )}
@@ -944,7 +945,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
               )}
               {liveBrief && ((liveBrief.requiredTexts ?? []).length > 0 || (liveBrief.requiredColors ?? []).length > 0) && (
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-white/50 mb-1">Brief contract (exact)</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-white/50 mb-1">{t("assistant-app.brief_contract_exact")}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {(liveBrief.requiredTexts ?? []).map((t, i) => (
                       <span key={i} className="px-1.5 py-0.5 rounded bg-white/8 text-[10.5px] text-white/80 font-medium">&ldquo;{t.text}&rdquo;</span>
@@ -970,7 +971,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                 {pendingConfirm ? tx("assistant-app.waiting_for_your_approval") : 'Working…'}
                 {liveUsage && (
                   <span className="text-white/30">
-                    · {liveUsage.toolCalls} tools · {Math.round(liveUsage.elapsedMs / 1000)}s
+                    · {t("assistant-app.live_usage", { tools: liveUsage.toolCalls, seconds: Math.round(liveUsage.elapsedMs / 1000) })}
                   </span>
                 )}
                 <button onClick={stop} className="ms-auto flex items-center gap-1 px-2 h-6 rounded-full bg-red-500/15 text-red-300 text-[10.5px] font-semibold hover:bg-red-500/25 transition-colors">
@@ -985,7 +986,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
         {pendingConfirm && (
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5" data-testid="agent-confirm">
             <div className="flex items-center gap-1.5 text-[12px] font-bold text-amber-200 mb-1">
-              <ShieldAlert size={13} /> Approve {pendingConfirm.tool.replace(/_/g, ' ')}?
+              <ShieldAlert size={13} /> {t("assistant-app.approve_tool", { tool: pendingConfirm.tool.replace(/_/g, ' ') })}
             </div>
             <ul className="mb-2 space-y-0.5">
               {pendingConfirm.actions.map((a, i) => (

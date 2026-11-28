@@ -20,10 +20,12 @@ import { useCommentsStore } from '@/lib/comments-store'
 import { markAllCommentsRead } from '@/hooks/use-comments'
 import { ContextToolbar } from './PropertiesBar'
 import { t } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n/react";
 
 /** Canva-2026 editor topbar: 56px cyan→purple gradient, white text, File/Resize/Editing left, Preview/Share right. */
 export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; onShortcuts: () => void }) {
   const goDashboard = useAppStore((s) => s.goDashboard)
+  const { locale, setLocale } = useI18n()
   const name = useEditorStore((s) => s.designName)
   const rename = useEditorStore((s) => s.rename)
   const undo = useEditorStore((s) => s.undo)
@@ -86,7 +88,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button className={item} aria-label={t("dashboard.file_menu")}>
-            File <ChevronDown size={12} className="opacity-70" />
+            {t("top-bar.file_menu_label")} <ChevronDown size={12} className="opacity-70" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-56 bg-[#16181D] border-white/10 text-white">
@@ -123,6 +125,9 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           <DropdownMenuSeparator className="bg-white/10" />
           <DropdownMenuItem className="gap-2" onClick={onShortcuts}>
             {t("top-bar.keyboard_shortcuts")}
+          </DropdownMenuItem>
+          <DropdownMenuItem className="gap-2" onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}>
+            {locale === 'ar' ? t("locale.en") : t("locale.ar")}
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" asChild>
             <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
@@ -199,10 +204,10 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       <div className="ms-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
         {/* v0.5: collaborators + connection status */}
         <PresenceAvatars />
-        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={undo} disabled={!canUndo} aria-label={t("top-bar.undo")} title="Undo (Ctrl+Z)">
+        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={undo} disabled={!canUndo} aria-label={t("top-bar.undo")} title={t("top-bar.undo_ctrl_z")}>
           <Undo2 size={17} />
         </Button>
-        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={redo} disabled={!canRedo} aria-label={t("top-bar.redo")} title="Redo (Ctrl+Shift+Z)">
+        <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={redo} disabled={!canRedo} aria-label={t("top-bar.redo")} title={t("top-bar.redo_ctrl_shift_z")}>
           <Redo2 size={17} />
         </Button>
         <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label={t("top-bar.comments")} title={t("top-bar.comments")}>

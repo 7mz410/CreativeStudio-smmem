@@ -64,10 +64,10 @@ function ShareBody({ designName, link, copied, onCopy }: {
     <>
       <DialogHeader>
         <DialogTitle className="text-lg font-bold flex items-center gap-2">
-          Share “{designName || t("dashboard.untitled_design")}”
+          {t("share-dialog.title", { name: designName || t("dashboard.untitled_design") })}
         </DialogTitle>
         <DialogDescription className="text-white/60">
-          Smmem is local-first: the link points back to your Smmem instance.
+          {t("share-dialog.smmem_is_local_first_the_link_points_bac")}
         </DialogDescription>
       </DialogHeader>
 
@@ -97,15 +97,14 @@ function ShareBody({ designName, link, copied, onCopy }: {
             <li className="flex gap-2">
               <span aria-hidden className="text-white/35">•</span>
               <span>
-                Anyone who can reach this Smmem instance. There is no cloud gatekeeping — reachability is decided by
-                your deployment (LAN, VPN or reverse-proxy auth).
+                {t("share-dialog.anyone_who_can_reach_this_smmem_instance")}
               </span>
             </li>
             <li className="flex gap-2">
               <span aria-hidden className="text-white/35">•</span>
               <span>
-                <strong className="text-white/75">{t("share-dialog.ownerless_designs")}</strong> (created while signed out) stay editable by
-                everyone with the link — the pre-accounts behaviour, kept on purpose so existing shares never break.
+                <strong className="text-white/75">{t("share-dialog.ownerless_designs")}</strong> {t("share-dialog.ownerless_help_1")}
+                {t("share-dialog.ownerless_help_2")}
               </span>
             </li>
             <li className="flex gap-2">
@@ -120,7 +119,7 @@ function ShareBody({ designName, link, copied, onCopy }: {
             <div className="flex items-start gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 p-2.5 text-[11px] text-amber-200/90">
               <Eye size={13} className="shrink-0 mt-0.5" />
               <span>
-                You are viewing this design read-only — it belongs to another account. The link still opens it for
+                {t("share-dialog.read_only_before")}
                 {t("share-dialog.anyone_who_has_it")}
               </span>
             </div>

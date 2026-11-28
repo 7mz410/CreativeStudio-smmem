@@ -20,6 +20,7 @@ import { PdfImageEmbedder } from '@/lib/pdf/image-embed'
 import type { FontLadderIo } from '@/lib/pdf/fonts'
 import { collectTextFaces, createBrowserTextIo, PdfFontRegistry } from '@/lib/pdf/text-ops'
 import { VectorPageRenderer } from '@/lib/pdf/vector-page'
+import { t } from "@/lib/i18n";
 
 export interface PdfExportOptions {
   designWidth: number
@@ -91,7 +92,7 @@ export async function exportDesignToPdf(opts: PdfExportOptions): Promise<PdfExpo
   // 4. catalog + info
   const catalog = pdf.addObject(`<< /Type /Catalog /Pages ${pdf.ref(pagesTree)} >>`)
   const info = pdf.addObject(
-    `<< /Producer (Smmem) /Title ${pdfTextString(opts.title ?? 'Smmem design')} >>`,
+    `<< /Producer (Smmem) /Title ${pdfTextString(opts.title ?? t("pdf-export.smmem_design"))} >>`,
   )
 
   opts.onProgress?.(0.95, 'Writing PDF…')

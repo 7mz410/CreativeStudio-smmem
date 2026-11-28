@@ -46,7 +46,7 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
             <History size={18} className="text-[#02C0CC]" /> {t("top-bar.version_history")}
           </DialogTitle>
           <DialogDescription className="text-white/55">
-            Snapshots are stored in this browser for this design. Restoring keeps your current state on undo (Ctrl+Z).
+            {t("version-history-dialog.snapshots_are_stored_in_this_browser_for")}
           </DialogDescription>
         </DialogHeader>
 
@@ -70,8 +70,8 @@ export function VersionHistoryDialog({ open, onOpenChange }: { open: boolean; on
         <div className="max-h-80 overflow-y-auto cv-scroll-dark -mx-1 px-1">
           {versions.length === 0 && (
             <div className="text-center text-[13px] text-white/40 py-10">
-              No versions yet.<br />
-              Save one before a big change — you can always come back.
+              {t("version-history.no_versions")}<br />
+              {t("version-history.save_one_help")}
             </div>
           )}
           {versions.map((v, i) => (

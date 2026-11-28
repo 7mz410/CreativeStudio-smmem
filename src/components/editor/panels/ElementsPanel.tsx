@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { FRAME_SHAPES, type ChartKind } from '@/lib/types'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 function GraphicIcon({ path }: { path: string }) {
   return (
@@ -301,7 +302,7 @@ export function ElementsPanel() {
           onClick={() => useEditorStore.getState().setPanel('apps')}
           className="w-full mb-5 h-9 rounded-lg border border-[#7630D7]/50 text-[12px] font-semibold text-white/85 hover:bg-[#7630D7]/25 transition-colors"
         >
-          Browse all {VECTOR_STICKER_COUNT + EMOJI_STICKERS.length} stickers in apps →
+          {t("elements-panel.browse_all_stickers", { count: VECTOR_STICKER_COUNT + EMOJI_STICKERS.length })}
         </button>
 
         {STICKER_GROUPS.map((group) => (
@@ -326,7 +327,7 @@ export function ElementsPanel() {
       {/* v0.14 (D7): data-bound charts */}
       <TabsContent value="charts" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Charts are data-bound elements — select one on the canvas and use <span className="text-white/70">{tx("properties-bar.edit_data")}</span> in the toolbar to change labels, values, colours and kind.
+          {t("elements-panel.charts_help_before")} <span className="text-white/70">{tx("properties-bar.edit_data")}</span>{t("elements-panel.charts_help_after")}
         </p>
         <SectionTitle>{tx("elements-panel.types")}</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
@@ -347,7 +348,7 @@ export function ElementsPanel() {
       {/* v0.6: native tables */}
       <TabsContent value="tables" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Tables are native elements — click a cell on the canvas to edit it. Add or remove rows &amp; columns from the toolbar.
+          {t("elements-panel.tables_are_native_elements_click_a_cell_")}
         </p>
         <SectionTitle>{tx("elements-panel.styles")}</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
@@ -372,7 +373,7 @@ export function ElementsPanel() {
       {/* v0.6: frames (image-in-shape) */}
       <TabsContent value="frames" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Drop an upload or photo onto a frame to fill it — the image is clipped to the shape.
+          {t("elements-panel.drop_an_upload_or_photo_onto_a_frame_to_")}
         </p>
         <SectionTitle>{tx("elements-panel.shapes")}</SectionTitle>
         <div className="grid grid-cols-3 gap-2">
@@ -387,7 +388,7 @@ export function ElementsPanel() {
       {/* v0.6: embed link cards */}
       <TabsContent value="embeds" className="flex-1 overflow-y-auto cv-scroll-dark p-4 mt-0">
         <p className="text-[11px] text-white/45 leading-relaxed mb-3">
-          Embed cards open their link when clicked in Preview or shared views. Paste any URL — YouTube and Maps get a styled card.
+          {t("elements-panel.embed_cards_open_their_link_when_clicked")}
         </p>
         <EmbedComposer />
       </TabsContent>
@@ -425,7 +426,7 @@ function EmbedComposer() {
           }}
           className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
           placeholder="https://youtube.com/watch?v=…"
-          aria-label="Embed URL"
+          aria-label={t("properties-bar.embed_url")}
         />
         <button
           className="btn-cv h-7 px-3 text-[11px] shrink-0"
@@ -442,12 +443,12 @@ function EmbedComposer() {
       <div className="grid grid-cols-2 gap-2 mt-4">
         <QuickEmbed
           icon={Youtube}
-          label="YouTube video"
+          label={t("elements-panel.youtube_video")}
           placeholder="https://youtube.com/watch?v=dQw4w9WgXcQ"
         />
         <QuickEmbed
           icon={MapPin}
-          label="Google Maps"
+          label={t("elements-panel.google_maps")}
           placeholder="https://maps.google.com/?q=Paris"
         />
       </div>

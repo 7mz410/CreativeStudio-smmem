@@ -20,16 +20,14 @@ export function AdminDenied({ signedIn, username }: { signedIn: boolean; usernam
         <p className="mt-2 text-sm text-muted-foreground">
           {signedIn ? (
             <>
-              The account <span className="font-medium text-foreground">{username}</span> does not have admin rights on
-              {t("admin-denied.this_instance")}
+              {t("admin-denied.signed_in_no_rights", { username: username ?? "" })}
             </>
           ) : (
             'The admin console needs a signed-in administrator account.'
           )}
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Administrators are granted via the <code className="rounded bg-muted px-1">CANVIX_ADMIN_USERS</code> environment
-          {t("admin-denied.variable_or_by_another_administrator")}
+          {t("admin-denied.granted_via_env", { env: "CANVIX_ADMIN_USERS" })}
         </p>
         <Link
           href="/"

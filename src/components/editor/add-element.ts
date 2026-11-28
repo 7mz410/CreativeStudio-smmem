@@ -16,6 +16,7 @@ import {
 } from '@/lib/types'
 import { useEditorStore } from '@/store/editor-store'
 import { GRAPHICS } from '@/lib/editor-utils'
+import { t } from "@/lib/i18n";
 
 /** center-ish placement with a small cascade so stacked adds are visible */
 export function placement(width: number, height: number, count: number) {
@@ -603,7 +604,7 @@ export async function addAudioFromLibrary(id: string, name: string): Promise<voi
   const w = Math.min(520, Math.max(360, store.width * 0.55))
   const pos = placement(w, 96, store.pages[store.currentPage].elements.length)
   store.addElement(
-    createAudioElement(`/api/media/${id}`, (name || 'Audio').replace(/\.[^.]+$/, '').slice(0, 60), analysis.duration, {
+    createAudioElement(`/api/media/${id}`, (name || t("editor.audio")).replace(/\.[^.]+$/, '').slice(0, 60), analysis.duration, {
       ...pos,
       width: Math.round(w),
       height: 96,

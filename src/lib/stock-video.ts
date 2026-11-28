@@ -45,6 +45,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { effectiveStockKeys } from '@/lib/admin/config'
+import { t } from "@/lib/i18n";
 
 export type StockVideoProvider = 'pexels' | 'pixabay'
 
@@ -189,7 +190,7 @@ function parsePexels(body: unknown): StockVideoResult[] {
     if (!ladder) continue
     const credit = sanitizeCredit({
       provider: 'Pexels',
-      author: typeof (video.user as { name?: unknown } | null)?.name === 'string' ? (video.user as { name: string }).name : 'Pexels creator',
+      author: typeof (video.user as { name?: unknown } | null)?.name === 'string' ? (video.user as { name: string }).name : t("stock-photo.pexels_creator"),
       license: 'Pexels License',
       url: video.url,
     })
@@ -243,7 +244,7 @@ function parsePixabay(body: unknown): StockVideoResult[] {
     if (!ladder) continue
     const credit = sanitizeCredit({
       provider: 'Pixabay',
-      author: typeof hit.user === 'string' && hit.user ? hit.user : 'Pixabay creator',
+      author: typeof hit.user === 'string' && hit.user ? hit.user : t("stock-photo.pixabay_creator"),
       license: 'Pixabay Content License',
       url: hit.pageURL,
     })

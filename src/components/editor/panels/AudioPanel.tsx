@@ -28,6 +28,7 @@ import { useStockSound } from '@/hooks/use-stock-sound'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 /** normalized result — the /api/stock-sound/search shape */
 interface StockSoundTile {
@@ -209,13 +210,13 @@ export function AudioPanel() {
   useEffect(() => () => stopRecording(), [])
 
   return (
-    <PanelShell title={tx("editor.audio")} subtitle="Sound library, Freesound search and voiceover">
+    <PanelShell title={tx("editor.audio")} subtitle={t("audio-panel.sound_library_freesound_search_and_voice")}>
       <div className="space-y-5 p-3">
         {/* ── 1. offline pack ── */}
         <section aria-label={tx("audio-panel.sound_library")}>
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("audio-panel.sound_library")}</h4>
-            <span className="text-[10px] text-white/40">16 CC0 sounds · works offline</span>
+            <span className="text-[10px] text-white/40">{t("audio-panel.16_cc0_sounds_works_offline")}</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
             {(['all', 'transitions', 'impacts', 'ui', 'musical'] as const).map((c) => (
@@ -265,14 +266,14 @@ export function AudioPanel() {
         <section aria-label={tx("audio-panel.freesound_search")}>
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("ai-config.freesound")}</h4>
-            <span className="text-[10px] text-white/40">CC0 by default</span>
+            <span className="text-[10px] text-white/40">{t("audio-panel.cc0_by_default")}</span>
           </div>
           <div className="mt-2 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
             <Search size={14} className="shrink-0 text-white/40" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={available ? 'Search sounds — rain, whoosh, click…' : 'Search sounds (needs the Freesound key)'}
+              placeholder={available ? t("audio-panel.search_sounds_rain_whoosh_click") : t("audio-panel.search_sounds_needs_the_freesound_key")}
               className="min-w-0 flex-1 bg-transparent text-[13px] text-white/85 outline-none placeholder:text-white/35"
               aria-label={tx("audio-panel.search_freesound")}
               data-testid="sound-search-input"
@@ -285,10 +286,10 @@ export function AudioPanel() {
               <span className="flex items-start gap-1.5">
                 <Info size={13} className="mt-0.5 shrink-0" />
                 <span>
-                  Sound search is off on this server — the operator sets a free{' '}
-                  <strong>{tx("ai-config.freesound")}</strong> key on the admin AI &amp; models page (or{' '}
-                  <code className="rounded bg-black/20 px-1">FREESOUND_API_KEY</code>). Results are
-                  Creative Commons 0 by default. The Sound library above works without any key.
+                  {t("audio-panel.sound_off_help", { freesound: tx("ai-config.freesound"), env: "FREESOUND_API_KEY" })}
+                  
+                  
+                  
                 </span>
               </span>
             </div>
@@ -345,7 +346,7 @@ export function AudioPanel() {
         <section aria-label={tx("audio-panel.voiceover")}>
           <h4 className="text-xs font-semibold uppercase tracking-wide text-white/50">{tx("audio-panel.voiceover")}</h4>
           <p className="mt-1 text-[11px] leading-relaxed text-white/40">
-            Record page narration with your mic — it lands as a waveform card, autoplayed in Preview and Present.
+            {t("audio-panel.record_page_narration_with_your_mic_it_l")}
           </p>
           <button
             onClick={() => (recording ? stopRecording() : void startRecording())}
@@ -371,7 +372,7 @@ export function AudioPanel() {
           <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-white/40">
             <AudioLines size={13} className="mt-0.5 shrink-0" />
             <span>
-              Music and audio files upload from the Uploads panel (MP3, WAV, OGG…) — waveform, BPM and beat
+              {t("audio-panel.upload_help")}
               {tx("audio-panel.grid_bake_in_automatically")}
             </span>
           </p>

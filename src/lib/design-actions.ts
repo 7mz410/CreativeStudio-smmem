@@ -24,6 +24,7 @@ import {
 } from '@/lib/types'
 import { checkCloneSafe } from '@/lib/plugins/data-caps'
 import { useEditorStore } from '@/store/editor-store'
+import { t } from "@/lib/i18n";
 
 /** Who is calling applyDesignAction. Present ONLY when a plugin's
  *  broker drives an action — the plugin identity is stamped from the
@@ -427,7 +428,7 @@ export async function applyDesignAction(action: DesignAction, caller?: ActionCal
         .map((el) => el.id)
       if (!ids.length) return 'No text elements found'
       useEditorStore.getState().updateElements(ids, { fill: color })
-      return action.type === 'setHeadingsColor' ? 'Heading colours updated' : 'Text colours updated'
+      return action.type === 'setHeadingsColor' ? t("design-actions.heading_colours_updated") : t("design-actions.text_colours_updated")
     }
 
     case 'setFont': {
@@ -485,7 +486,7 @@ export async function applyDesignAction(action: DesignAction, caller?: ActionCal
       useEditorStore.getState().distributeElements(ids, axis)
       const page = currentPageElements()
       const moved = page.filter((e) => ids.includes(e.id)).length
-      return moved < 3 ? 'Needs at least 3 elements on this page' : `Distributed ${moved} elements evenly`
+      return moved < 3 ? t("design-actions.needs_at_least_3_elements_on_this_page") : `Distributed ${moved} elements evenly`
     }
 
     case 'addPage':
@@ -739,7 +740,7 @@ export async function applyDesignAction(action: DesignAction, caller?: ActionCal
           .filter((s): s is { name?: unknown; color?: unknown; values?: unknown } => !!s && typeof s === 'object')
           .slice(0, 6)
           .map((s) => ({
-            name: String(s.name ?? 'Series').slice(0, 24),
+            name: String(s.name ?? t("design-actions.series")).slice(0, 24),
             color: typeof s.color === 'string' && HEX.test(s.color) ? s.color : '#7630D7',
             values: Array.isArray(s.values) ? (s.values as unknown[]).map((v) => Number(v) || 0).slice(0, 24) : [],
           }))
@@ -753,7 +754,7 @@ export async function applyDesignAction(action: DesignAction, caller?: ActionCal
         ...(series?.length ? { series } : {}),
       })
       useEditorStore.getState().addElement(el)
-      return `Chart added (${kind}${series?.length ? `, ${series.length} series` : ', sample data — editable'})`
+      return `Chart added (${kind}${series?.length ? `, ${series.length} series` : t("design-actions.sample_data_editable")})`
     }
 
     case 'addQr': {
@@ -1035,7 +1036,7 @@ export async function applyDesignAction(action: DesignAction, caller?: ActionCal
           applied++
         }
       }
-      return applied ? `Styled ${applied} text element(s)` : 'No text elements styled'
+      return applied ? `Styled ${applied} text element(s)` : t("design-actions.no_text_elements_styled")
     }
 
     case 'exportDesign': {
@@ -1205,7 +1206,7 @@ function balanceLayout(): string {
   }
   return fixed
     ? `Layout balanced — ${fixed} alignment${fixed > 1 ? 's' : ''} cleaned up (safe margins + centering)`
-    : 'Layout already looks balanced'
+    : t("design-actions.layout_already_looks_balanced")
 }
 
 /** Human label for the action chip UI. */
@@ -1216,12 +1217,12 @@ export function describeAction(action: DesignAction): string {
     case 'addSticker': return `Add sticker ${String(action.emoji ?? '')}`
     case 'addPackSticker': return `Add sticker ${String((action.sticker as { name?: string } | undefined)?.name ?? '')}`
     case 'addTable': return `Add table (${(action.header as string[] | undefined)?.length ?? 0} cols)`
-    case 'addImage': return `Add image (${String(action.src ?? '').startsWith('data:') ? 'embedded' : 'media library'})`
+    case 'addImage': return `Add image (${String(action.src ?? '').startsWith('data:') ? 'embedded' : t("design-actions.media_library")})`
     case 'addPluginElement': return `Add ${String(action.kind ?? 'plugin')} element`
     case 'updatePluginElementData': return `Update ${action.ids?.length ?? 0} plugin element${(action.ids?.length ?? 0) === 1 ? '' : 's'}`
     case 'updateElements': return `Update ${action.ids?.length ?? 0} element${(action.ids?.length ?? 0) === 1 ? '' : 's'}`
     case 'deleteElements': return `Delete ${action.ids?.length ?? 0} element${(action.ids?.length ?? 0) === 1 ? '' : 's'}`
-    case 'moveElements': return action.to ? `Move to ${action.to}` : 'Move elements'
+    case 'moveElements': return action.to ? `Move to ${action.to}` : t("design-actions.move_elements")
     case 'scaleElements': return `Scale by ${Number(action.factor ?? 1).toFixed(2)}×`
     case 'setHeadingsColor': return `Headings → ${action.color}`
     case 'setTextColor': return `Text colour → ${action.color}`

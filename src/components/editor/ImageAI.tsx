@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { toast } from '@/hooks/use-toast'
 import { getImageToolsEngine, setImageToolsEngine, IMAGE_TOOL_ENGINES, type ImageToolsEngine } from '@/lib/image-tools-engine'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 interface EditResponse {
   dataUrl?: string
@@ -203,8 +204,8 @@ function EngineToggle({ engine, onChange }: { engine: ImageToolsEngine; onChange
       </div>
       <p className="text-[10px] text-white/40 mt-1 leading-snug">
         {engine === 'provider'
-          ? 'Provider (default) — the configured AI provider does the work server-side.'
-          : 'This device — runs locally in your browser, works offline on any image.'}
+          ? t("image-ai.provider_default_the_configured_ai_provi")
+          : t("image-ai.this_device_runs_locally_in_your_browser")}
       </p>
     </div>
   )
@@ -355,21 +356,21 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
       : phase === 'model'
         ? tx("image-ai.loading_model")
         : 'Removing…'
-    : 'BG Remover'
+    : t("image-ai.bg_remover")
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} disabled={busy} title="BG Remover — remove the image background" aria-label={tx("image-ai.remove_background")}>
+        <button className={btnBase} data-active={open} disabled={busy} title={t("image-ai.bg_remover_remove_the_image_background")} aria-label={tx("image-ai.remove_background")}>
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Eraser size={14} />}
           <span className="text-[12px] hidden lg:inline">{label}</span>
         </button>
       </PopoverTrigger>
       <PopoverContent align="center" side="bottom" className="w-[300px] rounded-2xl bg-[#1A1C22] border-white/10 text-white p-3.5">
         <div className="text-[13px] font-bold mb-1 flex items-center gap-1.5">
-          <Eraser size={13} className="text-[#02C0CC]" /> BG Remover
+          <Eraser size={13} className="text-[#02C0CC]" /> {t("image-ai.bg_remover_short")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          One click — the background disappears, the subject stays. Choose who does the work:
+          {t("image-ai.one_click_the_background_disappears_the_")}
         </p>
         <div className="mb-2.5">
           <EngineToggle engine={engine} onChange={setEngine} />
@@ -395,7 +396,7 @@ export function BgRemoverPopover({ el }: { el: ImageElement }) {
         )}
         {busy && engine === 'provider' && (
           <div className="mb-2.5 text-[10px] text-white/50 flex items-center gap-1.5">
-            <Loader2 size={11} className="animate-spin" /> Sending the image to the AI provider — larger images can take up to a minute…
+            <Loader2 size={11} className="animate-spin" /> {t("image-ai.sending_to_provider")}
           </div>
         )}
         <Button className="btn-cv w-full h-9 text-[12px]" onClick={() => void run()} disabled={busy}>
@@ -447,7 +448,7 @@ export function MagicEraserPopover({ el }: { el: ImageElement }) {
             value={target}
             onChange={(e) => setTarget(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !busy && void run()}
-            placeholder="What should disappear?"
+            placeholder={t("image-ai.what_should_disappear")}
             className="h-9 bg-white/5 border-white/10 text-white text-[12px]"
             aria-label={tx("image-ai.object_to_remove")}
             maxLength={200}
@@ -485,7 +486,7 @@ export function EnhanceButton({ el }: { el: ImageElement }) {
     if (ok) toast({ title: tx("image-ai.image_enhanced"), description: tx("image-ai.sharper_cleaner_photo_swapped_in") })
   }
   return (
-    <button className={btnBase} onClick={() => void run()} disabled={busy} title="Enhance image — sharpen & clean up with AI" aria-label={tx("image-ai.enhance_image")} data-testid="enhance-button">
+    <button className={btnBase} onClick={() => void run()} disabled={busy} title={t("image-ai.enhance_image_sharpen_clean_up_with_ai")} aria-label={tx("image-ai.enhance_image")} data-testid="enhance-button">
       {busy ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
       <span className="text-[12px] hidden lg:inline">{busy ? `Enhancing… ${elapsed}s` : tx("image-ai.enhance")}</span>
       {busy && <span className="text-[12px] lg:hidden">{elapsed}s</span>}
@@ -735,7 +736,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
         title: `Upscaled ${f}×`,
         description:
           `${base.width}×${base.height} → ${out.width}×${out.height}px` +
-          `${usedProvider ? ' (provider re-render + Lanczos finish)' : ''}.${fellBackNote} Ctrl+Z to undo.`,
+          `${usedProvider ? ` (${t("image-ai.provider_rerender")})` : ''}.${fellBackNote} ${t("image-ai.undo_hint")}`,
       })
       setOpen(false)
     } catch (e) {
@@ -753,7 +754,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className={btnBase} data-active={open} title="Upscale — enlarge this image (provider or on-device)" aria-label={tx("image-ai.upscale_image")}>
+        <button className={btnBase} data-active={open} title={t("image-ai.upscale_enlarge_this_image_provider_or_o")} aria-label={tx("image-ai.upscale_image")}>
           <Maximize2 size={14} />
           <span className="text-[12px] hidden lg:inline">{tx("image-ai.upscale")}</span>
         </button>
@@ -763,7 +764,7 @@ export function UpscaleButton({ el }: { el: ImageElement }) {
           <Maximize2 size={13} className="text-[#02C0CC]" /> {tx("image-ai.upscale")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          Enlarge to {target}px with alpha discipline. Now {el.naturalWidth}×{el.naturalHeight}px.
+          {t("image-ai.enlarge_info", { target, w: el.naturalWidth, h: el.naturalHeight })}
         </p>
         <div className="mb-2.5">
           <EngineToggle engine={engine} onChange={setEngine} />
@@ -969,8 +970,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
           </DialogTitle>
         </DialogHeader>
         <p className="text-[12px] text-white/55 -mt-1 mb-2 leading-snug">
-          Paint over whatever should disappear — people, objects, watermarks. The region is rebuilt from
-          its surroundings, entirely on your device (works offline, on any image).
+          {t("image-ai.paint_over_whatever_should_disappear_peo")}
         </p>
         <div
           ref={wrapRef}
@@ -1123,8 +1123,8 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
           <Accessibility size={13} className="text-[#02C0CC]" /> {tx("ai-config.alt_text")}
         </div>
         <p className="text-[11px] text-white/55 mb-2.5 leading-snug">
-          One sentence describing what is in the image — read aloud by screen readers, required for accessible
-          {tx("image-ai.exports")}
+          {t("image-ai.alt_help_sentence")}
+          
         </p>
         <textarea
           value={value}

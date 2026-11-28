@@ -233,7 +233,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
             <Wand2 size={18} className="text-[#02C0CC]" /> {t("ai-config.magic_layers")}
           </DialogTitle>
           <DialogDescription className="text-white/60">
-            Turn a flat design image into an editable layout — text, images and shapes become real layers you can move, restyle and edit.
+            {t("magic-layers-dialog.turn_a_flat_design_image_into_an_editabl")}
           </DialogDescription>
         </DialogHeader>
 
@@ -241,10 +241,10 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
         {aiLoaded && !aiConfigured && stage === 'upload' && (
           <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200/90">
             <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle size={15} /> AI provider not configured
+              <AlertTriangle size={15} /> {t("magic-layers-dialog.provider_not_configured")}
             </div>
             <p className="mt-1 text-amber-200/70">
-              Automatic layer extraction needs a vision AI provider configured on the server. You can still place the
+              {t("magic-layers-dialog.needs_provider")}
               {t("magic-layers-dialog.image_as_a_single_flat")}
             </p>
           </div>
@@ -272,7 +272,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
                 <Upload size={22} className="text-white" />
               </div>
               <div className="text-sm font-semibold">{t("magic-layers-dialog.upload_a_flat_design")}</div>
-              <div className="text-xs text-white/50">PNG, JPG or WebP — drop it here or click to browse</div>
+              <div className="text-xs text-white/50">{t("magic-layers-dialog.png_jpg_or_webp_drop_it_here_or_click_to")}</div>
             </button>
             <input
               ref={fileInputRef}
@@ -310,8 +310,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               </div>
               <p>
                 {t("magic-layers-dialog.a_vision_model_detects_text")}
-                <strong className="text-white/80"> {t("magic-layers-dialog.native_editable_element")}</strong>. Exact fonts can&apos;t be recovered —
-                the closest family from the Smmem library is used. Uncertain regions are flagged so you can review them.
+                <strong className="text-white/80"> {t("magic-layers-dialog.native_editable_element")}</strong>. {t("magic-layers-dialog.exact_fonts")}
               </p>
             </div>
           </div>
@@ -383,10 +382,10 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               <div className="min-h-0">
                 <div className="flex items-center justify-between mb-2">
                   <div className="text-xs font-semibold text-white/70">
-                    {keptCount} of {regionCount} layers kept
+                    {t("magic-layers-dialog.kept_of", { kept: keptCount, total: regionCount })}
                     {lowConfidenceCount > 0 && (
                       <span className="ms-2 text-amber-300/80">
-                        {lowConfidenceCount} need review
+                        {t("magic-layers-dialog.need_review", { count: lowConfidenceCount })}
                       </span>
                     )}
                   </div>
@@ -448,7 +447,7 @@ export function MagicLayersDialog({ open, onOpenChange }: { open: boolean; onOpe
               </Button>
               <Button className="btn-brand-gradient gap-2 px-5" onClick={() => void createLayers()} disabled={keptCount === 0}>
                 <Layers size={15} />
-                Create {keptCount} editable layers
+                {t("magic-layers-dialog.create_layers", { count: keptCount })}
               </Button>
             </>
           )}
@@ -532,7 +531,7 @@ function readableOn(hex?: string): string {
 /** reserved for future magic-layer element swapping (element metadata UI) */
 export function magicLayerBadge(el: { magicLayer?: { confidence: number } }): string | null {
   if (!el.magicLayer) return null
-  return el.magicLayer.confidence < REVIEW_CONFIDENCE_THRESHOLD ? 'low confidence' : null
+  return el.magicLayer.confidence < REVIEW_CONFIDENCE_THRESHOLD ? t("magic-layers-dialog.low_confidence") : null
 }
 
 void uid

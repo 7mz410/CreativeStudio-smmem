@@ -70,7 +70,7 @@ describe('normalizePlan', () => {
     expect(ellipse.y).toBeLessThanOrEqual(H)
     expect(ellipse.fill).toBe('#00C4CC')
     expect(plan.pages[0].background).toEqual({ type: 'solid', color: '#FFFFFF' })
-    expect(plan.name).toBe('AI plan')
+    expect(plan.name).toBe('خطة الذكاء الاصطناعي')
   })
 
   it('caps pages and per-page elements', () => {

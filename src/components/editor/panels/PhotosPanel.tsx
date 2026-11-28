@@ -28,6 +28,7 @@ import { useStockPhoto } from '@/hooks/use-stock-photo'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 /** stock photo entry — bundled, AI-generated, license-free */
 interface StockPhoto {
@@ -236,7 +237,7 @@ export function PhotosPanel() {
   return (
     <PanelShell
       title={tx("editor.photos")}
-      subtitle="Search millions of stock photos or browse the free library"
+      subtitle={t("photos-panel.search_millions_of_stock_photos_or_brows")}
       searchPlaceholder="Search photos (e.g. mountain, coffee, beach)"
       searchValue={query}
       onSearchValueChange={setQuery}
@@ -249,7 +250,7 @@ export function PhotosPanel() {
           <div className="flex items-center gap-1.5 mb-2">
             <Camera size={12} className="text-[#02C0CC]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
-              Stock photos {results ? `(${results.length})` : ''}
+              {t("photos-panel.stock_photos")} {results ? `(${results.length})` : ''}
             </span>
             {busy && <Loader2 size={11} className="animate-spin text-white/40 ms-1" />}
           </div>
@@ -278,12 +279,7 @@ export function PhotosPanel() {
           )}
           {noProvider || error?.kind === 'no-provider' ? (
             <p className="text-[11.5px] text-white/40 py-2 leading-relaxed">
-              Photo search runs on free stock-provider keys — set{' '}
-              <code className="text-white/55">PEXELS_API_KEY</code> or{' '}
-              <code className="text-white/55">PIXABAY_API_KEY</code> on the server (the
-              same keys as the Videos rail; see{' '}
-              <code className="text-white/55">docs/STOCK-PHOTO.md</code>). The free
-              {tx("photos-panel.library_below_still_works")}
+              {t("photos-panel.no_key_help", { pexels: "PEXELS_API_KEY", pixabay: "PIXABAY_API_KEY", doc: "docs/STOCK-PHOTO.md" })}
             </p>
           ) : error?.kind === 'service' ? (
             <p className="text-[11.5px] text-white/40 py-2">{error.message}</p>
@@ -366,16 +362,13 @@ export function PhotosPanel() {
       {photos.length === 0 && !showWeb && (
         <div className="py-16 text-center">
           <ImageDown size={28} className="mx-auto text-white/25 mb-3" />
-          <p className="text-[13px] text-white/50 font-medium">No photos match “{query}”</p>
+          <p className="text-[13px] text-white/50 font-medium">{t("photos-panel.no_photos_match", { query })}</p>
           <p className="text-[11.5px] text-white/35 mt-1">{tx("photos-panel.try_a_different_keyword_or")}</p>
         </div>
       )}
 
       <p className="text-[10.5px] text-white/30 mt-3 leading-relaxed">
-        Stock photos come from {providers.length > 0 ? providers.map(providerLabel).join(' and ') : 'the configured provider'} under
-        their free licenses (Pexels License / Pixabay Content License) — inserted photos are downloaded
-        into your media library and attribution stays on the element. Bundled photos are AI-generated
-        {tx("photos-panel.for_canvix")}
+        {t("photos-panel.photos_come_from", { providers: providers.length > 0 ? providers.map(providerLabel).join(' and ') : t("photos-panel.the_configured_provider"), note: tx("photos-panel.for_canvix") })}
       </p>
     </PanelShell>
   )

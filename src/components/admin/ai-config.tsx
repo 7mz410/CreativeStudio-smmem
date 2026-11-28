@@ -81,29 +81,29 @@ function newProviderId(): string {
 }
 
 const SLOT_INFO: { key: string; label: string; hint: string; placeholder: string }[] = [
-  { key: 'text', label: t("ai-config.text"), hint: 'Magic Write · Translate · Assistant', placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
-  { key: 'vision', label: t("ai-config.vision"), hint: 'Magic Layers — image understanding', placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
-  { key: 'image', label: t("ai-config.image_generation"), hint: 'Text-to-image in the Photos panel', placeholder: t("ai-config.provider_default") },
+  { key: 'text', label: t("ai-config.text"), hint: t("ai-config.magic_write_translate_assistant"), placeholder: 'e.g. meta/llama-3.1-70b-instruct' },
+  { key: 'vision', label: t("ai-config.vision"), hint: t("ai-config.magic_layers_image_understanding"), placeholder: 'e.g. meta/llama-3.2-90b-vision-instruct' },
+  { key: 'image', label: t("ai-config.image_generation"), hint: t("ai-config.text_to_image_in_the_photos_panel"), placeholder: t("ai-config.provider_default") },
   { key: 'imageEdit', label: t("ai-config.image_editing"), hint: 'Magic Eraser / Enhance', placeholder: t("ai-config.provider_default") },
   // v0.19 (Wave 4): the video slot — Sora-style async generation
-  { key: 'video', label: t("ai-config.video_generation"), hint: 'AI video card in the Videos panel', placeholder: t("ai-config.provider_default") },
+  { key: 'video', label: t("ai-config.video_generation"), hint: t("ai-config.ai_video_card_in_the_videos_panel"), placeholder: t("ai-config.provider_default") },
 ]
 
 const FEATURE_INFO: { key: string; label: string; hint: string }[] = [
-  { key: 'magicWrite', label: t("ai-config.magic_write"), hint: 'AI copy suggestions in the text toolbar' },
-  { key: 'imageGeneration', label: t("ai-config.image_generation"), hint: 'Text-to-image in the Photos panel' },
+  { key: 'magicWrite', label: t("ai-config.magic_write"), hint: t("ai-config.ai_copy_suggestions_in_the_text_toolbar") },
+  { key: 'imageGeneration', label: t("ai-config.image_generation"), hint: t("ai-config.text_to_image_in_the_photos_panel") },
   { key: 'imageEditing', label: t("ai-config.image_editing"), hint: 'Magic Eraser / Enhance on selected images' },
   { key: 'vision', label: t("ai-config.magic_layers"), hint: t("ai-config.image_understanding_that_rebuilds_layered") },
   { key: 'translation', label: t("ai-config.translate"), hint: t("ai-config.text_translation_in_the_text") },
   { key: 'assistant', label: t("ai-config.assistant"), hint: t("ai-config.the_chat_assistant_that_edits") },
   { key: 'photoSearch', label: t("ai-config.photo_search"), hint: 'Stock photo search in the Photos panel — Pexels/Pixabay keys, not an AI provider' },
-  { key: 'soundSearch', label: t("ai-config.sound_search"), hint: 'Stock sound search in the Audio panel — Freesound key (CC0 by default), not an AI provider' },
+  { key: 'soundSearch', label: t("ai-config.sound_search"), hint: t("ai-config.stock_sound_search_in_the_audio_panel_fr") },
   // v0.19 (Wave 4 — AI Power-Up):
-  { key: 'agenticPlanning', label: 'AI design plan', hint: 'Describe → review the plan → apply editable pages' },
-  { key: 'notesGeneration', label: t("ai-config.speaker_notes"), hint: 'AI drafts presenter notes (reviewed before saving)' },
-  { key: 'themeGeneration', label: 'AI theme', hint: 'Palette + font pairing applied design-wide' },
-  { key: 'altText', label: t("ai-config.alt_text"), hint: 'AI alt-text suggestions for images (vision slot)' },
-  { key: 'videoGeneration', label: t("ai-config.video_generation"), hint: 'Text-to-video in the Videos panel (video slot)' },
+  { key: 'agenticPlanning', label: t("ai-config.ai_design_plan"), hint: t("ai-config.describe_review_the_plan_apply_editable_") },
+  { key: 'notesGeneration', label: t("ai-config.speaker_notes"), hint: t("ai-config.ai_drafts_presenter_notes_reviewed_befor") },
+  { key: 'themeGeneration', label: t("ai-config.ai_theme"), hint: t("ai-config.palette_font_pairing_applied_design_wide") },
+  { key: 'altText', label: t("ai-config.alt_text"), hint: t("ai-config.ai_alt_text_suggestions_for_images_visio") },
+  { key: 'videoGeneration', label: t("ai-config.video_generation"), hint: t("ai-config.text_to_video_in_the_videos_panel_video_") },
 ]
 
 const SOURCE_LABEL: Record<string, string> = {
@@ -343,7 +343,7 @@ export function AdminAiConfig() {
 
   if (error && !view) {
     return (
-      <Card title="AI configuration">
+      <Card title={t("ai-config.ai_configuration")}>
         <p className="text-sm text-destructive">{error}</p>
       </Card>
     )
@@ -363,7 +363,7 @@ export function AdminAiConfig() {
       {notice && <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700">{notice}</div>}
 
       <Card
-        title="AI providers"
+        title={t("ai-config.ai_providers")}
         right={
           view.providers.set && rows.length > 0 ? (
             <Chip tone="good">{rows.length} stored</Chip>
@@ -381,8 +381,8 @@ export function AdminAiConfig() {
         {legacyStored && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm">
             <span>
-              A legacy single-provider override is stored ({view.provider.stored?.baseUrl}). It only answers slots that
-              have no provider above — import it to manage it here.
+              {t("ai-config.legacy_override_before", { url: view.provider.stored?.baseUrl ?? "" })}
+              {t("ai-config.legacy_override_after")}
             </span>
             <button
               onClick={() => void importLegacy()}
@@ -396,8 +396,8 @@ export function AdminAiConfig() {
 
         {rows.length === 0 && (
           <p className="mb-4 rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-            No providers yet. Add one below — you need its base URL (ending in <code className="rounded bg-muted px-1">/v1</code>{' '}
-            for most vendors) and an API key.
+            {t("ai-config.no_providers_before")} <code className="rounded bg-muted px-1">/v1</code>{' '}
+            {t("ai-config.no_providers_after")}
           </p>
         )}
 
@@ -418,7 +418,7 @@ export function AdminAiConfig() {
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">Base URL</span>
+                    <span className="mb-1 block font-medium">{t("ai-config.base_url")}</span>
                     <input
                       value={row.baseUrl}
                       onChange={(e) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, baseUrl: e.target.value } : r)))}
@@ -427,12 +427,12 @@ export function AdminAiConfig() {
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">API key</span>
+                    <span className="mb-1 block font-medium">{t("ai-config.api_key")}</span>
                     <input
                       type="password"
                       value={row.apiKey}
                       onChange={(e) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, apiKey: e.target.value } : r)))}
-                      placeholder={saved ? `stored: ${view.providers.list.find((p) => p.id === row.id)?.keyMasked ?? '—'}` : 'new key — required'}
+                      placeholder={saved ? `stored: ${view.providers.list.find((p) => p.id === row.id)?.keyMasked ?? '—'}` : t("ai-config.new_key_required")}
                       autoComplete="off"
                       className="h-9 w-full rounded-lg border bg-background px-3 font-mono text-xs outline-none focus:ring-2 focus:ring-ring"
                     />
@@ -449,7 +449,7 @@ export function AdminAiConfig() {
                     <button
                       onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
                       disabled={busy}
-                      title="Remove this provider (saved on Save)"
+                      title={t("ai-config.remove_this_provider_saved_on_save")}
                       className="inline-flex h-9 items-center rounded-lg border px-2.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                     >
                       <Trash2 size={14} />
@@ -458,7 +458,7 @@ export function AdminAiConfig() {
                 </div>
                 {row.id && usedBy.length > 0 && (
                   <p className="mt-2 text-xs text-muted-foreground">
-                    {saved ? `serves: ${usedBy.join(' · ')}` : 'unsaved — press “Save providers & slots” to activate'}
+                    {saved ? `serves: ${usedBy.join(' · ')}` : t("ai-config.unsaved_press_save_providers_slots_to_ac")}
                   </p>
                 )}
                 {test && (test.providerId === row.id) && (
@@ -501,8 +501,7 @@ export function AdminAiConfig() {
         }
       >
         <p className="mb-4 text-sm text-muted-foreground">
-          Pin each capability to a provider and model. A slot with no provider falls back to the legacy chain below —
-          {t("ai-config.every_feature_can_run_on")}
+          {t("ai-config.pin_capability_hint")}
         </p>
         {/* v0.16.4 (A4): photo search LEFT the AI table — it runs on the
             free stock-media keys (same keys as the Videos rail), not on a
@@ -516,11 +515,11 @@ export function AdminAiConfig() {
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {view.stock.available
-              ? `Active — keyed: ${Object.entries(view.stock.providers)
+              ? `${t("ai-config.active_keyed")} ${Object.entries(view.stock.providers)
                   .filter(([, p]) => p.set)
-                  .map(([n, p]) => `${n}${p.source === 'db' ? ' (console)' : ' (env)'}`)
+                  .map(([n, p]) => `${n}${p.source === 'db' ? ` (${t("ai-config.console_source")})` : ` (${t("ai-config.env_source")})`}`)
                   .join(' · ')}.`
-              : 'No stock key set — the Photos panel keeps only its bundled library.'}
+              : t("ai-config.no_stock_key_set_the_photos_panel_keeps_")}
           </p>
         </div>
         <div className="space-y-3">
@@ -544,7 +543,7 @@ export function AdminAiConfig() {
                     <option value="">{t("ai-config.fall_back")}</option>
                     {rows.map((r) => (
                       <option key={r.id ?? r.label} value={r.id ?? ''} disabled={!r.id}>
-                        {r.label || r.baseUrl || 'unsaved provider'}
+                        {r.label || r.baseUrl || t("ai-config.unsaved_provider")}
                       </option>
                     ))}
                   </select>
@@ -559,8 +558,8 @@ export function AdminAiConfig() {
                   />
                   <span className="mt-1 block text-[11px] text-muted-foreground">
                     {resolved
-                      ? `→ ${resolved.label ?? resolved.baseUrl} · ${resolved.model ?? 'provider default'} (${SOURCE_LABEL[resolved.source] ?? resolved.source})`
-                      : '→ not configured (feature reports unavailable)'}
+                      ? `→ ${resolved.label ?? resolved.baseUrl} · ${resolved.model ?? t("ai-config.provider_default")} (${SOURCE_LABEL[resolved.source] ?? resolved.source})`
+                      : t("ai-config.not_configured_feature_reports_unavailab")}
                   </span>
                 </label>
                 <div className="flex items-end sm:col-start-3">
@@ -570,7 +569,7 @@ export function AdminAiConfig() {
                     title={t("ai-config.probe_the_real_endpoint_this", { v1: SLOT_ENDPOINT[s.key] })}
                     className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                   >
-                    <Zap size={14} /> Test {s.label.toLowerCase()}
+                    <Zap size={14} /> {t("ai-config.test_slot", { label: s.label.toLowerCase() })}
                   </button>
                 </div>
                 {slotTest && slotTest.slot === s.key && !slotTest.busy && (
@@ -599,7 +598,7 @@ export function AdminAiConfig() {
           fallback restored). NOT model slots — the A4 decision. */}
       <Card
         title={t("ai-config.stock_media_pexels_pixabay_freesound")}
-        right={<Chip tone={stockKeyedCount > 0 ? 'good' : 'neutral'}>{stockKeyedCount > 0 ? `${stockKeyedCount} keyed` : 'no keys'}</Chip>}
+        right={<Chip tone={stockKeyedCount > 0 ? 'good' : 'neutral'}>{stockKeyedCount > 0 ? `${stockKeyedCount} keyed` : t("ai-config.no_keys")}</Chip>}
       >
         <p className="mb-4 text-sm text-muted-foreground">
           The Pexels/Pixabay keys power the Photos and Videos search rails; the Freesound key powers the Audio rail
@@ -615,10 +614,10 @@ export function AdminAiConfig() {
           <a href="https://freesound.org/apiv2/apply/" target="_blank" rel="noreferrer" className="underline">
             freesound.org/apiv2/apply
           </a>
-          . Keys are write-only — stored, never displayed again; leave a field empty to keep the stored one. A stored
-          key wins over the matching environment variable (<code className="rounded bg-muted px-1">PEXELS_API_KEY</code> /{' '}
+          {t("ai-config.keys_write_only_help")}
+          {t("ai-config.key_wins_before")} <code className="rounded bg-muted px-1">PEXELS_API_KEY</code> /{' '}
           <code className="rounded bg-muted px-1">PIXABAY_API_KEY</code> /{' '}
-          <code className="rounded bg-muted px-1">FREESOUND_API_KEY</code>); clearing a stored key falls back to the
+          <code className="rounded bg-muted px-1">FREESOUND_API_KEY</code>{t("ai-config.key_wins_after")}
           {t("ai-config.env_key_when_one_is")}
         </p>
         <div className="space-y-3">
@@ -633,11 +632,11 @@ export function AdminAiConfig() {
                     <p className="text-sm font-medium">{s.label}</p>
                     <p className="text-xs text-muted-foreground">{s.hint}</p>
                     <p className="mt-0.5 text-[11px] text-muted-foreground">
-                      {state?.set ? `active · ${savedHere ? 'console key' : `env ${s.env}`}` : 'not keyed'}
+                      {state?.set ? `active · ${savedHere ? t("ai-config.console_key") : `env ${s.env}`}` : t("ai-config.not_keyed")}
                     </p>
                   </div>
                   <label className="text-xs">
-                    <span className="mb-1 block font-medium">API key</span>
+                    <span className="mb-1 block font-medium">{t("ai-config.api_key")}</span>
                     <input
                       type="password"
                       value={stockKeys[s.key] ?? ''}
@@ -646,7 +645,7 @@ export function AdminAiConfig() {
                         state?.keyMasked
                           ? `stored: ${state.keyMasked}`
                           : state?.source === 'env'
-                            ? 'env key active — store one to override'
+                            ? t("ai-config.env_key_active_store_one_to_override")
                             : s.placeholder
                       }
                       autoComplete="off"
@@ -665,7 +664,7 @@ export function AdminAiConfig() {
                     <button
                       onClick={() => void clearStockKey(s.key)}
                       disabled={busy || !savedHere}
-                      title={savedHere ? 'Remove the stored key (env fallback restored)' : 'Nothing stored — env or unset'}
+                      title={savedHere ? t("ai-config.remove_the_stored_key_env_fallback_resto") : t("ai-config.nothing_stored_env_or_unset")}
                       className="inline-flex h-9 items-center rounded-lg border px-2.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                     >
                       <Trash2 size={14} />
@@ -691,8 +690,8 @@ export function AdminAiConfig() {
           </button>
           <span className="text-xs text-muted-foreground">
             {view.stock.available
-              ? 'Stock search active — the keyed rails answer now.'
-              : 'No stock key set — Photos keeps its bundled library, the Videos and Audio web-search sections stay hidden.'}
+              ? t("ai-config.stock_search_active_the_keyed_rails_answ")
+              : t("ai-config.no_stock_key_set_photos_keeps_its_bundle")}
           </span>
         </div>
       </Card>
@@ -702,7 +701,7 @@ export function AdminAiConfig() {
         right={
           view.provider.configured ? (
             <Chip tone={view.provider.source === 'db' ? 'good' : 'neutral'}>
-              fallback active · {SOURCE_LABEL[view.provider.source ?? ''] ?? view.provider.source}
+              {t("ai-config.fallback_active_source", { source: SOURCE_LABEL[view.provider.source ?? ''] ?? view.provider.source ?? "" })}
             </Chip>
           ) : (
             <Chip tone="bad">{t("ai-config.no_fallback")}</Chip>
@@ -710,14 +709,11 @@ export function AdminAiConfig() {
         }
       >
         <p className="mb-4 text-sm text-muted-foreground">
-          Only used by slots set to “— fall back —” above. The single override wins over the{' '}
-          <code className="rounded bg-muted px-1">ZAI_BASE_URL</code> /{' '}
-          <code className="rounded bg-muted px-1">ZAI_API_KEY</code> environment variables; model ids apply to the
-          matching fallback slot. Keys are write-only — stored, never displayed again.
+          {t("ai-config.override_help", { baseUrl: "ZAI_BASE_URL", apiKey: "ZAI_API_KEY" })}
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="text-sm">
-            <span className="mb-1 block font-medium">Base URL</span>
+            <span className="mb-1 block font-medium">{t("ai-config.base_url")}</span>
             <input
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
@@ -726,12 +722,12 @@ export function AdminAiConfig() {
             />
           </label>
           <label className="text-sm">
-            <span className="mb-1 block font-medium">API key</span>
+            <span className="mb-1 block font-medium">{t("ai-config.api_key")}</span>
             <input
               type="password"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              placeholder={view.provider.stored ? `stored: ${view.provider.stored.keyMasked}` : 'provider API key'}
+              placeholder={view.provider.stored ? `stored: ${view.provider.stored.keyMasked}` : t("ai-config.provider_api_key")}
               autoComplete="off"
               className="h-9 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
             />
@@ -744,7 +740,7 @@ export function AdminAiConfig() {
               <input
                 value={models[key]}
                 onChange={(e) => setModels((m) => ({ ...m, [key]: e.target.value }))}
-                placeholder={key === 'vision' ? 'glm-4.5v (default)' : 'SDK default'}
+                placeholder={key === 'vision' ? t("ai-config.glm_4_5v_default") : t("ai-config.sdk_default")}
                 className="h-9 w-full rounded-lg border bg-background px-3 font-mono text-sm outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
@@ -752,9 +748,9 @@ export function AdminAiConfig() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span>
-            env: {view.provider.env.urlSet ? 'base URL set' : 'no base URL'} · {view.provider.env.keySet ? 'key set' : 'no key'}
+            {t("ai-config.env_status", { base: view.provider.env.urlSet ? t("ai-config.base_url_set") : t("ai-config.no_base_url"), key: view.provider.env.keySet ? t("ai-config.key_set") : t("ai-config.no_key") })}
           </span>
-          {view.provider.activeBaseUrl && <span className="break-all">active fallback: {view.provider.activeBaseUrl}</span>}
+          {view.provider.activeBaseUrl && <span className="break-all">{t("ai-config.active_fallback", { url: view.provider.activeBaseUrl ?? "" })}</span>}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
@@ -780,15 +776,14 @@ export function AdminAiConfig() {
             disabled={busy}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
           >
-            <Zap size={14} /> Test fallback (text slot)
+            <Zap size={14} /> {t("ai-config.test_fallback")}
           </button>
         </div>
       </Card>
 
-      <Card title="AI features">
+      <Card title={t("ai-config.ai_features")}>
         <p className="mb-4 text-sm text-muted-foreground">
-          Kill switches per feature. A switched-off feature reports as unavailable everywhere (panels grey out, the
-          capabilities endpoint says no) and its API route refuses work — even with providers configured.
+          {t("ai-config.kill_switches_per_feature_a_switched_off")}
         </p>
         <ul className="divide-y">
           {FEATURE_INFO.map((f) => (

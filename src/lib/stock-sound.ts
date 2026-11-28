@@ -35,6 +35,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { effectiveStockKeys } from '@/lib/admin/config'
+import { t } from "@/lib/i18n";
 
 export type StockSoundProvider = 'freesound'
 
@@ -125,7 +126,7 @@ const FREESOUND_LICENSE_LABELS: [RegExp, string][] = [
 function licenseLabel(v: unknown): string {
   const s = typeof v === 'string' ? v : ''
   for (const [re, label] of FREESOUND_LICENSE_LABELS) if (re.test(s)) return label
-  return cleanText(s.replace(/^https?:\/\/creativecommons\.org\//, ''), 40) || 'See source'
+  return cleanText(s.replace(/^https?:\/\/creativecommons\.org\//, ''), 40) || t("stock-sound.see_source")
 }
 
 function parseFreesound(body: unknown): StockSoundResult[] {
@@ -149,7 +150,7 @@ function parseFreesound(body: unknown): StockSoundResult[] {
     const license = licenseLabel(s.license)
     const credit = sanitizeCredit({
       provider: 'Freesound',
-      author: typeof s.username === 'string' && s.username ? s.username : 'Freesound creator',
+      author: typeof s.username === 'string' && s.username ? s.username : t("stock-sound.freesound_creator"),
       license,
       url: `https://freesound.org/s/${id}/`,
     })
@@ -157,7 +158,7 @@ function parseFreesound(body: unknown): StockSoundResult[] {
     out.push({
       id: `freesound-${id}`,
       provider: 'freesound',
-      name: cleanText(s.name, 80) || 'Untitled sound',
+      name: cleanText(s.name, 80) || t("stock-sound.untitled_sound"),
       duration: Math.min(600, num(s.duration)),
       preview,
       tags,

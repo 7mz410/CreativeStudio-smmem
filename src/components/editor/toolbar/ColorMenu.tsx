@@ -152,7 +152,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
             </div>
 
             {/* brand kit */}
-            <Section label="Brand Kit" icon="palette">
+            <Section label={t("text-panel.brand_kit")} icon="palette">
               <div className="flex flex-wrap gap-2 px-3 pb-2.5">
                 {brand.colors.map((c) => (
                   <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={t("color-menu.brand_colour", { v1: c })} />
@@ -161,7 +161,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
             </Section>
 
             {/* default solid colours */}
-            <Section label="Default solid colours" icon="droplet">
+            <Section label={t("color-menu.default_solid_colours")} icon="droplet">
               <div className="grid grid-cols-7 gap-2 px-3 pb-2.5">
                 {SOLID_SWATCHES.map((c) => (
                   <button key={c} className="cv-swatch h-7 w-7" style={{ background: c }} data-selected={value === c} onClick={() => apply(c)} aria-label={c} />
@@ -171,7 +171,7 @@ export function ColorMenu({ value, onChange, gradient, onGradient, title = t("co
 
             {/* gradients — element fills & page background */}
             {onGradient && (
-              <Section label="Default gradient colours" icon="gradient">
+              <Section label={t("color-menu.default_gradient_colours")} icon="gradient">
                 <div className="grid grid-cols-7 gap-2 px-3 pb-2.5">
                   {GRADIENT_PRESETS.map((g, i) => (
                     <button

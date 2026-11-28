@@ -7,6 +7,7 @@ import { addIllustration } from '../add-element'
 import { AppHeader, type AppPanelProps } from './registry'
 import { cn } from '@/lib/utils'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 /**
  * v0.17 (Wave 2): the illustration library — 48 original flat-art
@@ -77,8 +78,8 @@ export function IllustrationsApp({ onClose }: AppPanelProps) {
           </button>
         ))}
       </div>
-      {!list.length && <p className="text-center text-[12px] text-white/40 py-6">No illustrations match “{query}”</p>}
-      <p className="mt-3 text-[10px] text-white/30 text-center">48 original pieces · works offline</p>
+      {!list.length && <p className="text-center text-[12px] text-white/40 py-6">{t("illustrations-app.no_match", { query })}</p>}
+      <p className="mt-3 text-[10px] text-white/30 text-center">{t("illustrations-app.footer", { count: 48 })}</p>
     </div>
   )
 }

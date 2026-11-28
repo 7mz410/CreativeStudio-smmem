@@ -163,7 +163,7 @@ function apiErrorToast(error: unknown, fallbackTitle: string) {
   if (error instanceof ApiError) {
     const detail =
       error.code === 'DB_NOT_MIGRATED'
-        ? ' — run  npm run db:setup  once'
+        ? t("dashboard.run_npm_run_db_setup_once")
         : error.code === 'DB_UNREACHABLE'
           ? ' — check DATABASE_URL (see /api/health)'
           : error.fix
@@ -220,7 +220,7 @@ export function Dashboard() {
     try {
       return csvToFieldRows(parseCsv(csvText), csvTarget.fields.map((f) => f.key))
     } catch (err) {
-      return { rows: [], missing: [], error: err instanceof Error ? err.message : 'CSV parse failed' }
+      return { rows: [], missing: [], error: err instanceof Error ? err.message : t("dashboard.csv_parse_failed") }
     }
   }, [csvTarget, csvText])
 
@@ -573,7 +573,7 @@ export function Dashboard() {
                 <button
                   className="h-10 w-10 rounded-full bg-gradient-to-br from-[#02C0CC] to-[#7630D7] text-white text-[13px] font-extrabold flex items-center justify-center shrink-0 hover:brightness-110 transition-all"
                   aria-label={t("dashboard.account_menu")}
-                  title={user ? `Signed in as ${user.username}` : 'Sign in — free forever'}
+                  title={user ? `Signed in as ${user.username}` : t("dashboard.sign_in_free_forever")}
                   // v0.26 perf: warm the profile dialog's two API calls the
                   // moment the user shows intent (menu open) — the dialog
                   // itself then renders from the prefetched data instead of
@@ -647,11 +647,11 @@ export function Dashboard() {
                           }
                         }}
                       >
-                        <FolderInput size={14} /> Adopt legacy (pre-accounts) designs ({legacyCount})
+                        <FolderInput size={14} /> {t("dashboard.adopt_legacy", { count: legacyCount })}
                       </DropdownMenuItem>
                     )}
                     <DropdownMenuItem className="gap-2" onClick={() => setProfileOpen(true)}>
-                      <UserRound size={14} /> Profile &amp; AI keys
+                      <UserRound size={14} /> {t("aivideo-card.profile_ai_keys")}
                     </DropdownMenuItem>
                     <DropdownMenuItem className="gap-2" onClick={() => void logout().then(() => { void refreshAuth(); void refresh() })}>
                       <LogOut size={14} /> {t("dashboard.sign_out")}
@@ -669,7 +669,7 @@ export function Dashboard() {
                 )}
                 <div className="my-1 border-t border-white/[0.07]" />
                 <DropdownMenuItem className="gap-2" onClick={() => setHelpOpen(true)}>
-                  <CircleHelp size={14} /> Help &amp; shortcuts
+                  <CircleHelp size={14} /> {t("dashboard.help_and_shortcuts")}
                 </DropdownMenuItem>
                 <DropdownMenuItem className="gap-2" onClick={goLanding}>
                   <Info size={14} /> {t("dashboard.about_canvix")}
@@ -697,7 +697,7 @@ export function Dashboard() {
         {/* ── Hero — canva “What will you design today?” ── */}
         <section className="pt-8 pb-2">
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-center">
-            What will you <span className="text-brand-gradient">{t("dashboard.design")}</span> today?
+            {t("dashboard.what_will_you")} <span className="text-brand-gradient">{t("dashboard.design")}</span> {t("dashboard.today_q")}
           </h1>
           <p className="mt-2 text-center text-sm text-white/50">{t("dashboard.free_open_source_and_yours")}</p>
         </section>
@@ -802,7 +802,7 @@ export function Dashboard() {
                         onClick={(e) => { e.stopPropagation(); setCsvTarget(tpl); setCsvText('') }}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); setCsvTarget(tpl); setCsvText('') } }}
                         className="absolute top-2 start-2 h-7 px-2 rounded-full bg-[#02C0CC] text-[#083344] text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                        title="Bulk-fill with CSV"
+                        title={t("dashboard.bulk_fill_with_csv")}
                       >
                         <FileSpreadsheet size={12} /> CSV
                       </span>
@@ -826,7 +826,7 @@ export function Dashboard() {
               ))}
             </div>
             <div className="flex-1 text-center sm: text-start">
-              <div className="text-sm font-semibold">Set your brand colors &amp; fonts in the editor</div>
+              <div className="text-sm font-semibold">{t("dashboard.set_your_brand_colors_fonts_in_the_edito")}</div>
               <div className="text-xs text-white/40 mt-0.5">{t("dashboard.open_any_design_brand_tab")}</div>
             </div>
             <Button
@@ -854,8 +854,7 @@ export function Dashboard() {
               <p className="font-semibold text-amber-200">{t("dashboard.database_needs_attention")}</p>
               <p className="text-white/70 mt-1">
                 {t("dashboard.designs_and_templates_can_t")}
-                Run <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">{t("dashboard.npm_run_db_setup")}</code> in the project
-                (migrations + template seed), then reload. Full diagnosis:{' '}
+                {t("dashboard.run_db_setup_before")} <code className="rounded bg-black/40 px-1.5 py-0.5 text-amber-200">{t("dashboard.npm_run_db_setup")}</code> {t("dashboard.run_db_setup_after")}{' '}
                 <a href="/api/health" target="_blank" rel="noreferrer" className="underline text-amber-200 hover:text-amber-100">
                   /api/health
                 </a>
@@ -971,7 +970,7 @@ export function Dashboard() {
               <p className="mt-4 font-semibold">{activeFolder ? t("dashboard.this_folder_is_empty") : t("dashboard.no_designs_yet")}</p>
               <p className="mt-1 text-sm text-white/45">
                 {activeFolder
-                  ? 'Open a design’s ⋯ menu and “Move to folder”, or create something new — it lands here.'
+                  ? t("dashboard.open_a_designs_menu_and_move_to_folder_o")
                   : t("dashboard.pick_a_preset_or_template")}
               </p>
             </div>
@@ -1036,7 +1035,7 @@ export function Dashboard() {
                           <DropdownMenuSubContent className="w-44 bg-[#16181D] border-white/10 text-white">
                             {(folders ?? []).length === 0 ? (
                               <DropdownMenuItem disabled>
-                                Create a folder first — “New folder” above
+                                {t("dashboard.create_a_folder_first_new_folder_above")}
                               </DropdownMenuItem>
                             ) : (
                               (folders ?? []).map((f) => (
@@ -1114,7 +1113,7 @@ export function Dashboard() {
                 </div>
               ) : trash.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/12 p-8 text-center text-sm text-white/45">
-                  Trash is empty. Deleted designs land here first — nothing is lost forever.
+                  {t("dashboard.trash_is_empty_deleted_designs_land_here")}
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -1176,7 +1175,7 @@ export function Dashboard() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/40">
           <div className="flex items-center gap-2.5">
             <Logo size={20} />
-            <span>© 2026 · MIT License</span>
+            <span>{t("dashboard.2026_mit_license")}</span>
           </div>
           <a
             href="https://github.com/mir-ashiq/canvix"
@@ -1205,7 +1204,7 @@ export function Dashboard() {
         <DialogContent className="rounded-[28px] sm:max-w-md bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <CircleHelp size={18} className="text-[#02C0CC]" /> Help &amp; shortcuts
+              <CircleHelp size={18} className="text-[#02C0CC]" /> {t("dashboard.help_and_shortcuts")}
             </DialogTitle>
             <DialogDescription className="text-white/55">{t("dashboard.everything_you_need_to_design")}</DialogDescription>
           </DialogHeader>
@@ -1239,12 +1238,12 @@ export function Dashboard() {
             <div>
               <div className="text-[12px] font-bold text-white/85 mb-2 uppercase tracking-wide">{t("dashboard.where_things_live")}</div>
               <ul className="text-[12px] text-white/70 space-y-1.5 leading-relaxed">
-                <li>· <b className="text-white/90">Templates / Elements / Text</b> {t("dashboard.left_rail_in_the_editor")}</li>
-                <li>· <b className="text-white/90">{t("dashboard.brand")}</b> — colors, palettes, fonts &amp; logos (saved locally)</li>
-                <li>· <b className="text-white/90">{t("dashboard.apps")}</b> — charts, QR codes, icons, palettes &amp; placeholder text</li>
+                <li>· <b className="text-white/90">{t("dashboard.templates_elements_text")}</b> {t("dashboard.left_rail_in_the_editor")}</li>
+                <li>· <b className="text-white/90">{t("dashboard.brand")}</b> {t("dashboard.brand_help")}</li>
+                <li>· <b className="text-white/90">{t("dashboard.apps")}</b> {t("dashboard.apps_help")}</li>
                 <li>· <b className="text-white/90">{t("dashboard.uploads")}</b> {t("dashboard.drop_images_onto_the_canvas")}</li>
-                <li>· <b className="text-white/90">{t("dashboard.layers")}</b> — rename (double-click), reorder, lock &amp; hide</li>
-                <li>· <b className="text-white/90">{t("dashboard.file_menu")}</b> — rulers, version history &amp; downloads</li>
+                <li>· <b className="text-white/90">{t("dashboard.layers")}</b> {t("dashboard.layers_help")}</li>
+                <li>· <b className="text-white/90">{t("dashboard.file_menu")}</b> {t("dashboard.file_menu_help")}</li>
                 <li>· <b className="text-white/90">{t("dashboard.crop")}</b> {t("dashboard.select_an_image_crop_button")}</li>
               </ul>
             </div>
@@ -1254,7 +1253,7 @@ export function Dashboard() {
               rel="noreferrer"
               className="flex items-center gap-2 text-[12px] text-[#02C0CC] hover:underline"
             >
-              <Github size={13} /> Still stuck? Ask in GitHub discussions
+              <Github size={13} /> {t("dashboard.still_stuck")}
             </a>
           </div>
         </DialogContent>
@@ -1269,11 +1268,11 @@ export function Dashboard() {
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium" htmlFor="custom-w">Width (px)</label>
+              <label className="text-sm font-medium" htmlFor="custom-w">{t("dashboard.width_px")}</label>
               <Input id="custom-w" type="number" min={40} max={8000} value={customW} onChange={(e) => setCustomW(e.target.value)} className="mt-1 bg-white/[0.06] border-white/10 text-white [color-scheme:dark]" />
             </div>
             <div>
-              <label className="text-sm font-medium" htmlFor="custom-h">Height (px)</label>
+              <label className="text-sm font-medium" htmlFor="custom-h">{t("dashboard.height_px")}</label>
               <Input id="custom-h" type="number" min={40} max={8000} value={customH} onChange={(e) => setCustomH(e.target.value)} className="mt-1 bg-white/[0.06] border-white/10 text-white [color-scheme:dark]" />
             </div>
           </div>
@@ -1285,7 +1284,7 @@ export function Dashboard() {
                 const w = parseInt(customW, 10)
                 const h = parseInt(customH, 10)
                 if (!Number.isFinite(w) || !Number.isFinite(h) || w < 40 || h < 40 || w > 8000 || h > 8000) {
-                  toast({ title: 'Size must be between 40 and 8000 px', variant: 'destructive' })
+                  toast({ title: t("dashboard.size_must_be_between_40_and_8000_px"), variant: 'destructive' })
                   return
                 }
                 setCustomOpen(false)
@@ -1304,7 +1303,7 @@ export function Dashboard() {
           <DialogHeader>
             <DialogTitle>{t("dashboard.all_design_sizes")}</DialogTitle>
             <DialogDescription className="text-white/55">
-              {PRESET_GROUPS.reduce((n, g) => n + g.presets.length, 0)} presets across five categories — or{' '}
+              {t("dashboard.presets_across", { count: PRESET_GROUPS.reduce((n, g) => n + g.presets.length, 0) })}{' '}
               <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
                 {t("dashboard.create_a_custom_size")}
               </button>
@@ -1356,7 +1355,7 @@ export function Dashboard() {
             })}
             {sizeQuery.trim() && !PRESET_GROUPS.some((g) => g.presets.some((p) => p.name.toLowerCase().includes(sizeQuery.trim().toLowerCase()))) && (
               <p className="text-center text-sm text-white/40 py-6">
-                No size matches “{sizeQuery}” —{' '}
+                {t("dashboard.no_size_matches", { query: sizeQuery })}{' '}
                 <button className="text-[#A78BFA] underline" onClick={() => { setSizesOpen(false); setCustomOpen(true) }}>
                   {t("dashboard.create_a_custom_size")}
                 </button>
@@ -1371,10 +1370,10 @@ export function Dashboard() {
         <DialogContent className="rounded-[28px] sm:max-w-md bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <FileSpreadsheet size={16} className="text-[#02C0CC]" /> Bulk-fill “{csvTarget?.name}”
+              <FileSpreadsheet size={16} className="text-[#02C0CC]" /> {t("dashboard.bulk_fill", { name: csvTarget?.name ?? "" })}
             </DialogTitle>
             <DialogDescription className="text-white/55">
-              Upload a CSV whose header row names the fields — one design is created per data row (up to 100).
+              {t("dashboard.upload_a_csv_whose_header_row_names_the_")}
             </DialogDescription>
           </DialogHeader>
 
@@ -1395,7 +1394,7 @@ export function Dashboard() {
                     setCsvText(`${header}\n${sample}\n`)
                   }}
                 >
-                  Insert a sample CSV
+                  {t("dashboard.insert_a_sample_csv")}
                 </button>
               </div>
 
@@ -1408,24 +1407,24 @@ export function Dashboard() {
                   if (file) setCsvText(await file.text())
                   e.target.value = ''
                 }}
-                aria-label="Upload CSV file"
+                aria-label={t("dashboard.upload_csv_file")}
               />
               <textarea
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 rows={5}
                 className="w-full rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2 text-[12px] font-mono text-white outline-none focus:border-[#7630D7] placeholder:text-white/30"
-                placeholder={'…or paste CSV here\nname,date\nAda,2026-03-14'}
-                aria-label="CSV content"
+                placeholder={t("dashboard.or_paste_csv_here_name_date_ada_2026_03_")}
+                aria-label={t("dashboard.csv_content")}
               />
 
               {csvParsed && 'error' in csvParsed && csvParsed.error ? (
                 <p className="text-[12px] text-red-300">{csvParsed.error}</p>
               ) : csvParsed ? (
                 <p className="text-[12px] text-white/60">
-                  {csvParsed.rows.length} row{csvParsed.rows.length === 1 ? '' : 's'} detected
+                  {t("dashboard.rows_detected", { count: csvParsed.rows.length })}
                   {csvParsed.missing.length > 0 && (
-                    <span className="text-amber-300"> · missing columns: {csvParsed.missing.join(', ')}</span>
+                    <span className="text-amber-300"> {t("dashboard.missing_columns", { list: csvParsed.missing.join(', ') })}</span>
                   )}
                 </p>
               ) : null}
@@ -1438,7 +1437,7 @@ export function Dashboard() {
             </Button>
             <Button className="btn-cv" disabled={!csvParsed?.rows.length || csvBusy} onClick={() => void generateCsvDesigns()}>
               {csvBusy ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
-              Generate {Math.min(csvParsed?.rows.length ?? 0, 100)} design{Math.min(csvParsed?.rows.length ?? 0, 100) === 1 ? '' : 's'}
+              {t("dashboard.generate_designs", { count: Math.min(csvParsed?.rows.length ?? 0, 100), noun: Math.min(csvParsed?.rows.length ?? 0, 100) === 1 ? t("dashboard.design_one") : t("dashboard.designs_many") })}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1462,9 +1461,9 @@ export function Dashboard() {
       <Dialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
         <DialogContent className="rounded-[28px] sm:max-w-sm bg-[#16181D] border-white/10 text-white">
           <DialogHeader>
-            <DialogTitle>Delete this design?</DialogTitle>
+            <DialogTitle>{t("dashboard.delete_this_design")}</DialogTitle>
             <DialogDescription className="text-white/55">
-              It will move to your Trash. You can restore it anytime — or delete it forever from there.
+              {t("dashboard.it_will_move_to_your_trash_you_can_resto")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -1481,7 +1480,7 @@ export function Dashboard() {
             <DialogTitle>{folderDialog?.mode === 'rename' ? t("dashboard.rename_folder") : t("dashboard.new_folder")}</DialogTitle>
             {folderDialog?.mode === 'create' && (
               <DialogDescription className="text-white/55">
-                Folders organize your designs — deleting one never deletes the designs inside.
+                {t("dashboard.folders_organize_your_designs_deleting_o")}
               </DialogDescription>
             )}
           </DialogHeader>

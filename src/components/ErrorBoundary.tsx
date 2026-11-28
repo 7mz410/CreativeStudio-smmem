@@ -193,8 +193,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             </div>
             {this.state.diagnostics?.designId ? (
               <p className="mt-4 text-xs text-white/40">
-                design {this.state.diagnostics.designId} · last saved seq{' '}
-                {this.state.diagnostics.lastSavedSeq ?? 'unknown'}
+                {t("error-boundary.design_saved_seq", { design: this.state.diagnostics.designId, seq: this.state.diagnostics.lastSavedSeq ?? t("error-boundary.unknown") })}
               </p>
             ) : null}
           </div>

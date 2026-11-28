@@ -137,7 +137,7 @@ export function PageBar() {
         {notesOpen && page && (
           <div className="absolute bottom-11 start-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="notes-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
-              Notes — page {currentPage + 1}
+              {t("page-bar.notes_page", { n: currentPage + 1 })}
             </div>
             <textarea
               value={page.notes ?? ''}
@@ -151,7 +151,7 @@ export function PageBar() {
               <NotesAIGenerator />
             </div>
             <div className="text-[11px] text-white/40 mt-1.5">
-              Shown in presenter view — never on the canvas or in exports.
+              {t("page-bar.shown_in_presenter_view_never_on_the_can")}
             </div>
           </div>
         )}
@@ -179,7 +179,7 @@ export function PageBar() {
         {resizeOpen && sizeDraft && page && (
           <div className="absolute bottom-11 start-0 w-72 rounded-xl bg-[#16181D] border border-white/10 shadow-2xl p-3" data-testid="page-size-popover">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-white/50 mb-2">
-              Page {currentPage + 1} size
+              {t("page-bar.page_size", { n: currentPage + 1 })}
             </div>
             <div className="flex items-center gap-2 mb-2">
               <label className="flex items-center gap-1.5 flex-1">
@@ -239,7 +239,7 @@ export function PageBar() {
               ) : null}
             </div>
             <div className="text-[11px] text-white/40 mt-1.5">
-              Applies to this page only — other pages keep their size.
+              {t("page-bar.applies_to_this_page_only_other_pages_ke")}
             </div>
           </div>
         )}

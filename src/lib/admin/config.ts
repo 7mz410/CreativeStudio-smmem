@@ -33,6 +33,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { Prisma } from '@/generated/prisma/client'
+import { t } from "@/lib/i18n";
 
 // ── keys & shapes ─────────────────────────────────────────────
 
@@ -555,7 +556,7 @@ export async function importLegacyProvider(): Promise<
   if (!duplicate) {
     let id = makeProviderId()
     while (list.some((p) => p.id === id)) id = makeProviderId()
-    list.push({ id, label: 'Imported override', baseUrl: legacy.baseUrl, apiKey: legacy.apiKey })
+    list.push({ id, label: t("config.imported_override"), baseUrl: legacy.baseUrl, apiKey: legacy.apiKey })
     if (!Object.keys(slots).length) {
       for (const slot of AI_SLOTS) slots[slot] = { providerId: id }
     }

@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 // ─────────────────────────────────────────────────────────────
 // Canvix core types — the design document model
 // ─────────────────────────────────────────────────────────────
@@ -67,16 +68,16 @@ export const SPEED_PRESETS: Record<AnimationSpeed, number> = { slow: 1.4, medium
 export type TextEffect = 'none' | 'shadow' | 'lift' | 'hollow' | 'neon' | 'echo' | 'glow' | 'outline' | 'background' | 'splice'
 
 export const TEXT_EFFECTS: { id: TextEffect; label: string }[] = [
-  { id: 'none', label: 'None' },
-  { id: 'shadow', label: 'Drop' },
-  { id: 'lift', label: 'Lift' },
-  { id: 'glow', label: 'Glow' },
-  { id: 'hollow', label: 'Hollow' },
-  { id: 'outline', label: 'Outline' },
-  { id: 'background', label: 'Background' },
-  { id: 'splice', label: 'Splice' },
-  { id: 'neon', label: 'Neon' },
-  { id: 'echo', label: 'Echo' },
+  { id: 'none', label: t("animate-panel.none") },
+  { id: 'shadow', label: t("types.drop") },
+  { id: 'lift', label: t("types.lift") },
+  { id: 'glow', label: t("types.glow") },
+  { id: 'hollow', label: t("types.hollow") },
+  { id: 'outline', label: t("types.outline") },
+  { id: 'background', label: t("editor.background") },
+  { id: 'splice', label: t("types.splice") },
+  { id: 'neon', label: t("types.neon") },
+  { id: 'echo', label: t("types.echo") },
 ]
 
 export interface ShadowConfig {
@@ -647,12 +648,12 @@ export interface TemplateRecord extends DesignSnapshot {
 }
 
 export const TEMPLATE_CATEGORIES = [
-  { id: 'social', label: 'Social media', icon: 'instagram' },
-  { id: 'presentation', label: 'Presentation', icon: 'presentation' },
-  { id: 'print', label: 'Print', icon: 'printer' },
-  { id: 'document', label: 'Docs & office', icon: 'file-text' },
-  { id: 'logo', label: 'Logos', icon: 'badge' },
-  { id: 'thumbnail', label: 'Video & thumbnails', icon: 'video' },
+  { id: 'social', label: t("editor-utils.social_media"), icon: 'instagram' },
+  { id: 'presentation', label: t("landing.presentation"), icon: 'presentation' },
+  { id: 'print', label: t("resize-dialog.print"), icon: 'printer' },
+  { id: 'document', label: t("types.docs_office"), icon: 'file-text' },
+  { id: 'logo', label: t("brand-panel.logos"), icon: 'badge' },
+  { id: 'thumbnail', label: t("editor-utils.video_thumbnails"), icon: 'video' },
 ] as const
 
 // ── Defaults factory ─────────────────────────────────────────
@@ -1017,11 +1018,11 @@ function embedTitleFrom(url: string, kind: EmbedKind): string {
     const u = new URL(url)
     if (kind === 'youtube') {
       const v = u.searchParams.get('v') || u.pathname.split('/').pop() || ''
-      return v ? `YouTube video · ${v.slice(0, 20)}` : 'YouTube video'
+      return v ? `YouTube video · ${v.slice(0, 20)}` : t("elements-panel.youtube_video")
     }
     if (kind === 'map') {
       const q = u.searchParams.get('q') || u.searchParams.get('query')
-      return q ? `Google Maps · ${q}` : 'Google Maps'
+      return q ? `Google Maps · ${q}` : t("elements-panel.google_maps")
     }
     return u.hostname.replace(/^www\./, '')
   } catch {

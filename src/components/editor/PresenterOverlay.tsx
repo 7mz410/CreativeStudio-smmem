@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { pageSize } from '@/lib/editor-utils'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 const PreviewStage = dynamic(() => import('./canvas/preview-stage'), { ssr: false })
 
@@ -93,7 +94,7 @@ function PresenterOverlayInner() {
           <NotebookPen size={15} className="text-[#02C0CC]" />
           {tx("presenter-overlay.presenter")}
           <span className="text-white/50 font-normal">
-            — page {safeIndex + 1} of {pages.length}
+            {t("presenter-overlay.page_of", { n: safeIndex + 1, total: pages.length })}
           </span>
         </div>
         <div className="flex items-center gap-1">
@@ -111,7 +112,7 @@ function PresenterOverlayInner() {
             className={cn('rounded-full text-white hover:bg-white/15 hover:text-white', notesOpen && 'bg-white/15 text-[#02C0CC]')}
             onClick={() => setNotesOpen((v) => !v)}
             aria-label={tx("presenter-overlay.toggle_notes")}
-            title="Notes (N)"
+            title={t("presenter-overlay.notes_n")}
           >
             <NotebookPen size={17} />
           </Button>
@@ -178,7 +179,7 @@ function PresenterOverlayInner() {
               value={notes}
               onChange={(e) => onNotesChange(e.target.value)}
               readOnly={readOnly}
-              placeholder={readOnly ? 'View-only design — notes are read-only.' : tx("presenter-overlay.type_notes_for_this_page")}
+              placeholder={readOnly ? t("presenter-overlay.view_only_design_notes_are_read_only") : tx("presenter-overlay.type_notes_for_this_page")}
               data-testid="presenter-notes"
               className="flex-1 min-h-0 resize-none bg-transparent px-4 pb-4 text-sm leading-relaxed text-white/85 placeholder:text-white/30 focus:outline-none"
             />

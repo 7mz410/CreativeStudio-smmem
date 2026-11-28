@@ -28,6 +28,7 @@ import {
   type AnyElement,
   type PageData,
 } from '@/lib/types'
+import { t } from "@/lib/i18n";
 
 /** Review-gate caps — plans are drafts, not canvases. */
 export const MAX_PLAN_PAGES = 6
@@ -203,7 +204,7 @@ export function normalizePlan(raw: unknown, width: number, height: number): Desi
   })
 
   return {
-    name: asString(spec.name, 'AI plan').slice(0, 80) || 'AI plan',
+    name: asString(spec.name, t("design-plan.ai_plan")).slice(0, 80) || t("design-plan.ai_plan"),
     summary: asString(spec.summary, '').slice(0, 300),
     width: clamp(Math.round(asNumber(spec.width, width)), 200, 8000) || width,
     height: clamp(Math.round(asNumber(spec.height, height)), 200, 8000) || height,
@@ -224,7 +225,7 @@ export function planToPages(plan: DesignPlan): PageData[] {
         if (spec.type === 'text') {
           elements.push(
             createTextElement({
-              text: spec.text ?? 'Text',
+              text: spec.text ?? t("ai-config.text"),
               x: spec.x,
               y: spec.y,
               width: spec.width,

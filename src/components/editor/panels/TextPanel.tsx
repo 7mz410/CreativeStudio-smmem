@@ -11,7 +11,7 @@ export function TextPanel() {
   const brand = useEditorStore((s) => s.brand)
 
   return (
-    <PanelShell title={t("ai-config.text")} subtitle="Click to add — style it from the toolbar above the canvas.">
+    <PanelShell title={t("ai-config.text")} subtitle={t("text-panel.click_to_add_style_it_from_the_toolbar_a")}>
       {/* canva signature purple pill */}
       <button
         onClick={() => addText('body')}

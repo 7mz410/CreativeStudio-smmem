@@ -12,12 +12,13 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 const EASINGS: { id: AnimationEasing; label: string }[] = [
   { id: 'linear', label: tx("animate-panel.linear") },
   { id: 'easeIn', label: tx("animate-panel.ease_in") },
   { id: 'easeOut', label: tx("animate-panel.ease_out") },
-  { id: 'easeInOut', label: 'Ease in-out' },
+  { id: 'easeInOut', label: t("animate-panel.ease_in_out") },
   { id: 'spring', label: tx("animate-panel.spring") },
 ]
 
@@ -153,7 +154,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   className="text-[10px] text-[#02C0CC] font-semibold cursor-pointer"
                   onClick={() => setShowSpeed((v) => !v)}
                 >
-                  {showSpeed ? 'hide presets' : 'show presets'}
+                  {showSpeed ? t("animate-panel.hide_presets") : t("animate-panel.show_presets")}
                 </button>
               </div>
               {showSpeed && (
@@ -236,7 +237,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                   {/* Sound wave: transition SFX — the 16 offline pack sounds,
                       auditioned inline, stored on the transition config */}
                   <SfxPicker
-                    label="Transition sound"
+                    label={t("animate-panel.transition_sound")}
                     value={pageTransition.sfxId}
                     onChange={(sfxId) => setPageTransition({ ...pageTransition, ...(sfxId ? { sfxId } : { sfxId: undefined }) })}
                   />
@@ -280,7 +281,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
             ) : (
               <>
                 <p className="text-[11px] text-white/50">
-                  Animating {selectedIds.length} element{selectedIds.length > 1 ? 's' : ''}
+                  {t("animate-panel.animating_count", { count: selectedIds.length, noun: selectedIds.length > 1 ? t("animate-panel.elements_many") : t("animate-panel.element_one") })}
                 </p>
 
                 <div className="grid grid-cols-3 gap-1.5">
@@ -381,7 +382,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     {/* Sound wave: element animation SFX — fires when the
                         animation triggers (at its delay) in preview/present */}
                     <SfxPicker
-                      label="Entrance sound"
+                      label={t("animate-panel.entrance_sound")}
                       value={selectedAnim.sfxId}
                       onChange={(sfxId) => patchAnim({ ...(sfxId ? { sfxId } : { sfxId: undefined }) })}
                     />
@@ -457,7 +458,7 @@ function SfxPicker({ label, value, onChange }: { label: string; value: string | 
         </button>
       </div>
       <p className="mt-1 text-[9px] leading-snug text-white/30">
-        Plays in Preview and Present. For video export, insert the sound from the Audio panel as an autoplay element instead.
+        {t("animate-panel.plays_in_preview_and_present_for_video_e")}
       </p>
     </div>
   )

@@ -89,7 +89,7 @@ export function RoleBadge({ admin, source }: { admin: boolean; source: string | 
   if (!admin) return <span className="text-xs text-muted-foreground">{t("bits.user")}</span>
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--cv-teal)]/15 px-2 py-0.5 text-xs font-medium text-[var(--cv-teal)]">
-      admin{source === 'env' ? ' · env' : source === 'both' ? ' · env+db' : ''}
+      admin{source === 'env' ? t("bits.env") : source === 'both' ? t("bits.env_db") : ''}
     </span>
   )
 }

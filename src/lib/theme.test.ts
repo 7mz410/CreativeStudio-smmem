@@ -60,7 +60,7 @@ describe('normalizeTheme', () => {
     expect(t.palette.some((c) => c.hex === '#123456' || c.hex === '#ABCDEF')).toBe(true)
     expect(t.fonts.heading).toBe('Poppins') // unknown font → default
     expect(t.fonts.body).toBe('Inter')
-    expect(t.name).toBe('AI theme')
+    expect(t.name).toBe('سمة الذكاء الاصطناعي')
   })
 
   it('contrast guard swaps unreadable ink', () => {

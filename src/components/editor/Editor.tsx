@@ -39,6 +39,7 @@ import { toast } from '@/hooks/use-toast'
 import type { ImageElement, PageData } from '@/lib/types'
 import { ensureDocumentFonts } from '@/lib/fonts/loader'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 const CanvasStage = dynamic(() => import('./canvas/CanvasStage'), { ssr: false })
 
@@ -208,7 +209,7 @@ export default function Editor() {
         if (saved.aiProvenance !== undefined || saved.aiProvenanceRejected !== undefined) {
           if (saved.aiProvenanceRejected) {
             toast({
-              title: 'AI contract not saved',
+              title: t("editor.ai_contract_not_saved"),
               description: saved.aiProvenanceRejected.slice(0, 160),
               variant: 'destructive',
             })

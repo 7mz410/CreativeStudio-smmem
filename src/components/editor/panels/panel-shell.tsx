@@ -57,7 +57,7 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
               className="flex-1 min-w-0 bg-transparent outline-none text-[13px] placeholder:text-white/35"
               aria-label={t("panel-shell.search_2", { v1: title })}
             />
-            <button className="w-6 h-6 rounded-full flex items-center justify-center text-white/40 hover:text-white shrink-0" aria-label="Describe with AI" title="Describe with AI">
+            <button className="w-6 h-6 rounded-full flex items-center justify-center text-white/40 hover:text-white shrink-0" aria-label={t("panel-shell.describe_with_ai")} title={t("panel-shell.describe_with_ai")}>
               <Mic size={13} />
             </button>
           </div>
@@ -67,8 +67,8 @@ export function PanelShell({ title, subtitle, searchPlaceholder, onSearch, searc
             <button
               className="flex-1 h-10  rounded-s-xl  rounded-e-none border border-white/12 bg-white/[0.05] hover:bg-white/10 text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
               onClick={submit}
-              aria-label="Generate with AI"
-              title="Generate with AI (open-source roadmap)"
+              aria-label={t("aivideo-card.generate_with_ai")}
+              title={t("panel-shell.generate_with_ai_open_source_roadmap")}
             >
               <Sparkles size={14} className="text-[#02C0CC]" /> {t("image-ai.generate")}
             </button>
