@@ -16,6 +16,7 @@ import {
   type PageData,
 } from '@/lib/types'
 import { FONT_CLASS_MAP, type MagicLayerAnalysis, type MagicRegion } from './types'
+import { t } from "@/lib/i18n";
 
 export interface MagicLayersReconstruction {
   /** the page background to apply */
@@ -198,7 +199,7 @@ async function regionToElement(
       radius: 0,
       naturalWidth: crop.width,
       naturalHeight: crop.height,
-      name: region.subject ? `Image — ${region.subject.slice(0, 24)}` : 'Image region',
+      name: region.subject ? `Image — ${region.subject.slice(0, 24)}` : t("reconstruct.image_region"),
       magicLayer: meta,
     } satisfies ImageElement
   }
@@ -213,7 +214,7 @@ async function regionToElement(
     })
     el.fill = region.color ?? '#00C4CC'
     el.cornerRadius = region.shape === 'rounded-rect' ? Math.min(24, Math.round(Math.min(w, h) * 0.2)) : 0
-    el.name = region.type === 'decoration' ? 'Decoration' : `Shape — ${shape}`
+    el.name = region.type === 'decoration' ? t("magic-layers-dialog.decoration") : `Shape — ${shape}`
     el.magicLayer = meta
     return el
   }

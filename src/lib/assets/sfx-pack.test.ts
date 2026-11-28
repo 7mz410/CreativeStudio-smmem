@@ -58,7 +58,7 @@ describe('sfx pack catalogue', () => {
     expect(isSfxId('not-a-sound')).toBe(false)
     expect(isSfxId(42)).toBe(false)
     expect(isSfxId(undefined)).toBe(false)
-    expect(sfxById('pop')?.label).toBe('Pop')
+    expect(sfxById('pop')?.label).toBe('قفزة')
     expect(sfxById('missing')).toBeUndefined()
     expect(sfxUrl('pop')).toBe('/sfx/pop.wav')
   })

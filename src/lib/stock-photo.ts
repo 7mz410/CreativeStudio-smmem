@@ -56,6 +56,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { effectiveStockKeys } from '@/lib/admin/config'
+import { t } from "@/lib/i18n";
 
 export type StockPhotoProvider = 'pexels' | 'pixabay'
 
@@ -209,7 +210,7 @@ function parsePexels(body: unknown): StockPhotoResult[] {
     const credit = sanitizeCredit({
       provider: 'Pexels',
       author:
-        typeof photo.photographer === 'string' && photo.photographer ? photo.photographer : 'Pexels creator',
+        typeof photo.photographer === 'string' && photo.photographer ? photo.photographer : t("stock-photo.pexels_creator"),
       license: 'Pexels License',
       url: photo.url,
     })
@@ -264,7 +265,7 @@ function parsePixabay(body: unknown): StockPhotoResult[] {
     if (!ladder) continue
     const credit = sanitizeCredit({
       provider: 'Pixabay',
-      author: typeof hit.user === 'string' && hit.user ? hit.user : 'Pixabay creator',
+      author: typeof hit.user === 'string' && hit.user ? hit.user : t("stock-photo.pixabay_creator"),
       license: 'Pixabay Content License',
       url: hit.pageURL,
     })

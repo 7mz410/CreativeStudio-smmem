@@ -33,6 +33,7 @@ import { fitFontSize } from '@/lib/text-fit'
 import { layoutListLines } from '@/lib/list-text'
 import { WebMMuxer } from '@/lib/webm-muxer'
 import { isSfxId, sfxUrl } from '@/lib/assets/sfx-pack'
+import { t } from "@/lib/i18n";
 
 export interface VideoExportOptions {
   designWidth: number
@@ -58,13 +59,13 @@ export interface VideoExportResult {
 export function detectVideoFormat(): { mimeType: string; extension: string; label: string; audio: boolean } | null {
   if (typeof MediaRecorder === 'undefined') return null
   const candidates: { mimeType: string; extension: string; label: string; audio: boolean }[] = [
-    { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', extension: 'mp4', label: 'MP4 (H.264 + AAC)', audio: true },
-    { mimeType: 'video/webm;codecs=vp9,opus', extension: 'webm', label: 'WebM (VP9 + Opus)', audio: true },
-    { mimeType: 'video/webm;codecs=vp8,opus', extension: 'webm', label: 'WebM (VP8 + Opus)', audio: true },
-    { mimeType: 'video/mp4;codecs=avc1.42E01E', extension: 'mp4', label: 'MP4 (H.264)', audio: false },
+    { mimeType: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', extension: 'mp4', label: "MP4 (H.264 + AAC)", audio: true },
+    { mimeType: 'video/webm;codecs=vp9,opus', extension: 'webm', label: "WebM (VP9 + Opus)", audio: true },
+    { mimeType: 'video/webm;codecs=vp8,opus', extension: 'webm', label: "WebM (VP8 + Opus)", audio: true },
+    { mimeType: 'video/mp4;codecs=avc1.42E01E', extension: 'mp4', label: "MP4 (H.264)", audio: false },
     { mimeType: 'video/mp4', extension: 'mp4', label: 'MP4', audio: false },
-    { mimeType: 'video/webm;codecs=vp9', extension: 'webm', label: 'WebM (VP9)', audio: false },
-    { mimeType: 'video/webm;codecs=vp8', extension: 'webm', label: 'WebM (VP8)', audio: false },
+    { mimeType: 'video/webm;codecs=vp9', extension: 'webm', label: "WebM (VP9)", audio: false },
+    { mimeType: 'video/webm;codecs=vp8', extension: 'webm', label: "WebM (VP8)", audio: false },
     { mimeType: 'video/webm', extension: 'webm', label: 'WebM', audio: false },
   ]
   for (const c of candidates) {
@@ -1255,9 +1256,9 @@ export function chooseVideoExportEngine(inputs: VideoEngineInputs): VideoExportE
     if (hasTimelineAudio) {
       return {
         engine: 'webcodecs',
-        reason: inputs.mediaRecorder
-          ? 'audio-preserving MediaRecorder unavailable here — exporting silent via WebCodecs'
-          : 'MediaRecorder unavailable — WebCodecs is the only engine in this browser',
+        reason: inputs.mediaRecorder // i18n-ignore
+          ? "audio-preserving MediaRecorder unavailable here — exporting silent via WebCodecs" // i18n-ignore: ExportDialog matches this text
+          : "MediaRecorder unavailable — WebCodecs is the only engine in this browser",
       }
     }
     return { engine: 'webcodecs', reason: 'frame-exact VP9/VP8 WebM at an explicit bitrate' }

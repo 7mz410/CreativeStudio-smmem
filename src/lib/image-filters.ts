@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 /**
  * v0.14 (D4): the image filter gallery — one pure pixel pipeline that
  * every renderer shares.
@@ -31,14 +32,14 @@ export interface ImageFilterPreset {
 }
 
 export const IMAGE_FILTER_PRESETS: readonly ImageFilterPreset[] = [
-  { id: 'none', label: 'Original', hint: 'No filter' },
-  { id: 'grayscale', label: 'Mono', hint: 'Classic black & white' },
-  { id: 'warm', label: 'Warm', hint: 'Golden-hour warmth' },
-  { id: 'cool', label: 'Cool', hint: 'Bluish shadows' },
-  { id: 'vintage', label: 'Vintage', hint: 'Faded warm print' },
-  { id: 'blur', label: 'Blur', hint: 'Soft gaussian blur' },
-  { id: 'sharpen', label: 'Sharpen', hint: 'Crisper edges' },
-  { id: 'vignette', label: 'Vignette', hint: 'Darkened corners' },
+  { id: 'none', label: t("crop-dialog.original"), hint: t("image-filters.no_filter") },
+  { id: 'grayscale', label: t("image-filters.mono"), hint: t("image-filters.classic_black_white") },
+  { id: 'warm', label: t("image-filters.warm"), hint: t("image-filters.golden_hour_warmth") },
+  { id: 'cool', label: t("image-filters.cool"), hint: t("image-filters.bluish_shadows") },
+  { id: 'vintage', label: t("image-filters.vintage"), hint: t("image-filters.faded_warm_print") },
+  { id: 'blur', label: t("image-filters.blur"), hint: t("image-filters.soft_gaussian_blur") },
+  { id: 'sharpen', label: t("image-filters.sharpen"), hint: t("image-filters.crisper_edges") },
+  { id: 'vignette', label: t("image-filters.vignette"), hint: t("image-filters.darkened_corners") },
 ] as const
 
 const PRESET_IDS = new Set(IMAGE_FILTER_PRESETS.map((p) => p.id))

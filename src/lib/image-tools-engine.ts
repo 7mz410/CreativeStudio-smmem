@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n";
 // ─────────────────────────────────────────────────────────────
 // Image-tools engine preference (v0.22, user request).
 //
@@ -22,8 +23,8 @@ const STORAGE_KEY = 'canvix.image-tools.engine'
 
 /** The engines shown in the tool popovers, in UI order. */
 export const IMAGE_TOOL_ENGINES: readonly { id: ImageToolsEngine; label: string; hint: string }[] = [
-  { id: 'provider', label: 'Provider', hint: 'AI provider — server-side, nothing downloads' },
-  { id: 'device', label: 'This device', hint: 'Runs locally in your browser — works offline' },
+  { id: 'provider', label: t("ai-config.provider"), hint: t("image-tools-engine.ai_provider_server_side_nothing_download") },
+  { id: 'device', label: t("image-tools-engine.this_device"), hint: t("image-tools-engine.runs_locally_in_your_browser_works_offli") },
 ] as const
 
 function storage(): Storage | null {

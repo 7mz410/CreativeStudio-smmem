@@ -9,6 +9,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { AnyElement, LineElement, PageData, ShapeElement, TableElement, TextElement } from './types'
+import { t } from "@/lib/i18n";
 
 /** Palette roles the model may assign (fixed vocabulary). */
 export type ThemeRole = 'background' | 'surface' | 'ink' | 'inkSoft' | 'accent' | 'accentSoft'
@@ -107,7 +108,7 @@ export function normalizeTheme(raw: unknown, fonts: readonly string[]): Theme {
   }
   const fontsSpec = (spec.fonts ?? {}) as Record<string, unknown>
   const theme: Theme = {
-    name: typeof spec.name === 'string' && spec.name.trim() ? spec.name.trim().slice(0, 60) : 'AI theme',
+    name: typeof spec.name === 'string' && spec.name.trim() ? spec.name.trim().slice(0, 60) : t("ai-config.ai_theme"),
     mood: typeof spec.mood === 'string' ? spec.mood.slice(0, 120) : undefined,
     palette: THEME_ROLES.map((role) => ({ role, hex: byRole.get(role)! })),
     fonts: {

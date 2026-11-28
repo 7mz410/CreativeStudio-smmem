@@ -3,6 +3,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { AnyElement, GradientFill, PageData } from './types'
+import { t } from "@/lib/i18n";
 
 // ── Fonts (loaded in layout via Google Fonts) ────────────────
 
@@ -382,7 +383,7 @@ export const PRESET_SIZES = [
   { name: 'Instagram post', width: 1080, height: 1080, hint: '1080 × 1080 px' },
   { name: 'Instagram story', width: 1080, height: 1920, hint: '1080 × 1920 px' },
   { name: 'Presentation', width: 1920, height: 1080, hint: '1920 × 1080 px' },
-  { name: 'Poster', width: 1240, height: 1754, hint: 'A4 poster' },
+  { name: 'Poster', width: 1240, height: 1754, hint: t("editor-utils.a4_poster") },
   { name: 'Logo', width: 500, height: 500, hint: '500 × 500 px' },
   { name: 'YouTube thumbnail', width: 1280, height: 720, hint: '1280 × 720 px' },
   { name: 'Facebook cover', width: 1640, height: 856, hint: '1640 × 856 px' },
@@ -395,7 +396,7 @@ export const PRESET_SIZES = [
 export const PRESET_GROUPS: { id: string; label: string; presets: SizePreset[] }[] = [
   {
     id: 'social',
-    label: 'Social media',
+    label: t("editor-utils.social_media"),
     presets: [
       { name: 'Instagram post', width: 1080, height: 1080, hint: '1080 × 1080 px' },
       { name: 'Instagram portrait', width: 1080, height: 1350, hint: '1080 × 1350 px' },
@@ -418,7 +419,7 @@ export const PRESET_GROUPS: { id: string; label: string; presets: SizePreset[] }
   },
   {
     id: 'video',
-    label: 'Video & thumbnails',
+    label: t("editor-utils.video_thumbnails"),
     presets: [
       { name: 'YouTube thumbnail', width: 1280, height: 720, hint: '1280 × 720 px' },
       { name: 'YouTube banner', width: 2560, height: 1440, hint: '2560 × 1440 px' },
@@ -432,41 +433,41 @@ export const PRESET_GROUPS: { id: string; label: string; presets: SizePreset[] }
   },
   {
     id: 'docs',
-    label: 'Presentations & docs',
+    label: t("editor-utils.presentations_docs"),
     presets: [
       { name: 'Presentation 16:9', width: 1920, height: 1080, hint: '1920 × 1080 px' },
       { name: 'Presentation 4:3', width: 1440, height: 1080, hint: '1440 × 1080 px' },
-      { name: 'A4 document', width: 1240, height: 1754, hint: 'A4 portrait' },
-      { name: 'A4 landscape', width: 1754, height: 1240, hint: 'A4 landscape' },
+      { name: 'A4 document', width: 1240, height: 1754, hint: t("editor-utils.a4_portrait") },
+      { name: t("editor-utils.a4_landscape"), width: 1754, height: 1240, hint: t("editor-utils.a4_landscape") },
       { name: 'US Letter doc', width: 1275, height: 1650, hint: '8.5 × 11 in' },
-      { name: 'Resume', width: 1240, height: 1754, hint: 'A4 one-pager' },
-      { name: 'Invoice', width: 1240, height: 1754, hint: 'A4 one-pager' },
-      { name: 'Certificate', width: 1754, height: 1240, hint: 'A4 landscape' },
+      { name: 'Resume', width: 1240, height: 1754, hint: t("editor-utils.a4_one_pager") },
+      { name: 'Invoice', width: 1240, height: 1754, hint: t("editor-utils.a4_one_pager") },
+      { name: 'Certificate', width: 1754, height: 1240, hint: t("editor-utils.a4_landscape") },
       { name: 'Ebook page', width: 1600, height: 2400, hint: '1600 × 2400 px' },
     ],
   },
   {
     id: 'print',
-    label: 'Print',
+    label: t("resize-dialog.print"),
     presets: [
-      { name: 'Poster A4', width: 1240, height: 1754, hint: 'A4 poster' },
-      { name: 'Poster A3', width: 1754, height: 2480, hint: 'A3 poster' },
-      { name: 'Poster 18 × 24 in', width: 1800, height: 2400, hint: '18 × 24 in' },
-      { name: 'Flyer', width: 1240, height: 1754, hint: 'A4 flyer' },
+      { name: 'Poster A4', width: 1240, height: 1754, hint: t("editor-utils.a4_poster") },
+      { name: 'Poster A3', width: 1754, height: 2480, hint: t("editor-utils.a3_poster") },
+      { name: 'Poster 18 × 24 in', width: 1800, height: 2400, hint: t("editor-utils.18_24_in") },
+      { name: 'Flyer', width: 1240, height: 1754, hint: t("editor-utils.a4_flyer") },
       { name: 'Business card', width: 1050, height: 600, hint: '1.75 × 1 in' },
-      { name: 'Business card EU', width: 1004, height: 650, hint: '85 × 55 mm' },
-      { name: 'Postcard', width: 1800, height: 1200, hint: '6 × 4 in' },
-      { name: 'Menu', width: 1240, height: 1754, hint: 'A4 menu' },
+      { name: 'Business card EU', width: 1004, height: 650, hint: t("editor-utils.85_55_mm") },
+      { name: 'Postcard', width: 1800, height: 1200, hint: t("editor-utils.6_4_in") },
+      { name: 'Menu', width: 1240, height: 1754, hint: t("editor-utils.a4_menu") },
       { name: 'Ticket', width: 700, height: 350, hint: '700 × 350 px' },
-      { name: 'Invitation', width: 1050, height: 750, hint: '5 × 7 in at 150 DPI' },
+      { name: 'Invitation', width: 1050, height: 750, hint: t("editor-utils.5_7_in_at_150_dpi") },
       { name: 'Book cover', width: 1600, height: 2400, hint: '1600 × 2400 px' },
       { name: 'Album cover', width: 1400, height: 1400, hint: '1400 × 1400 px' },
-      { name: 'Sticker sheet', width: 1200, height: 1800, hint: 'A4 sheet' },
+      { name: 'Sticker sheet', width: 1200, height: 1800, hint: t("editor-utils.a4_sheet") },
     ],
   },
   {
     id: 'web',
-    label: 'Web & marketing',
+    label: t("editor-utils.web_marketing"),
     presets: [
       { name: 'Web banner', width: 1920, height: 600, hint: '1920 × 600 px' },
       { name: 'Hero header', width: 2560, height: 1440, hint: '2560 × 1440 px' },

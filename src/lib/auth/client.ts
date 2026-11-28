@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useState } from 'react'
+import { t } from "@/lib/i18n";
 
 export interface AuthUser {
   id: string
@@ -81,7 +82,7 @@ export function useAuth(): AuthState & {
   /** returns an error message, or null on success */
   const login = useCallback(async (username: string, password: string): Promise<string | null> => {
     const { ok, data } = await postJson('/api/auth/login', { username, password })
-    if (!ok) return typeof data.error === 'string' ? data.error : 'Sign-in failed.'
+    if (!ok) return typeof data.error === 'string' ? data.error : t("client.sign_in_failed")
     setState({ user: data.user as AuthUser, loading: false })
     return null
   }, [])
@@ -89,7 +90,7 @@ export function useAuth(): AuthState & {
   /** returns an error message, or null on success */
   const register = useCallback(async (username: string, password: string): Promise<string | null> => {
     const { ok, data } = await postJson('/api/auth/register', { username, password })
-    if (!ok) return typeof data.error === 'string' ? data.error : 'Could not create the account.'
+    if (!ok) return typeof data.error === 'string' ? data.error : t("client.could_not_create_the_account")
     setState({ user: data.user as AuthUser, loading: false })
     return null
   }, [])

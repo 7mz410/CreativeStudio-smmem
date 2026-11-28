@@ -16,6 +16,7 @@ import type {
   PageData,
   PageTransition,
 } from '@/lib/types'
+import { t } from "@/lib/i18n";
 
 // ── easings ──────────────────────────────────────────────────
 
@@ -268,22 +269,22 @@ export function clearPageAnimations(page: PageData): PageData {
 
 /** Human labels for the animation panel. */
 export const ANIMATION_KINDS: { kind: AnimationKind; label: string; hint: string }[] = [
-  { kind: 'none', label: 'None', hint: 'Remove animation' },
-  { kind: 'fade', label: 'Fade', hint: 'Softly fades in' },
-  { kind: 'rise', label: 'Rise', hint: 'Floats up into place' },
-  { kind: 'pan', label: 'Pan', hint: 'Slides in from an edge' },
-  { kind: 'pop', label: 'Pop', hint: 'Springy scale-in' },
-  { kind: 'wipe', label: 'Wipe', hint: 'Reveals from an edge' },
-  { kind: 'zoom', label: 'Zoom', hint: 'Scales up into view' },
-  { kind: 'rotate', label: 'Rotate', hint: 'Spins in' },
-  { kind: 'breathe', label: 'Breathe', hint: 'Gently pulses (loops)' },
+  { kind: 'none', label: t("animate-panel.none"), hint: t("animations.remove_animation") },
+  { kind: 'fade', label: t("animations.fade"), hint: t("animations.softly_fades_in") },
+  { kind: 'rise', label: t("animations.rise"), hint: t("animations.floats_up_into_place") },
+  { kind: 'pan', label: t("animations.pan"), hint: t("animations.slides_in_from_an_edge") },
+  { kind: 'pop', label: t("animations.pop"), hint: t("animations.springy_scale_in") },
+  { kind: 'wipe', label: t("animations.wipe"), hint: t("animations.reveals_from_an_edge") },
+  { kind: 'zoom', label: t("animations.zoom"), hint: t("animations.scales_up_into_view") },
+  { kind: 'rotate', label: t("properties-bar.rotate"), hint: t("animations.spins_in") },
+  { kind: 'breathe', label: t("animations.breathe"), hint: t("animations.gently_pulses_loops") },
 ]
 
 export const TRANSITION_KINDS: { kind: 'none' | 'fade' | 'slide' | 'morph'; label: string; hint: string }[] = [
-  { kind: 'none', label: 'None', hint: 'Instant cut' },
-  { kind: 'fade', label: 'Fade', hint: 'Crossfade between pages' },
-  { kind: 'slide', label: 'Slide', hint: 'Slides across' },
-  { kind: 'morph', label: 'Morph', hint: 'Zoom + fade blend' },
+  { kind: 'none', label: t("animate-panel.none"), hint: t("animations.instant_cut") },
+  { kind: 'fade', label: t("animations.fade"), hint: t("animations.crossfade_between_pages") },
+  { kind: 'slide', label: t("animations.slide"), hint: t("animations.slides_across") },
+  { kind: 'morph', label: t("animations.morph"), hint: t("animations.zoom_fade_blend") },
 ]
 
 /** normalize/clamp an incoming animation config (used by store + AI actions) */

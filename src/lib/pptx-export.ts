@@ -42,6 +42,7 @@ import {
   type EmbeddedFontFace,
 } from '@/lib/pptx/parts'
 import { mapSlide, type MappedSlide, type PptxMediaBag, type SlideMapContext } from '@/lib/pptx/slide-mapper'
+import { t } from "@/lib/i18n";
 
 export interface PptxExportOptions {
   designWidth: number
@@ -258,7 +259,7 @@ export async function exportDesignToPptx(opts: PptxExportOptions): Promise<PptxE
     contentTypesXml(slideParts, notesParts, { fonts: fontBytes.length, sounds }),
   )
   await zip.addText('_rels/.rels', rootRelsXml())
-  await zip.addText('docProps/core.xml', corePropsXml(opts.title ?? 'Smmem design'))
+  await zip.addText('docProps/core.xml', corePropsXml(opts.title ?? t("pdf-export.smmem_design")))
   await zip.addText('docProps/app.xml', appPropsXml(n))
   await zip.addText(
     'ppt/presentation.xml',
