@@ -1066,7 +1066,7 @@ export default function CanvasStage() {
           {linkOpen && (
             <span className="cv-rich-link-pop" role="dialog" aria-label={t("canvas-stage.link_editor")}>
               <input
-                aria-label="Link URL"
+                aria-label={t("canvas-stage.link_url")}
                 placeholder="https://…"
                 value={linkDraft}
                 onChange={(e) => setLinkDraft(e.target.value)}
