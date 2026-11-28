@@ -28,6 +28,8 @@
   },
   "dependencies": {
     "@imgly/background-removal": "^1.7.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "@prisma/adapter-neon": "^6.19.3",
     "@prisma/adapter-pg": "^6.16.0",
     "@prisma/client": "^6.16.0",
     "@radix-ui/react-dialog": "^1.1.14",

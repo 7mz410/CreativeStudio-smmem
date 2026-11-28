@@ -1,4 +1,5 @@
 import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaNeon } from '@prisma/adapter-neon'
 import { PrismaClient } from '@/generated/prisma/client'
 import { applyDatabaseUrlDefaults, driverConnectionString } from '@/lib/db-url'
 
@@ -21,8 +22,14 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
 }
 
+// smmem: Mada shared hosting blocks outbound 5432, so Neon goes over its
+// WebSocket driver on 443 (Node 22 has a global WebSocket).
+const useNeonWs = /\.neon\.tech/.test(process.env.DATABASE_URL ?? '')
+
 function createDb(): PrismaClient {
-  const adapter = new PrismaPg({
+  const adapter = useNeonWs
+    ? new PrismaNeon({ connectionString: driverConnectionString(process.env.DATABASE_URL) })
+    : new PrismaPg({
     connectionString: driverConnectionString(process.env.DATABASE_URL),
     max: 1,
     // ── v0.10.1 pool hardening (production incident 2026-10-29) ──
