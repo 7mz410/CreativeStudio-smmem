@@ -102,7 +102,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
           <div key={t.root.id} className="pointer-events-auto absolute" style={{ left: pan.x + pos.x * zoom, top: pan.y + pos.y * zoom }}>
             <button
               className={cn(
-                'flex items-center gap-1 rounded-full h-8 pl-1.5 pr-2.5 shadow-lg transition-all -translate-y-1/2 cursor-pointer',
+                'flex items-center gap-1 rounded-full h-8 ps-1.5 pe-2.5 shadow-lg transition-all -translate-y-1/2 cursor-pointer',
                 t.root.resolved ? 'bg-emerald-600/90 text-white' : 'bg-[#2A6EF4] text-white hover:bg-[#2A6EF4]/90'
               )}
               style={{ transform: `translate(0, -50%) scale(${Math.max(0.75, Math.min(1.4, zoom))})` }}
@@ -118,7 +118,7 @@ export function CommentPins({ pan, zoom }: { pan: { x: number; y: number }; zoom
 
             {/* thread bubble */}
             {open && (
-              <div className="absolute left-0 top-6 w-64 rounded-xl bg-[#16181D] border border-white/15 shadow-2xl p-2.5 z-30" style={{ transform: `scale(${Math.max(0.8, Math.min(1.2, zoom))})`, transformOrigin: 'top left' }}>
+              <div className="absolute start-0 top-6 w-64 rounded-xl bg-[#16181D] border border-white/15 shadow-2xl p-2.5 z-30" style={{ transform: `scale(${Math.max(0.8, Math.min(1.2, zoom))})`, transformOrigin: 'top left' }}>
                 <ThreadBubble thread={t} designId={designId} />
               </div>
             )}
@@ -255,7 +255,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
       </div>
       <p className="text-[12px] text-white/80 break-words">{root.body}</p>
       {replies.map((r) => (
-        <div key={r.id} className="mt-1.5 pl-2 border-l border-white/10">
+        <div key={r.id} className="mt-1.5 ps-2  border-s border-white/10">
           <div className="flex items-center gap-1.5">
             <span className="text-[10px] font-semibold text-white/70">{r.authorName}</span>
             <span className="text-[9px] text-white/30">{timeAgo(r.createdAt)}</span>
@@ -287,7 +287,7 @@ function ThreadBubble({ thread, designId }: { thread: ReturnType<typeof buildThr
             <X size={10} /> Delete
           </button>
         )}
-        <span className="ml-auto text-[9px] text-white/25 flex items-center gap-0.5">
+        <span className="ms-auto text-[9px] text-white/25 flex items-center gap-0.5">
           <MessageSquare size={8} /> {replies.length + 1}
         </span>
       </div>

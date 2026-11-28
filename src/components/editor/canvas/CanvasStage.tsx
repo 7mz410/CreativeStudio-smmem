@@ -793,7 +793,7 @@ export default function CanvasStage() {
           fontWeight: cell?.bold || isHeader ? 700 : 400,
           color: isHeader ? (editingTable.headerTextColor ?? '#FFFFFF') : editingTable.textColor,
           background: (cell?.fill ?? (isHeader ? editingTable.headerFill : editingTable.fill)) === 'transparent' ? 'rgba(255,255,255,0.06)' : (cell?.fill ?? (isHeader ? editingTable.headerFill : '#FFFFFF')),
-          textAlign: 'left' as const,
+          textAlign: "start" as const,
           lineHeight: 1.2,
           padding: '0 10px',
           borderRadius: 4,
@@ -817,7 +817,7 @@ export default function CanvasStage() {
         lineHeight: `${editingText.lineHeight}`,
         letterSpacing: `${editingText.letterSpacing * zoom}px`,
         color: editingText.fill,
-        textAlign: editingText.align === 'justify' ? 'left' : editingText.align,
+        textAlign: editingText.align === "justify" ? "left" : editingText.direction === "rtl" && editingText.align === "left" ? "right" : editingText.align,
         // v0.18 (Wave 3): bidi base direction — the browser applies the
         // Unicode bidi algorithm per the textarea's dir while typing
         direction: editingText.direction === 'rtl' ? 'rtl' : 'ltr',

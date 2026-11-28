@@ -788,7 +788,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
 
 
       {/* thread */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto min-h-0 space-y-3 pr-0.5 px-3 py-3" data-testid="agent-thread">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto min-h-0 space-y-3 pe-0.5 px-3 py-3" data-testid="agent-thread">
         {turns.length === 0 && !busy && (
           <div className="pt-6 text-center">
             <div className="mx-auto mb-3 w-11 h-11 rounded-2xl bg-[#7630D7]/15 flex items-center justify-center">
@@ -863,7 +863,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                       <div key={j} className="text-[11.5px] leading-relaxed">
                         <span
                           className={cn(
-                            'inline-block px-1.5 rounded text-[10px] font-bold mr-1.5',
+                            'inline-block px-1.5 rounded text-[10px] font-bold me-1.5',
                             f.severity === 'P0' && 'bg-red-500/20 text-red-300',
                             f.severity === 'P1' && 'bg-amber-500/20 text-amber-300',
                             f.severity === 'P2' && 'bg-blue-500/20 text-blue-300',
@@ -973,7 +973,7 @@ export function AssistantApp({ onClose }: AppPanelProps) {
                     · {liveUsage.toolCalls} tools · {Math.round(liveUsage.elapsedMs / 1000)}s
                   </span>
                 )}
-                <button onClick={stop} className="ml-auto flex items-center gap-1 px-2 h-6 rounded-full bg-red-500/15 text-red-300 text-[10.5px] font-semibold hover:bg-red-500/25 transition-colors">
+                <button onClick={stop} className="ms-auto flex items-center gap-1 px-2 h-6 rounded-full bg-red-500/15 text-red-300 text-[10.5px] font-semibold hover:bg-red-500/25 transition-colors">
                   <Square size={9} /> {tx("assistant-app.stop")}
                 </button>
               </div>

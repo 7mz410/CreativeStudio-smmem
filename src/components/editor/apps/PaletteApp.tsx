@@ -101,7 +101,7 @@ export function PaletteApp({ onClose }: AppPanelProps) {
         ))}
         <button
           onClick={() => regen()}
-          className="ml-auto h-7 w-7 rounded-full border border-white/12 text-white/70 hover:text-white hover:border-white/30 flex items-center justify-center"
+          className="ms-auto h-7 w-7 rounded-full border border-white/12 text-white/70 hover:text-white hover:border-white/30 flex items-center justify-center"
           title={t("palette-app.regenerate")}
           aria-label={t("palette-app.regenerate_palette")}
         >

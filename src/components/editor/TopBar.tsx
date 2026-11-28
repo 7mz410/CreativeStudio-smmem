@@ -107,7 +107,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={toggleRulers}>
             <Ruler size={15} /> {showRulers ? t("top-bar.hide_rulers") : t("top-bar.show_rulers")}
-            <span className="ml-auto text-[10px] text-white/40 font-semibold">⇧R</span>
+            <span className="ms-auto text-[10px] text-white/40 font-semibold">⇧R</span>
           </DropdownMenuItem>
           <DropdownMenuItem className="gap-2" onClick={() => setVersionsOpen(true)}>
             <History size={15} /> {t("top-bar.version_history")}
@@ -166,7 +166,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       </DropdownMenu>
 
       {/* title + save state */}
-      <div className="flex items-center gap-2 min-w-0 ml-1">
+      <div className="flex items-center gap-2 min-w-0 ms-1">
         <input
           value={name}
           onChange={(e) => rename(e.target.value)}
@@ -196,7 +196,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
       </>
       )}
 
-      <div className="ml-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
+      <div className="ms-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
         {/* v0.5: collaborators + connection status */}
         <PresenceAvatars />
         <Button variant="ghost" size="icon" className="rounded-lg text-white hover:bg-white/15 hover:text-white" onClick={undo} disabled={!canUndo} aria-label={t("top-bar.undo")} title="Undo (Ctrl+Z)">
@@ -208,7 +208,7 @@ export function TopBar({ onSave, onShortcuts }: { onSave: () => Promise<void>; o
         <Button variant="ghost" size="icon" className={cn('relative rounded-lg hover:bg-white/15 hover:text-white', commentsOpen ? 'text-white bg-white/15' : 'text-white')} onClick={() => { toggleComments(); if (!commentsOpen && designId) markAllCommentsRead(designId) }} aria-label={t("top-bar.comments")} title={t("top-bar.comments")}>
           <MessageCircle size={17} className={cn(commentsOpen && 'fill-white/20')} />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF5C8A] text-white text-[9px] font-bold flex items-center justify-center">
+            <span className="absolute -top-0.5 -end-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF5C8A] text-white text-[9px] font-bold flex items-center justify-center">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}

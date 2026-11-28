@@ -159,7 +159,7 @@ export function TemplatesPanel() {
                   {userTemplates.map((u) => (
                     <div
                       key={u.id}
-                      className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
+                      className="group relative  text-start rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
                       aria-label={tx("templates-panel.your_template", { v1: u.name })}
                     >
                       <button className="block w-full" onClick={() => applyUserTemplate(u)} aria-label={tx("brand-panel.apply", { v1: u.name })}>
@@ -226,7 +226,7 @@ export function TemplatesPanel() {
       {fillTarget && fillTarget.fields && (
         <>
           <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px]" onClick={() => setFillTarget(null)} />
-          <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
+          <div className="fixed z-[76] start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] max-h-[86vh] overflow-y-auto cv-scroll rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-1">
               <span className="text-sm font-bold text-white truncate">{fillTarget.name}</span>
               <button className="text-white/60 hover:text-white" onClick={() => setFillTarget(null)} aria-label={tx("templates-panel.close_fill_dialog")}>
@@ -263,7 +263,7 @@ export function TemplatesPanel() {
       {preview && (
         <>
           <div className="fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px]" onClick={() => setPreview(null)} />
-          <div className="fixed z-[76] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,92vw)] rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
+          <div className="fixed z-[76] start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(520px,92vw)] rounded-2xl bg-[#16181D] border border-white/12 shadow-2xl p-4">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white truncate">{preview.name}</span>
@@ -344,7 +344,7 @@ const LazyPreview = memo(function LazyPreview({ page, width, height }: { page: i
 const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: TemplateDef; onApply: () => void; onPreview: () => void }) {
   return (
     <div
-      className="group relative text-left rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
+      className="group relative  text-start rounded-lg overflow-hidden border border-white/10 hover:border-[#7630D7] transition-all"
       aria-label={tx("templates-panel.template", { v1: t.name })}
     >
       <button className="block w-full" onClick={onPreview} aria-label={`Preview ${t.name}`}>
@@ -354,7 +354,7 @@ const TemplateCard = memo(function TemplateCard({ t, onApply, onPreview }: { t: 
       </button>
       {/* v0.7: premium quality badge — a label, never a paywall */}
       {t.badge === 'premium' && (
-        <span className="absolute top-1.5 left-1.5 flex items-center gap-1 text-[9px] font-bold text-[#F5C518] bg-black/70 backdrop-blur-sm border border-[#F5C518]/30 rounded-full px-1.5 py-0.5 pointer-events-none">
+        <span className="absolute top-1.5 start-1.5 flex items-center gap-1 text-[9px] font-bold text-[#F5C518] bg-black/70 backdrop-blur-sm border border-[#F5C518]/30 rounded-full px-1.5 py-0.5 pointer-events-none">
           <Gem size={9} /> PREMIUM
         </span>
       )}

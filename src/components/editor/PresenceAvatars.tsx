@@ -29,7 +29,7 @@ export function PresenceAvatars() {
   const me = getIdentity()
 
   return (
-    <div className="flex items-center gap-2 mr-1">
+    <div className="flex items-center gap-2 me-1">
       {/* v0.10: recovered offline work notice */}
       {offlineRestored && (
         <span
@@ -71,7 +71,7 @@ export function PresenceAvatars() {
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <button
-            className="flex items-center -space-x-1.5 pr-1.5 cursor-pointer group"
+            className="flex items-center -space-x-1.5 pe-1.5 cursor-pointer group"
             aria-label={`Collaborators (${collaborators.length + 1})`}
           >
             {/* local identity first */}

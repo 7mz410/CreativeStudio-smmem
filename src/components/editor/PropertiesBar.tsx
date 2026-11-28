@@ -119,7 +119,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
           <FontDropdown value={text.fontFamily} onChange={(f) => update(ids, { fontFamily: f })} />
           {/* size stepper */}
           <div className="flex items-center shrink-0">
-            <TBtn onClick={() => update(ids, { fontSize: Math.max(6, text.fontSize - 2) })} title={t("properties-bar.decrease_font_size")} ariaLabel="Decrease font size" className="!rounded-r-none">
+            <TBtn onClick={() => update(ids, { fontSize: Math.max(6, text.fontSize - 2) })} title={t("properties-bar.decrease_font_size")} ariaLabel="Decrease font size" className="! rounded-e-none">
               <Minus size={14} />
             </TBtn>
             <input
@@ -132,7 +132,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
               className="h-8 w-10 bg-white/[0.06] border-y border-white/10 text-white text-[12px] text-center outline-none focus:border-[#7630D7] [color-scheme:dark]"
               aria-label={t("properties-bar.font_size")}
             />
-            <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title={t("properties-bar.increase_font_size")} ariaLabel="Increase font size" className="!rounded-l-none">
+            <TBtn onClick={() => update(ids, { fontSize: Math.min(400, text.fontSize + 2) })} title={t("properties-bar.increase_font_size")} ariaLabel="Increase font size" className="! rounded-s-none">
               <Plus size={14} />
             </TBtn>
           </div>
@@ -196,7 +196,7 @@ export function ContextToolbar({ variant = 'topbar' }: { variant?: 'topbar' | 'm
                     onClick={() => update(ids, { align: a })}
                     className={cn('flex items-center justify-center gap-1.5 h-8 rounded-lg text-[11px] font-medium capitalize', text.align === a ? 'bg-white/[0.16] text-white' : 'text-white/75 hover:bg-white/[0.08]')}
                   >
-                    <I size={13} /> <span className="w-[42px] text-left">{a}</span>
+                    <I size={13} /> <span className="w-[42px]  text-start">{a}</span>
                   </button>
                 )
               })}
@@ -753,10 +753,10 @@ function TableToolbar({ table, ids }: { table: TableElement; ids: string[] }) {
 
   return (
     <>
-      <TBtn onClick={addRow} title={t("properties-bar.add_row")} ariaLabel="Add row"><Rows3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={removeRow} title={t("properties-bar.remove_row")} ariaLabel="Remove row"><Rows3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={addCol} title={t("properties-bar.add_column")} ariaLabel="Add column"><Columns3 size={15} /><Plus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
-      <TBtn onClick={removeCol} title={t("properties-bar.remove_column")} ariaLabel="Remove column"><Columns3 size={15} /><Minus size={9} className="-ml-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={addRow} title={t("properties-bar.add_row")} ariaLabel="Add row"><Rows3 size={15} /><Plus size={9} className="-ms-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={removeRow} title={t("properties-bar.remove_row")} ariaLabel="Remove row"><Rows3 size={15} /><Minus size={9} className="-ms-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={addCol} title={t("properties-bar.add_column")} ariaLabel="Add column"><Columns3 size={15} /><Plus size={9} className="-ms-1.5 -mb-1.5" /></TBtn>
+      <TBtn onClick={removeCol} title={t("properties-bar.remove_column")} ariaLabel="Remove column"><Columns3 size={15} /><Minus size={9} className="-ms-1.5 -mb-1.5" /></TBtn>
       <ToolbarPopover trigger={(open) => (
         <button className="cv-tbtn gap-1 !px-2.5" data-active={open} aria-label={t("properties-bar.table_style")} title={t("properties-bar.table_style")}>
           <Palette size={14} /> <span className="text-[12px] hidden lg:inline">{t("properties-bar.style")}</span>
@@ -1172,7 +1172,7 @@ function NumField({ label, value, onCommit, suffix }: { label: string; value: nu
           className="h-7 w-full rounded-lg bg-white/[0.07] border border-white/10 px-1 text-[11px] text-white text-center outline-none focus:border-[#7630D7] [color-scheme:dark]"
           aria-label={label}
         />
-        {suffix && <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[9px] text-white/35 pointer-events-none">{suffix}</span>}
+        {suffix && <span className="absolute end-1.5 top-1/2 -translate-y-1/2 text-[9px] text-white/35 pointer-events-none">{suffix}</span>}
       </span>
     </label>
   )
@@ -1387,7 +1387,7 @@ function ChartToolbar({ chart, ids }: { chart: ChartElement; ids: string[] }) {
         <div className="flex items-center gap-2 mb-2">
           <span className="text-[11px] text-white/60">{t("properties-bar.panel")}</span>
           <ColorMenu value={chart.fill} onChange={(c, committed) => committed ? update(ids, { fill: c }) : updateLive(ids, { fill: c })} title={t("properties-bar.chart_background")} />
-          <span className="text-[11px] text-white/60 ml-2">{t("ai-config.text")}</span>
+          <span className="text-[11px] text-white/60 ms-2">{t("ai-config.text")}</span>
           <ColorMenu value={chart.textColor} onChange={(c, committed) => committed ? update(ids, { textColor: c }) : updateLive(ids, { textColor: c })} title={t("properties-bar.text_colour")} />
         </div>
         <SliderRow
@@ -1522,7 +1522,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
     <div>
       <div className="text-[12px] font-bold text-white/90 mb-2">{t("properties-bar.chart_data")}</div>
       {scatter ? (
-        <div className="max-h-[320px] overflow-y-auto cv-scroll-dark pr-1">
+        <div className="max-h-[320px] overflow-y-auto cv-scroll-dark pe-1">
           {chart.series.map((sr, si) => (
             <div key={si} className="mb-3 pb-2 border-b border-white/[0.07] last:border-b-0">
               <div className="flex items-center gap-1.5 mb-1.5">
@@ -1536,9 +1536,9 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
               </div>
               {Array.from({ length: Math.floor(sr.values.length / 2) }, (_, pi) => (
                 <div key={pi} className="flex items-center gap-1.5 mb-1">
-                  <span className="w-4 text-[10px] text-white/35 text-right">x</span>
+                  <span className="w-4 text-[10px] text-white/35  text-end">x</span>
                   <ChartNumInput value={sr.values[pi * 2] ?? 0} onCommit={(n) => setValue(si, pi * 2, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} x`} />
-                  <span className="w-4 text-[10px] text-white/35 text-right">y</span>
+                  <span className="w-4 text-[10px] text-white/35  text-end">y</span>
                   <ChartNumInput value={sr.values[pi * 2 + 1] ?? 0} onCommit={(n) => setValue(si, pi * 2 + 1, n)} ariaLabel={`Series ${si + 1} point ${pi + 1} y`} />
                   <TBtn onClick={() => removePoint(si, pi)} title={t("properties-bar.remove_point")} ariaLabel={`Remove point ${pi + 1}`} disabled={sr.values.length <= 4} className="!h-6 !w-6">
                     <Minus size={11} />
@@ -1558,13 +1558,13 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
             <table className="border-collapse text-[12px]">
               <thead>
                 <tr>
-                  <th className="sticky left-0 bg-[#1B1D24] z-10 pr-2 pb-2 text-left text-white/40 font-medium text-[10px] w-[128px]">Series \ Labels</th>
+                  <th className="sticky start-0 bg-[#1B1D24] z-10 pe-2 pb-2  text-start text-white/40 font-medium text-[10px] w-[128px]">Series \ Labels</th>
                   {chart.labels.map((l, i) => (
                     <th key={i} className="px-1 pb-2">
                       <input value={l} onChange={(e) => setLabel(i, e.target.value)} aria-label={t("properties-bar.label", { v1: i + 1 })} className={cn(CV_INPUT_CLS, 'w-16')} />
                     </th>
                   ))}
-                  <th className="pl-1 pb-2 w-[52px]">
+                  <th className="ps-1 pb-2 w-[52px]">
                     <TBtn onClick={addLabel} title={t("properties-bar.add_label")} ariaLabel="Add label" disabled={chart.labels.length >= MAX_CHART_LABELS} className="!h-6 !w-6">
                       <Plus size={11} />
                     </TBtn>
@@ -1579,7 +1579,7 @@ function ChartDataEditor({ chart, ids }: { chart: ChartElement; ids: string[] })
               <tbody>
                 {chart.series.map((sr, si) => (
                   <tr key={si}>
-                    <td className="sticky left-0 bg-[#1B1D24] z-10 pr-2 pb-2">
+                    <td className="sticky start-0 bg-[#1B1D24] z-10 pe-2 pb-2">
                       <div className="flex items-center gap-1">
                         <ColorMenu value={sr.color} onChange={(c, committed) => committed ? update(ids, { series: chart.series.map((x, j) => (j === si ? { ...x, color: c } : x)) }) : setSeriesField(si, { color: c })} title={t("properties-bar.series_colour", { v1: si + 1 })} />
                         <input value={sr.name} onChange={(e) => setSeriesField(si, { name: e.target.value.slice(0, 40) })} aria-label={t("properties-bar.series_name", { v1: si + 1 })} className={cn(CV_INPUT_CLS, 'w-16')} />

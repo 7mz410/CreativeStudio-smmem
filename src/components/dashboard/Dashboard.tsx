@@ -480,7 +480,7 @@ export function Dashboard() {
   return (
     <div className="min-h-screen flex bg-[#1F142E] text-[#EDEEF2]">
       {/* ── Canva-style left rail (desktop) ── */}
-      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229] border-r border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label={t("dashboard.primary")}>
+      <nav className="hidden md:flex w-[72px] shrink-0 flex-col items-center bg-[#1C1229]  border-e border-white/[0.06] py-3 gap-1 sticky top-0 h-screen" aria-label={t("dashboard.primary")}>
         <button
           onClick={() => setCustomOpen(true)}
           className="h-9 w-9 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-lg shadow-[#7630D7]/40 transition-colors"
@@ -550,16 +550,16 @@ export function Dashboard() {
             <Logo size={26} />
           </button>
           <div className="relative flex-1 max-w-md">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-white/40" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("dashboard.search_your_designs")}
-              className="pl-10 h-10 rounded-full bg-white/[0.06] border-white/10 text-white placeholder:text-white/35 focus-visible:ring-[#7630D7]/50 focus-visible:border-[#7630D7]/60"
+              className="ps-10 h-10 rounded-full bg-white/[0.06] border-white/10 text-white placeholder:text-white/35 focus-visible:ring-[#7630D7]/50 focus-visible:border-[#7630D7]/60"
               aria-label={t("dashboard.search_designs")}
             />
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             <Button
               size="sm"
               className="btn-cv rounded-full px-4 gap-1.5 h-10"
@@ -782,7 +782,7 @@ export function Dashboard() {
                 <button
                   onClick={() => startFromTemplate(tpl)}
                   disabled={creating}
-                  className="group text-left w-full"
+                  className="group  text-start w-full"
                   aria-label={t("dashboard.open_template", { v1: tpl.name })}
                 >
                   <div
@@ -791,7 +791,7 @@ export function Dashboard() {
                   >
                     <DesignPreview page={tpl.pages[0]} width={tpl.width} height={tpl.height} />
                     <div className="absolute inset-0 bg-[#7630D7]/0 group-hover:bg-[#7630D7]/15 transition-colors" />
-                    <span className="absolute top-2 right-2 h-6 w-6 rounded-full bg-[#7630D7] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="absolute top-2 end-2 h-6 w-6 rounded-full bg-[#7630D7] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <Plus size={14} />
                     </span>
                     {/* v0.17 (Wave 2): smart templates offer CSV bulk fill */}
@@ -801,7 +801,7 @@ export function Dashboard() {
                         tabIndex={0}
                         onClick={(e) => { e.stopPropagation(); setCsvTarget(tpl); setCsvText('') }}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); setCsvTarget(tpl); setCsvText('') } }}
-                        className="absolute top-2 left-2 h-7 px-2 rounded-full bg-[#02C0CC] text-[#083344] text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                        className="absolute top-2 start-2 h-7 px-2 rounded-full bg-[#02C0CC] text-[#083344] text-[10px] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                         title="Bulk-fill with CSV"
                       >
                         <FileSpreadsheet size={12} /> CSV
@@ -825,7 +825,7 @@ export function Dashboard() {
                 <span key={c} className="h-10 w-10 rounded-xl border border-white/15" style={{ background: c }} aria-label={t("dashboard.brand_color", { v1: c })} />
               ))}
             </div>
-            <div className="flex-1 text-center sm:text-left">
+            <div className="flex-1 text-center sm: text-start">
               <div className="text-sm font-semibold">Set your brand colors &amp; fonts in the editor</div>
               <div className="text-xs text-white/40 mt-0.5">{t("dashboard.open_any_design_brand_tab")}</div>
             </div>
@@ -916,7 +916,7 @@ export function Dashboard() {
               >
                 <button
                   onClick={() => setActiveFolder(f.id)}
-                  className="inline-flex items-center gap-1.5 rounded-l-full pl-3.5 py-1.5 pr-1.5 text-sm font-medium hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5  rounded-s-full ps-3.5 py-1.5 pe-1.5 text-sm font-medium hover:text-white transition-colors"
                   aria-pressed={activeFolder === f.id}
                   aria-label={t("dashboard.open_folder", { v1: f.name })}
                 >
@@ -928,7 +928,7 @@ export function Dashboard() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-6 w-6 rounded-r-full text-white/50 hover:bg-white/10 hover:text-white"
+                      className="h-6 w-6  rounded-e-full text-white/50 hover:bg-white/10 hover:text-white"
                       aria-label={t("dashboard.options_for_folder", { v1: f.name })}
                     >
                       <MoreHorizontal size={13} />
@@ -936,10 +936,10 @@ export function Dashboard() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-40 bg-[#16181D] border-white/10 text-white">
                     <DropdownMenuItem onClick={() => openRenameFolder(f.id, f.name)}>
-                      <Pencil size={14} className="mr-2" /> {t("dashboard.rename")}
+                      <Pencil size={14} className="me-2" /> {t("dashboard.rename")}
                     </DropdownMenuItem>
                     <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => void doDeleteFolder(f.id, f.name)}>
-                      <Trash2 size={14} className="mr-2" /> {t("dashboard.delete_folder")}
+                      <Trash2 size={14} className="me-2" /> {t("dashboard.delete_folder")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -1006,7 +1006,7 @@ export function Dashboard() {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-44 bg-[#16181D] border-white/10 text-white">
                         <DropdownMenuItem onClick={() => openDesign(d.id)}>
-                          <Pencil size={14} className="mr-2" /> {t("apps-panel.open")}
+                          <Pencil size={14} className="me-2" /> {t("apps-panel.open")}
                         </DropdownMenuItem>
                         {user && d.ownerId === null && d.claimable && (
                           <DropdownMenuItem
@@ -1020,14 +1020,14 @@ export function Dashboard() {
                               }
                             }}
                           >
-                            <FolderInput size={14} className="mr-2" /> {t("dashboard.save_to_my_account")}
+                            <FolderInput size={14} className="me-2" /> {t("dashboard.save_to_my_account")}
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuItem onClick={() => { setRenameTarget({ id: d.id, name: d.name }); setRenameValue(d.name) }}>
-                          <Pencil size={14} className="mr-2" /> {t("dashboard.rename")}
+                          <Pencil size={14} className="me-2" /> {t("dashboard.rename")}
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => void doDuplicate(d)}>
-                          <Copy size={14} className="mr-2" /> {t("context-menu.duplicate")}
+                          <Copy size={14} className="me-2" /> {t("context-menu.duplicate")}
                         </DropdownMenuItem>
                         <DropdownMenuSub>
                           <DropdownMenuSubTrigger className="gap-2">
@@ -1058,14 +1058,14 @@ export function Dashboard() {
                               <>
                                 <DropdownMenuSeparator className="bg-white/10" />
                                 <DropdownMenuItem onClick={() => void doMoveDesign(d.id, null, d.name)}>
-                                  <FolderMinus size={14} className="mr-2" /> {t("dashboard.remove_from_folder")}
+                                  <FolderMinus size={14} className="me-2" /> {t("dashboard.remove_from_folder")}
                                 </DropdownMenuItem>
                               </>
                             )}
                           </DropdownMenuSubContent>
                         </DropdownMenuSub>
                         <DropdownMenuItem className="text-red-600 focus:text-red-600" onClick={() => setDeleteTarget(d.id)}>
-                          <Trash2 size={14} className="mr-2" /> Delete
+                          <Trash2 size={14} className="me-2" /> Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -1090,7 +1090,7 @@ export function Dashboard() {
         <section id="cv-trash" className="pt-12 scroll-mt-20">
           <button
             onClick={() => toggleTrash(!trashOpen)}
-            className="flex items-center gap-2 w-full text-left group"
+            className="flex items-center gap-2 w-full  text-start group"
             aria-expanded={trashOpen}
             aria-controls="trash-list"
           >
@@ -1193,7 +1193,7 @@ export function Dashboard() {
       {/* ── Canva-style “Get help” FAB ── */}
       <button
         onClick={() => setHelpOpen(true)}
-        className="fixed bottom-5 right-5 z-50 h-12 w-12 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-xl shadow-[#7630D7]/40 transition-colors"
+        className="fixed bottom-5 end-5 z-50 h-12 w-12 rounded-full bg-[#7630D7] hover:bg-[#8B5CF6] text-white flex items-center justify-center shadow-xl shadow-[#7630D7]/40 transition-colors"
         aria-label={t("dashboard.get_help")}
         title={t("dashboard.get_help")}
       >
@@ -1321,7 +1321,7 @@ export function Dashboard() {
               aria-label={t("dashboard.search_design_sizes")}
             />
           </div>
-          <div className="max-h-[52vh] overflow-y-auto cv-scroll pr-1 -mr-1">
+          <div className="max-h-[52vh] overflow-y-auto cv-scroll pe-1 -me-1">
             {PRESET_GROUPS.map((group) => {
               const q = sizeQuery.trim().toLowerCase()
               const presets = q
@@ -1343,7 +1343,7 @@ export function Dashboard() {
                           void startBlank(p.width, p.height, p.name)
                         }}
                         disabled={creating}
-                        className="flex flex-col items-start gap-0.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 hover:border-[#7630D7]/60 hover:bg-[#7630D7]/10 transition-all text-left disabled:opacity-50"
+                        className="flex flex-col items-start gap-0.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 hover:border-[#7630D7]/60 hover:bg-[#7630D7]/10 transition-all  text-start disabled:opacity-50"
                         aria-label={`Create ${p.name} (${p.hint})`}
                       >
                         <span className="text-[12px] font-semibold text-white/90 truncate w-full">{p.name}</span>
@@ -1402,7 +1402,7 @@ export function Dashboard() {
               <input
                 type="file"
                 accept=".csv,text/csv"
-                className="block w-full text-sm text-white/70 file:mr-3 file:rounded-lg file:border-0 file:bg-[#7630D7] file:px-3 file:py-1.5 file:text-white file:text-xs file:font-semibold cursor-pointer"
+                className="block w-full text-sm text-white/70 file:me-3 file:rounded-lg file:border-0 file:bg-[#7630D7] file:px-3 file:py-1.5 file:text-white file:text-xs file:font-semibold cursor-pointer"
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (file) setCsvText(await file.text())

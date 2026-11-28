@@ -151,18 +151,18 @@ function PresenterOverlayInner() {
               <button
                 onClick={prev}
                 disabled={safeIndex === 0}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
+                className="absolute start-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
                 aria-label={tx("presenter-overlay.previous_page")}
               >
-                <ChevronLeft size={22} />
+                <ChevronLeft size={22} className="rtl:-scale-x-100" />
               </button>
               <button
                 onClick={next}
                 disabled={safeIndex === pages.length - 1}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
+                className="absolute end-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30"
                 aria-label={tx("presenter-overlay.next_page")}
               >
-                <ChevronRight size={22} />
+                <ChevronRight size={22} className="rtl:-scale-x-100" />
               </button>
             </>
           )}
@@ -170,7 +170,7 @@ function PresenterOverlayInner() {
 
         {/* notes sidebar */}
         {notesOpen && (
-          <aside className="w-[340px] shrink-0 border-l border-white/10 flex flex-col bg-[#0F1015]">
+          <aside className="w-[340px] shrink-0  border-s border-white/10 flex flex-col bg-[#0F1015]">
             <div className="px-4 pt-4 pb-2 text-xs font-semibold uppercase tracking-wide text-white/50">
               {tx("ai-config.speaker_notes")}
             </div>

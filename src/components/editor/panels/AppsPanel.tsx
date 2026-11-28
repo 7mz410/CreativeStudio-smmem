@@ -87,7 +87,7 @@ function AppCard({ app, onOpen }: { app: CanvixApp; onOpen: () => void }) {
           handleClick()
         }}
       >
-        {soon ? t("apps-panel.soon") : t("apps-panel.open")} {!soon && <ArrowRight size={11} />}
+        {soon ? t("apps-panel.soon") : t("apps-panel.open")} {!soon && <ArrowRight size={11} className="rtl:-scale-x-100" />}
       </button>
     </div>
   )

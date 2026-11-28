@@ -114,7 +114,7 @@ export function McpCard() {
         <div className="h-12 w-12 rounded-2xl bg-brand-gradient-soft flex items-center justify-center text-[#A78BFA] shrink-0">
           <Bot size={24} />
         </div>
-        <div className="flex-1 text-center sm:text-left">
+        <div className="flex-1 text-center sm: text-start">
           <div className="text-sm font-semibold flex items-center justify-center sm:justify-start gap-2 flex-wrap">
             Let AI assistants design with Canvix
             <span
@@ -146,7 +146,7 @@ export function McpCard() {
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="outline" className="rounded-xl border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white shrink-0">
-              <Plug size={14} className="mr-1.5" /> {t("mcp-card.connect_an_agent")}
+              <Plug size={14} className="me-1.5" /> {t("mcp-card.connect_an_agent")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-lg bg-[#16171D] border-white/10 text-white">
@@ -239,7 +239,7 @@ export function McpCard() {
                     {endpoint}
                   </code>
                   <button
-                    className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white ml-2 shrink-0"
+                    className="flex items-center gap-1 text-[11px] text-white/50 hover:text-white ms-2 shrink-0"
                     onClick={() => void copy('url', endpoint)}
                     aria-label="Copy endpoint URL"
                   >

@@ -179,7 +179,7 @@ export function HBars({
               style={{ width: `${Math.max((r.value / max) * 100, r.value > 0 ? 2 : 0)}%`, background: color }}
             />
           </span>
-          <span className="w-12 shrink-0 text-right text-xs tabular-nums text-foreground">{fmt(r.value)}</span>
+          <span className="w-12 shrink-0  text-end text-xs tabular-nums text-foreground">{fmt(r.value)}</span>
         </div>
       ))}
     </div>

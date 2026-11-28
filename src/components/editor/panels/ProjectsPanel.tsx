@@ -72,7 +72,7 @@ export function ProjectsPanel() {
               key={d.id}
               onClick={() => open(d)}
               className={cn(
-                'group text-left rounded-xl overflow-hidden border transition-colors hover:border-[#7630D7]',
+                'group  text-start rounded-xl overflow-hidden border transition-colors hover:border-[#7630D7]',
                 d.id === designId ? 'border-[#02C0CC]' : 'border-white/10'
               )}
               aria-label={t("projects-panel.open_design", { v1: d.name })}
@@ -87,7 +87,7 @@ export function ProjectsPanel() {
                   </div>
                 )}
                 {d.id === designId && (
-                  <span className="absolute top-1.5 left-1.5 text-[9px] font-bold bg-[#02C0CC] text-black px-1.5 py-0.5 rounded-md uppercase">{t("apps-panel.open")}</span>
+                  <span className="absolute top-1.5 start-1.5 text-[9px] font-bold bg-[#02C0CC] text-black px-1.5 py-0.5 rounded-md uppercase">{t("apps-panel.open")}</span>
                 )}
               </div>
               <div className="px-2 py-1.5 bg-[#16181D]">

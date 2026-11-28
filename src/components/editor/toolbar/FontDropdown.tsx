@@ -170,7 +170,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                   <div
                     key={f.family}
                     className={cn(
-                      'group w-full flex items-center gap-2.5 px-3 h-[38px] text-left hover:bg-white/[0.07]',
+                      'group w-full flex items-center gap-2.5 px-3 h-[38px]  text-start hover:bg-white/[0.07]',
                       value === f.family && 'bg-white/[0.09]'
                     )}
                     role="option"

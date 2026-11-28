@@ -207,7 +207,7 @@ export function InstalledApps() {
               key={b.slug}
               onClick={() => void install(bundledManifestUrl(b.slug))}
               disabled={installing}
-              className="w-full text-left rounded-xl border border-[#7630D7]/30 bg-[#7630D7]/[0.08] hover:bg-[#7630D7]/[0.16] disabled:opacity-40 p-2.5 transition-colors group"
+              className="w-full  text-start rounded-xl border border-[#7630D7]/30 bg-[#7630D7]/[0.08] hover:bg-[#7630D7]/[0.16] disabled:opacity-40 p-2.5 transition-colors group"
               aria-label={`Install ${b.name} (bundled)`}
             >
               <div className="flex items-center gap-1.5">
@@ -242,7 +242,7 @@ export function InstalledApps() {
                 <button
                   onClick={() => (row.enabled ? setOpenId(row.id) : toast({ title: `${row.name} is disabled` }))}
                   disabled={!row.enabled}
-                  className="flex-1 min-w-0 text-left cursor-pointer disabled:cursor-not-allowed group"
+                  className="flex-1 min-w-0  text-start cursor-pointer disabled:cursor-not-allowed group"
                   aria-label={t("dashboard.open", { v1: row.name })}
                 >
                   <div className="flex items-center gap-1.5">

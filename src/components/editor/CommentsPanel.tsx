@@ -233,7 +233,7 @@ function ThreadCard({
           <p className="text-[12px] text-white/75 mt-0.5 break-words">{root.body}</p>
 
           {replies.length > 0 && (
-            <div className="mt-1.5 space-y-1.5 pl-2 border-l border-white/[0.08]">
+            <div className="mt-1.5 space-y-1.5 ps-2  border-s border-white/[0.08]">
               {replies.map((r) => (
                 <div key={r.id} className="flex items-start gap-1.5">
                   <span
@@ -252,7 +252,7 @@ function ThreadCard({
           )}
 
           {/* thread actions */}
-          <div className="flex items-center gap-1 mt-1.5 -ml-1">
+          <div className="flex items-center gap-1 mt-1.5 -ms-1">
             <button
               className="text-[10px] font-semibold text-white/50 hover:text-white px-1.5 py-0.5 rounded flex items-center gap-1 cursor-pointer"
               onClick={(e) => {
@@ -282,7 +282,7 @@ function ThreadCard({
                 <Trash2 size={10} /> Delete
               </button>
             )}
-            <span className="ml-auto text-[9px] text-white/25 shrink-0">Page {pageIndex + 1}</span>
+            <span className="ms-auto text-[9px] text-white/25 shrink-0">Page {pageIndex + 1}</span>
           </div>
 
           {replyOpen && (

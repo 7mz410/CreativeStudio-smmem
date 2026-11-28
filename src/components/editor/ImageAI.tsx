@@ -1006,7 +1006,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
           />
           {!disp && !decodeError && (
             <div className="flex items-center justify-center h-56 text-[12px] text-white/45">
-              <Loader2 size={13} className="animate-spin mr-2" /> {tx("image-ai.decoding_image")}
+              <Loader2 size={13} className="animate-spin me-2" /> {tx("image-ai.decoding_image")}
             </div>
           )}
           {decodeError && (
@@ -1036,7 +1036,7 @@ export function BrushEraserDialog({ el }: { el: ImageElement }) {
             className="flex-1 accent-[#02C0CC]"
             aria-label={tx("image-ai.brush_size")}
           />
-          <span className="text-[11px] text-white/40 w-8 text-right">{brush}px</span>
+          <span className="text-[11px] text-white/40 w-8  text-end">{brush}px</span>
           <button
             className="text-[11px] text-white/55 hover:text-white px-2 h-7 rounded-md hover:bg-white/10"
             onClick={clearMask}
@@ -1145,7 +1145,7 @@ export function AltTextPopover({ el }: { el: ImageElement }) {
             {busy ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} className="text-[#02C0CC]" />}
             {tx("image-ai.generate")}
           </Button>
-          <Button className="btn-cv h-9 px-3 ml-auto text-[12px]" onClick={save}>
+          <Button className="btn-cv h-9 px-3 ms-auto text-[12px]" onClick={save}>
             {tx("dashboard.save")}
           </Button>
         </div>

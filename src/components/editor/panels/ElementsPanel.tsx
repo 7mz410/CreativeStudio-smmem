@@ -402,7 +402,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function FrameIconFor({ shape }: { shape: string }) {
   if (shape === 'ellipse') return <span className="h-6 w-6 rounded-full border-2 border-dashed border-white/80" aria-hidden="true" />
   if (shape === 'circle') return <span className="h-6 w-6 rounded-full border-2 border-dashed border-[#7630D7]" aria-hidden="true" />
-  if (shape === 'triangle') return <span className="w-0 h-0 border-l-[14px] border-r-[14px] border-b-[24px] border-l-transparent border-r-transparent border-b-white/60" aria-hidden="true" />
+  if (shape === 'triangle') return <span className="w-0 h-0  border-s-[14px]  border-e-[14px] border-b-[24px]  border-s-transparent  border-e-transparent border-b-white/60" aria-hidden="true" />
   if (shape === 'hexagon') return <Hexagon size={26} strokeWidth={1.8} className="text-white/80" />
   return <Frame size={26} strokeWidth={1.8} className="text-white/80" />
 }

@@ -181,18 +181,18 @@ export function PreviewOverlay() {
             <button
               onClick={prev}
               disabled={safeIndex === 0}
-              className={cn('absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
+              className={cn('absolute start-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
               aria-label={tx("presenter-overlay.previous_page")}
             >
-              <ChevronLeft size={22} />
+              <ChevronLeft size={22} className="rtl:-scale-x-100" />
             </button>
             <button
               onClick={next}
               disabled={safeIndex === pages.length - 1 && !autoPlay}
-              className={cn('absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
+              className={cn('absolute end-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#16171D]/90 text-white flex items-center justify-center hover:bg-[#7630D7] transition-colors disabled:opacity-30 disabled:hover:bg-[#16171D]/90')}
               aria-label={tx("presenter-overlay.next_page")}
             >
-              <ChevronRight size={22} />
+              <ChevronRight size={22} className="rtl:-scale-x-100" />
             </button>
           </>
         )}

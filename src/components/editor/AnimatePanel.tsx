@@ -138,7 +138,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#00C4CC] to-[#7630D7] flex items-center justify-center shrink-0">
                   <Sparkles size={16} className="text-white" />
                 </div>
-                <div className="text-left">
+                <div className=" text-start">
                   <div className="text-[13px] font-bold text-white">{tx("animate-panel.magic_animate")}</div>
                   <div className="text-[11px] text-white/55">{tx("animate-panel.one_click_animate_everything_on")}</div>
                 </div>
@@ -184,7 +184,7 @@ export function AnimatePanel({ onClose }: { onClose: () => void }) {
                     key={t.kind}
                     onClick={() => applyTransition(t.kind)}
                     className={cn(
-                      'rounded-lg border px-2.5 py-2 text-left cursor-pointer transition-colors',
+                      'rounded-lg border px-2.5 py-2  text-start cursor-pointer transition-colors',
                       pageTransition?.kind === t.kind
                         ? 'border-[#02C0CC] bg-[#02C0CC]/10'
                         : 'border-white/10 hover:border-white/25'
@@ -406,7 +406,7 @@ function AnimationGlyph({ kind }: { kind: AnimationKind }) {
     case 'rise':
       return <div className={cls}><ArrowUp size={12} /></div>
     case 'pan':
-      return <div className={cls}><ArrowRight size={12} /></div>
+      return <div className={cls}><ArrowRight size={12} className="rtl:-scale-x-100" /></div>
     case 'pop':
       return <div className={cls}><span className="text-[10px] font-bold">{tx("animate-panel.po")}</span></div>
     case 'wipe':
