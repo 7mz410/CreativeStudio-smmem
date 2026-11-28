@@ -1,0 +1,26 @@
+# "exact text" for every file, or "path:exact text" for one file.
+# Strings that stay in Latin on purpose (brand, format, code). One per line:
+Archivo Black
+Authorization: Bearer &lt;key&gt;
+Canvix
+Dancing Script
+Helvetica
+Playfair Display
+Smmem
+Space Mono
+designs:read
+designs:write
+MediaRecorder →
+NVIDIA NIM
+AaBbCc 123
+Authorization: Bearer key
+© 2026 Smmem · MIT License · Built on Canvix by Ashiq Hussain Mir
+
+MP4 (H.264 + AAC)
+WebM (VP9 + Opus)
+WebM (VP8 + Opus)
+MP4 (H.264)
+WebM (VP9)
+WebM (VP8)
+WebCodecs → WebM (VP9)
+
