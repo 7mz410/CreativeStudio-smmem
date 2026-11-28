@@ -139,7 +139,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className="bg-transparent outline-none text-[12px] text-white w-full placeholder:text-white/35"
-                  placeholder="Search 369 fonts…"
+                  placeholder={t("font-dropdown.search_369_fonts")}
                   aria-label={t("font-dropdown.search_fonts")}
                 />
                 <SlidersHorizontal size={13} className="text-white/40 shrink-0" />
@@ -199,7 +199,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
                 )
               })}
               {!list.length && (
-                <div className="px-3 py-6 text-center text-[12px] text-white/40">No fonts match “{query}”</div>
+                <div className="px-3 py-6 text-center text-[12px] text-white/40">{t("font-dropdown.no_fonts_match", { query })}</div>
               )}
             </div>
 
@@ -209,7 +209,7 @@ export function FontDropdown({ value, onChange }: FontDropdownProps) {
               className="w-full flex items-center justify-center gap-1.5 h-10 border-t border-white/[0.07] text-[12px] text-white/60 hover:text-white hover:bg-white/[0.05] transition-colors"
               aria-label={t("font-dropdown.upload_a_custom_font")}
             >
-              <Upload size={13} /> Upload a font (.ttf .otf .woff .woff2)
+              <Upload size={13} /> {t("font-dropdown.upload_font_formats")}
             </button>
           </div>
         </>
