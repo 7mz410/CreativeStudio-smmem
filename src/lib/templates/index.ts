@@ -23,6 +23,7 @@ import { COLLECTION_V08_DOCS } from './collection-v08-docs'
 import { COLLECTION_V08_THUMBNAILS } from './collection-v08-thumbnails'
 import { COLLECTION_V08_LOGOS } from './collection-v08-logos'
 import { COLLECTION_V17_FIELDS } from './collection-v17-fields'
+import { COLLECTION_AR } from './collection-ar'
 import { templateVariants } from './variants'
 
 export type { TemplateDef } from './helpers'
@@ -37,6 +38,7 @@ export const BASE_TEMPLATES: TemplateDef[] = [
   ...COLLECTION_V08_THUMBNAILS,
   ...COLLECTION_V08_LOGOS,
   ...COLLECTION_V17_FIELDS,
+  ...COLLECTION_AR,
 ]
 
 /**

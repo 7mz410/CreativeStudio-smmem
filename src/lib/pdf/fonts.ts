@@ -33,6 +33,7 @@ const CATEGORY_TO_STD14: Record<string, Std14Base> = {
   handwriting: 'Helvetica',
   serif: 'Times',
   mono: 'Courier',
+  arabic: 'Helvetica',
 }
 
 const familyCategory = new Map<string, string>(FONTS.map((f) => [f.family, f.category]))
