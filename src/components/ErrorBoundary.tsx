@@ -3,6 +3,7 @@
 import { Component, type ErrorInfo, type ReactNode, useSyncExternalStore } from 'react'
 import { useAppStore } from '@/store/app-store'
 import { useEditorStore } from '@/store/editor-store'
+import { t } from "@/lib/i18n";
 
 // ─────────────────────────────────────────────────────────────
 // Error boundaries (v0.12.2, roadmap H4 — research/V0118-ROADMAP-
@@ -162,28 +163,26 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <span aria-hidden className="text-xl">
                 ⚠️
               </span>
-              <h2 className="text-lg font-semibold">Something went wrong</h2>
+              <h2 className="text-lg font-semibold">{t("error-boundary.something_went_wrong")}</h2>
             </div>
             <p className="mb-4 text-sm text-white/60">
-              The {this.props.label} hit an unexpected error and was stopped
-              safely. Your design is saved on the server up to the last
-              autosave.
+              {t("error-boundary.stopped", { label: this.props.label })}
             </p>
             <div className="mb-4 rounded-lg bg-black/40 p-3 font-mono text-xs text-red-300">
-              {this.state.error.message || 'Unknown error'}
+              {this.state.error.message || t("error-boundary.unknown_error")}
             </div>
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={this.reload}
                 className="rounded-lg bg-[#00C4CC] px-4 py-2 text-sm font-semibold text-black hover:bg-[#00b3ba]"
               >
-                Reload editor
+                {t("error-boundary.reload_editor")}
               </button>
               <button
                 onClick={this.backToDashboard}
                 className="rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
               >
-                Back to dashboard
+                {t("error-boundary.back_to_dashboard")}
               </button>
               <button
                 onClick={this.copyDiagnostics}

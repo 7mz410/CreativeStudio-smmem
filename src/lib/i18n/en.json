@@ -2,5 +2,13 @@
   "common.save": "Save",
   "locale.ar": "العربية",
   "locale.en": "English",
-  "dialog.close": "Close"
+  "dialog.close": "Close",
+  "app-shell.loading_editor": "Loading editor…",
+  "error-boundary.something_went_wrong": "Something went wrong",
+  "error-boundary.stopped": "The {label} hit an unexpected error and was stopped. Your design is saved on the server up to the last autosave.",
+  "error-boundary.reload_editor": "Reload editor",
+  "error-boundary.back_to_dashboard": "Back to dashboard",
+  "error-boundary.unknown_error": "Unknown error",
+  "layout.design": "Design",
+  "layout.admin": "Admin"
 }

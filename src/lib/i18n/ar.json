@@ -1,6 +1,14 @@
 {
+  "app-shell.loading_editor": "جارٍ تحميل المحرر…",
   "common.save": "حفظ",
   "dialog.close": "إغلاق",
+  "error-boundary.back_to_dashboard": "العودة إلى لوحة التحكم",
+  "error-boundary.reload_editor": "إعادة تحميل المحرر",
+  "error-boundary.something_went_wrong": "حدث خطأ ما",
+  "error-boundary.stopped": "توقّف {label} بسبب خطأ غير متوقع. تم حفظ تصميمك على الخادم حتى آخر حفظ تلقائي.",
+  "error-boundary.unknown_error": "خطأ غير معروف",
+  "layout.admin": "الإدارة",
+  "layout.design": "تصميم",
   "locale.ar": "العربية",
   "locale.en": "English"
 }

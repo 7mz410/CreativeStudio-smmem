@@ -4,11 +4,12 @@ import { isAdminUser } from '@/lib/admin/guard'
 import { AdminShell } from '@/components/admin/AdminShell'
 import { AdminDenied } from '@/components/admin/AdminDenied'
 import type { Metadata } from 'next'
+import { t } from "@/lib/i18n";
 
 // v0.23.3 (SEO): the admin console is operator machinery — keep it out of
 // every index. (Defence in depth: the route also sits behind this auth gate.)
 export const metadata: Metadata = {
-  title: 'Admin',
+  title: t("layout.admin"),
   robots: { index: false, follow: false, nocache: true },
 }
 

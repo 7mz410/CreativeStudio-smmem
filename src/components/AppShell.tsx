@@ -7,6 +7,7 @@ import { Landing } from '@/components/landing/Landing'
 import { Dashboard } from '@/components/dashboard/Dashboard'
 import { ErrorBoundary, DevCrashHook, DevCrashProbe } from '@/components/ErrorBoundary'
 import { readDesignIdFromLocation, isDesignPath, replaceUrl } from '@/lib/design-url'
+import { t } from "@/lib/i18n";
 
 const Editor = dynamic(() => import('@/components/editor/Editor'), {
   ssr: false,
@@ -14,7 +15,7 @@ const Editor = dynamic(() => import('@/components/editor/Editor'), {
     <div className="h-screen w-full flex items-center justify bg-[#E9EAF0]">
       <div className="flex flex-col items-center gap-4">
         <div className="h-10 w-10 rounded-full border-4 border-[#00C4CC] border-t-transparent animate-spin" />
-        <p className="text-sm text-muted-foreground font-medium">Loading editor…</p>
+        <p className="text-sm text-muted-foreground font-medium">{t("app-shell.loading_editor")}</p>
       </div>
     </div>
   ),

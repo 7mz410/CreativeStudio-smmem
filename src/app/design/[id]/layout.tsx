@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { t } from "@/lib/i18n";
 
 /**
  * v0.23.3 (SEO): /design/<id> are per-user share links, not public
@@ -7,7 +8,7 @@ import type { Metadata } from "next";
  * is where the robots directive lives.
  */
 export const metadata: Metadata = {
-  title: "Design",
+  title: t("layout.design"),
   robots: { index: false, follow: false },
 };
 
