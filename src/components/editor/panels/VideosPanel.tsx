@@ -22,6 +22,7 @@ import { AIVideoCard } from './AIVideoCard'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 /** normalized result — the /api/stock-video/search shape */
 interface StockVideoTile {
@@ -168,16 +169,16 @@ export function VideosPanel() {
           <div className="flex items-center gap-1.5 mb-2">
             <Clapperboard size={12} className="text-[#02C0CC]" />
             <span className="text-[10.5px] font-bold text-white/55 uppercase tracking-wide">
-              Stock videos {results ? `(${results.length})` : ''}
+              {t("videos-panel.stock_videos")} {results ? `(${results.length})` : ''}
             </span>
             {busy && <Loader2 size={11} className="animate-spin text-white/40 ms-1" />}
           </div>
 
           {error?.kind === 'no-provider' ? (
             <p className="text-[11.5px] text-white/40 py-2 leading-relaxed">
-              Stock video search needs a provider key on the server — set{' '}
+              {t("videos-panel.needs_key_before")}{' '}
               <code className="text-white/55">PEXELS_API_KEY</code> or{' '}
-              <code className="text-white/55">PIXABAY_API_KEY</code> (free keys; see{' '}
+              <code className="text-white/55">PIXABAY_API_KEY</code> {t("videos-panel.free_keys_see")}{' '}
               <code className="text-white/55">docs/STOCK-VIDEO.md</code>).
             </p>
           ) : error?.kind === 'service' ? (
@@ -264,7 +265,7 @@ export function VideosPanel() {
             <Clapperboard size={26} className="mx-auto text-white/25 mb-3" />
             <p className="text-[13px] text-white/50 font-medium">{tx("videos-panel.search_free_stock_videos")}</p>
             <p className="text-[11.5px] text-white/35 mt-1 leading-relaxed max-w-[240px] mx-auto">
-              Type at least two letters. Every video carries its creator and license —
+              {t("videos-panel.type_two_letters")}
               {tx("videos-panel.shown_when_you_add_it")}
             </p>
           </div>
@@ -272,9 +273,7 @@ export function VideosPanel() {
       )}
 
       <p className="text-[10.5px] text-white/30 mt-3 leading-relaxed">
-        Stock videos come from {providers.length > 0 ? providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' and ') : 'the configured provider'} under their
-        free licenses (Pexels License / Pixabay Content License). Inserted videos are
-        downloaded into your media library — attribution stays on the element.
+        {t("videos-panel.videos_come_from", { providers: providers.length > 0 ? providers.map((p) => p[0].toUpperCase() + p.slice(1)).join(' and ') : t("photos-panel.the_configured_provider") })}
       </p>
     </PanelShell>
   )

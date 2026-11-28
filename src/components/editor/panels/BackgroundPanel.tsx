@@ -47,7 +47,7 @@ export function BackgroundPanel() {
           <ColorPicker
             value={bg?.type === 'solid' ? bg.color : '#FFFFFF'}
             onChange={(color) => applySolid(color)}
-            label="Custom background color"
+            label={t("background-panel.custom_background_color")}
           />
         </div>
 

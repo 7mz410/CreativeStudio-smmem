@@ -57,7 +57,7 @@ export function ProjectsPanel() {
   const filtered = (designs ?? []).filter((d) => d.name.toLowerCase().includes(query.toLowerCase()))
 
   return (
-    <PanelShell title={t("dashboard.projects")} subtitle="Your saved designs" searchPlaceholder="Search your designs" onSearch={setQuery}>
+    <PanelShell title={t("dashboard.projects")} subtitle={t("projects-panel.your_saved_designs")} searchPlaceholder="Search your designs" onSearch={setQuery}>
       {designs === null ? (
         <div className="py-10 text-center text-white/40 text-sm">{t("projects-panel.loading_your_projects")}</div>
       ) : filtered.length === 0 ? (

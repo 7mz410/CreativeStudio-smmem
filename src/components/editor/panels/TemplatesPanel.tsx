@@ -10,6 +10,7 @@ import { ensureDocumentFonts } from '@/lib/fonts/loader'
 import { cn } from '@/lib/utils'
 import { TEMPLATE_CATEGORIES, type PageData } from '@/lib/types'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 /** v0.17 (Wave 2): the shape GET /api/templates/user returns */
 interface UserTemplateRecord {
@@ -107,7 +108,7 @@ export function TemplatesPanel() {
           <h3 className="font-bold text-sm">{tx("landing.templates")}</h3>
           {/* v0.7: the promise — every template, free forever */}
           <span className="flex items-center gap-1 text-[10px] font-bold text-[#00E5A0] bg-[#00E5A0]/10 border border-[#00E5A0]/25 rounded-full px-2 py-0.5">
-            <BadgeCheck size={11} /> 100% free forever
+            <BadgeCheck size={11} /> {t("templates-panel.free_forever_badge")}
           </span>
         </div>
         <div className="flex items-center gap-2 h-9 rounded-lg bg-white/[0.06] border border-white/10 px-2.5 mt-2.5">
@@ -193,7 +194,7 @@ export function TemplatesPanel() {
             {premiumList.length > 0 && (
               <>
                 <SectionLabel icon={<Gem size={11} />}>
-                  Premium collection <span className="text-[#00E5A0] normal-case font-semibold tracking-normal">{tx("templates-panel.free_forever")}</span>
+                  {t("templates-panel.premium_collection")} <span className="text-[#00E5A0] normal-case font-semibold tracking-normal">{tx("templates-panel.free_forever")}</span>
                 </SectionLabel>
                 <div className="grid grid-cols-2 gap-3 mb-5">
                   {premiumList.map((t) => (
@@ -250,7 +251,7 @@ export function TemplatesPanel() {
               ))}
             </div>
             <div className="flex items-center justify-between mt-4">
-              <span className="text-[10px] text-white/35">Tip: fill with CSV in bulk from the dashboard</span>
+              <span className="text-[10px] text-white/35">{t("templates-panel.tip_fill_with_csv_in_bulk_from_the_dashb")}</span>
               <button className="btn-cv h-9 px-4 text-[13px] flex items-center gap-1.5" onClick={applyFilled}>
                 <Check size={14} /> {tx("templates-panel.use_this_template")}
               </button>

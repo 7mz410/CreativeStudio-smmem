@@ -99,7 +99,7 @@ export function UploadsPanel() {
           await add(file, (ratio) => {
             setMediaUploads((prev) => prev.map((u) => (u.key === key ? { ...u, ratio } : u)))
           })
-          toast({ title: kind === 'audio' ? 'Audio added — open Preview to play it' : 'Video added — open Preview to play it' })
+          toast({ title: kind === 'audio' ? t("uploads-panel.audio_added_open_preview_to_play_it") : t("uploads-panel.video_added_open_preview_to_play_it") })
         }
       } catch (err) {
         setMediaUploads((prev) => prev.map((u) => (u.key === key ? { ...u, failed: true } : u)))
@@ -231,12 +231,12 @@ export function UploadsPanel() {
             void handleFiles(e.target.files)
             e.target.value = ''
           }}
-          aria-label="File upload"
+          aria-label={t("uploads-panel.file_upload")}
         />
 
         {mediaUploads.length > 0 && (
           <div className="mt-4 flex flex-col gap-2">
-            <h4 className="text-xs font-semibold text-white/50">Uploading</h4>
+            <h4 className="text-xs font-semibold text-white/50">{t("uploads-panel.uploading")}</h4>
             {mediaUploads.map((u) => (
               <div
                 key={u.key}
@@ -274,12 +274,12 @@ export function UploadsPanel() {
         {items === null ? (
           <div className="mt-6 flex flex-col items-center py-6 text-white/35">
             <Loader2 size={22} className="animate-spin" />
-            <p className="text-xs mt-2.5">Loading your library…</p>
+            <p className="text-xs mt-2.5">{t("uploads-panel.loading_your_library")}</p>
           </div>
         ) : items.length > 0 ? (
           <>
             <div className="flex items-center justify-between mt-6 mb-2">
-              <h4 className="text-xs font-semibold text-white/50">Your library</h4>
+              <h4 className="text-xs font-semibold text-white/50">{t("uploads-panel.your_library")}</h4>
               {quota && (
                 <span className="text-[10px] text-white/40 tabular-nums">
                   {formatBytes(quota.used)} of {formatBytes(quota.total)}
@@ -303,7 +303,7 @@ export function UploadsPanel() {
                           if (e.key === 'Escape') setRenaming(null)
                         }}
                         className="w-full rounded-lg border border-[#02C0CC]/60 bg-[#0F1015] px-2 py-1.5 text-xs text-white outline-none"
-                        aria-label="Rename file"
+                        aria-label={t("uploads-panel.rename_file")}
                       />
                     ) : (
                       <button
@@ -318,7 +318,7 @@ export function UploadsPanel() {
                         aria-label={hasImageSelected ? `Replace selected image with ${item.name ?? 'file'}` : `Add ${item.name ?? 'file'} to canvas`}
                       >
                         {isImage ? (
-                          <img src={`/api/media/${item.id}`} alt={item.name ?? 'Uploaded'} className="w-full h-full object-cover" loading="lazy" />
+                          <img src={`/api/media/${item.id}`} alt={item.name ?? t("uploads-panel.uploaded")} className="w-full h-full object-cover" loading="lazy" />
                         ) : (
                           <span className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-white/45">
                             {isAudio ? <Music size={20} strokeWidth={1.5} /> : <Film size={20} strokeWidth={1.5} />}
@@ -333,7 +333,7 @@ export function UploadsPanel() {
                       <button
                         onClick={() => setRenaming({ id: item.id, value: item.name ?? '' })}
                         className="h-6 w-6 rounded-lg bg-black/60 backdrop-blur text-white/90 items-center justify-center hover:bg-black/80 flex"
-                        title="Rename"
+                        title={t("dashboard.rename")}
                         aria-label={`Rename ${item.name ?? 'file'}`}
                       >
                         <Pencil size={11} />
@@ -341,7 +341,7 @@ export function UploadsPanel() {
                       <button
                         onClick={() => void removeItem(item)}
                         className="h-6 w-6 rounded-lg bg-black/60 backdrop-blur text-white/90 items-center justify-center hover:bg-red-600/80 flex"
-                        title="Remove from library"
+                        title={t("uploads-panel.remove_from_library")}
                         aria-label={`Remove ${item.name ?? 'file'} from library`}
                       >
                         <Trash2 size={11} />
@@ -351,8 +351,8 @@ export function UploadsPanel() {
                       <button
                         onClick={() => void setAsBackground(item)}
                         className="absolute bottom-1 start-1 h-7 w-7 rounded-lg bg-black/60 backdrop-blur text-white/90 hidden group-hover:flex items-center justify-center hover:bg-black/80"
-                        title="Set image as background"
-                        aria-label="Set image as background"
+                        title={t("uploads-panel.set_image_as_background")}
+                        aria-label={t("uploads-panel.set_image_as_background")}
                       >
                         <Wallpaper size={13} />
                       </button>
@@ -362,13 +362,13 @@ export function UploadsPanel() {
               })}
             </div>
             <p className="mt-3 text-[11px] text-white/35 leading-relaxed">
-              Files live in your account — insert them in any design. Removing a file never breaks designs using it.
+              {t("uploads-panel.files_live_in_your_account_insert_them_i")}
             </p>
           </>
         ) : (
           <div className="mt-6 flex flex-col items-center py-6 text-white/35">
             <ImageIcon size={28} strokeWidth={1.4} />
-            <p className="text-xs mt-2.5 text-center leading-relaxed">No uploads yet.<br />Your files will appear here.</p>
+            <p className="text-xs mt-2.5 text-center leading-relaxed">{t("uploads-panel.no_uploads")}<br />{t("uploads-panel.files_appear_here")}</p>
           </div>
         )}
       </div>

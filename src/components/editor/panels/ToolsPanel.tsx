@@ -9,6 +9,7 @@ import { LayersPanel } from './LayersPanel'
 import { cn } from '@/lib/utils'
 import { toast } from '@/hooks/use-toast'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 const SUB_TABS = [
   { id: 'draw', label: tx("top-bar.draw"), icon: Brush },
@@ -71,7 +72,7 @@ function DrawTab() {
           over a read-only canvas with no explanation */}
       {editingMode === 'viewing' && (
         <p className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11.5px] leading-relaxed text-white/60">
-          Viewing mode is read-only — picking a tool resumes editing.
+          {t("tools-panel.viewing_mode_is_read_only_picking_a_tool")}
         </p>
       )}
       <div className="flex gap-2">
@@ -124,7 +125,7 @@ function DrawTab() {
       </div>
 
       <div>
-        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">Brush size — {drawSize}px</h4>
+        <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wide mb-2">{t("tools-panel.brush_size", { size: drawSize })}</h4>
         <input
           type="range"
           min={1}
@@ -140,7 +141,7 @@ function DrawTab() {
       </div>
 
       <p className="text-[11px] text-white/40 leading-relaxed">
-        Drag on the canvas to sketch. Each stroke becomes an editable path element — recolor, resize or layer it like any element.
+        {t("tools-panel.drag_on_the_canvas_to_sketch_each_stroke")}
       </p>
       <p className="text-[11px] text-white/40 flex items-center gap-1.5">
         <Eraser size={12} /> {tx("tools-panel.use_select_then_delete_to")}
@@ -249,7 +250,7 @@ function PositionTab() {
       </div>
 
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-[12px] text-white/60">
-        <span className="text-white/90 font-semibold">{selected.length}</span> element{selected.length > 1 ? 's' : ''} selected on this page
+        <span className="text-white/90 font-semibold">{selected.length}</span> {t("tools-panel.selected_on_page", { noun: selected.length > 1 ? t("animate-panel.elements_many") : t("animate-panel.element_one") })}
       </div>
     </div>
   )

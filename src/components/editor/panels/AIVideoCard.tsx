@@ -130,7 +130,7 @@ export function AIVideoCard() {
     setAdding(true)
     try {
       await addGeneratedVideo(url)
-      toast({ title: 'AI video added', description: t("aivideo-card.downloaded_into_your_media_library") })
+      toast({ title: t("aivideo-card.ai_video_added"), description: t("aivideo-card.downloaded_into_your_media_library") })
       // reset for the next generation
       setPrompt('')
       runToken.current += 1
@@ -156,7 +156,7 @@ export function AIVideoCard() {
     <div className="rounded-xl border border-[#7630D7]/40 bg-[#7630D7]/[0.08] p-3 mb-3" data-testid="ai-video-card">
       <div className="flex items-center gap-1.5 mb-2">
         <Clapperboard size={12} className="text-[#B79AFF]" />
-        <span className="text-[10.5px] font-bold text-white/60 uppercase tracking-wide">Generate with AI</span>
+        <span className="text-[10.5px] font-bold text-white/60 uppercase tracking-wide">{t("aivideo-card.generate_with_ai")}</span>
       </div>
 
       <div className="flex gap-1.5">
@@ -192,7 +192,7 @@ export function AIVideoCard() {
             />
           </div>
           <p className="text-[10.5px] text-white/45 mt-1.5">
-            Videos take a few minutes — keep this panel open. You can keep editing meanwhile.
+            {t("aivideo-card.videos_take_a_few_minutes_keep_this_pane")}
           </p>
         </div>
       )}
@@ -206,8 +206,7 @@ export function AIVideoCard() {
           {/* v0.23.1: provider failures often mean "no key for this slot" —
               point people at their own profile keys before they give up */}
           <p className="mt-1.5 text-[10.5px] text-white/45 leading-snug">
-            Tip: add your own AI key in <span className="text-white/75 font-medium">Profile &amp; AI keys</span> (account menu) — your key is used before this
-            instance&apos;s providers.
+            {t("aivideo-card.tip_add_key")} <span className="text-white/75 font-medium">{t("aivideo-card.profile_ai_keys")}</span> {t("aivideo-card.tip_account_menu")}
           </p>
         </div>
       )}
@@ -249,7 +248,7 @@ export function AIVideoCard() {
 
       {!running && !done && !failed && (
         <p className="text-[10.5px] text-white/35 mt-2 leading-snug">
-          Text-to-video via the server&apos;s video provider slot (admin-configurable). Generated videos land in
+          {t("aivideo-card.text_to_video_help")}
           {t("aivideo-card.your_media_library_like_uploads")}
         </p>
       )}

@@ -10,6 +10,7 @@ import { FONTS } from '@/lib/editor-utils'
 import { toast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
 import { t as tx } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 
 const BRAND_KEY = 'canvix:brandkit'
 
@@ -248,7 +249,7 @@ export function BrandPanel() {
   }
 
   return (
-    <PanelShell title={tx("dashboard.brand")} subtitle="Your colours, fonts, palettes & logos.">
+    <PanelShell title={tx("dashboard.brand")} subtitle={t("brand-panel.your_colours_fonts_palettes_logos")}>
       {/* v0.17 (Wave 2): server-side kit selector + sync state */}
       <div className="mt-2 flex items-center gap-2">
         <select
@@ -265,7 +266,7 @@ export function BrandPanel() {
           className="flex-1 min-w-0 h-9 rounded-xl bg-white/[0.05] border border-white/10 text-white text-[12px] px-2 outline-none focus:border-[#7630D7] [color-scheme:dark]"
           aria-label={tx("brand-panel.active_brand_kit")}
         >
-          <option value="">{activeKitId ? tx("brand-panel.choose_a_kit") : 'My brand (unsaved)'}</option>
+          <option value="">{activeKitId ? tx("brand-panel.choose_a_kit") : t("brand-panel.my_brand_unsaved")}</option>
           {kits.map((k) => (
             <option key={k.id} value={k.id}>{k.name}</option>
           ))}
@@ -402,13 +403,13 @@ export function BrandPanel() {
       </h4>
       <div className="space-y-2">
         <FontRow
-          label="Heading"
+          label={t("lorem-app.heading")}
           font={local.headingFont}
           onChange={(f) => persist({ ...local, headingFont: f })}
           onApply={() => applyFont(local.headingFont, true)}
         />
         <FontRow
-          label="Body"
+          label={t("brand-panel.body")}
           font={local.bodyFont}
           onChange={(f) => persist({ ...local, bodyFont: f })}
           onApply={() => applyFont(local.bodyFont, false)}
@@ -451,15 +452,15 @@ export function BrandPanel() {
             if (f) void addLogo(f)
             e.target.value = ''
           }}
-          aria-label="Logo file"
+          aria-label={t("brand-panel.logo_file")}
         />
       </div>
 
       <div className="mt-6 rounded-xl border border-dashed border-white/15 p-4 text-center">
-        <div className="text-white/70 text-sm font-semibold">Brand kit preview</div>
+        <div className="text-white/70 text-sm font-semibold">{t("brand-panel.brand_kit_preview")}</div>
         <div className="mt-2 rounded-lg p-3" style={{ background: local.colors[0], color: '#fff' }}>
-          <div style={{ fontFamily: local.headingFont, fontWeight: 800, fontSize: 20, lineHeight: 1.1 }}>Aa Your brand heading</div>
-          <div style={{ fontFamily: local.bodyFont, fontSize: 12, marginTop: 6, opacity: 0.85 }}>Body text in your brand voice — consistent everywhere.</div>
+          <div style={{ fontFamily: local.headingFont, fontWeight: 800, fontSize: 20, lineHeight: 1.1 }}>{t("brand-panel.aa_your_brand_heading")}</div>
+          <div style={{ fontFamily: local.bodyFont, fontSize: 12, marginTop: 6, opacity: 0.85 }}>{t("brand-panel.body_text_in_your_brand_voice_consistent")}</div>
         </div>
       </div>
 
@@ -467,14 +468,14 @@ export function BrandPanel() {
         className="w-full h-10 rounded-xl bg-gradient-to-r from-[#02C0CC] to-[#7630D7] hover:brightness-110 text-white text-[13px] font-semibold mt-3 flex items-center justify-center gap-1.5 transition-all"
         onClick={applyBrandToPage}
       >
-        <Wand2 size={14} /> Apply brand style to page
+        <Wand2 size={14} /> {t("brand-panel.apply_brand_to_page")}
       </button>
 
       <button
         className="w-full h-9 rounded-xl border border-white/12 hover:bg-white/[0.06] text-white/70 text-[12px] font-semibold mt-2 transition-colors"
         onClick={() => persist(DEFAULT_BRAND)}
       >
-        Reset to defaults
+        {t("brand-panel.reset_to_defaults")}
       </button>
     </PanelShell>
   )
@@ -506,9 +507,9 @@ function FontRow({ label, font, onChange, onApply }: { label: string; font: stri
       <button
         className={cn('h-10 px-3 rounded-xl border border-white/12 bg-white/[0.05] hover:bg-[#7630D7] hover:border-transparent text-white text-[12px] font-semibold flex items-center gap-1 shrink-0 transition-colors')}
         onClick={onApply}
-        title={`Apply as ${label.toLowerCase()} font`}
+        title={t("brand-panel.apply_as_font", { label: label.toLowerCase() })}
       >
-        <Plus size={13} /> Apply
+        <Plus size={13} /> {t("brand-panel.apply_btn")}
       </button>
     </div>
   )
