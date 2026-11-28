@@ -34,6 +34,8 @@ function walk(dir, out = []) {
 
 // Is the string literal user-visible English text (has a real English word, not all brand/format tokens)?
 function isEnglishText(s) {
+  // Code-ish tokens (identifiers, paths, env names, URLs, ALLCAPS) are never UI text.
+  if (s.split(/\s+/).some((tok) => /[_\/?=#@{}()]/.test(tok) || /^[A-Z0-9]{2,}$/.test(tok) || /^\w+\.\w+/.test(tok))) return false;
   const words = s.match(/[A-Za-z][A-Za-z'’-]*/g) ?? [];
   const real = words.filter((w) => w.length >= 2 && !ALLOW.has(w));
   return real.length > 0 && !/^[\w.-]+\/[\w./-]+$/.test(s.trim()) && !/^[a-z]+(-[a-z]+)+$/.test(s.trim());
@@ -68,7 +70,8 @@ for (const dir of SCAN_DIRS) {
       const own = line.trim();
       if (
         own &&
-        /^[A-Za-z][A-Za-z0-9 ,.!?’&…\-/]*$/.test(own) &&
+        /^[A-Za-z][A-Za-z0-9 ,’&…\-]*[.!?…]?$/.test(own) &&
+        !own.endsWith(",") &&
         !/^[a-z]\w*,?$/.test(own) &&
         !(/^\w+,?$/.test(own) && (own.endsWith(",") || /[a-z][A-Z]/.test(own) || /^[A-Z][a-z]+[A-Z]/.test(own))) &&
         !/^(import|export|return|const|let|var|if|else|function|type|interface|case|default)\b/.test(own) &&
@@ -78,10 +81,14 @@ for (const dir of SCAN_DIRS) {
       }
       // 3. String props for user-visible attributes and object labels
       for (const m of line.matchAll(
-        /\b(placeholder|title|aria-label|aria-description|alt|label|description|message|tooltip|caption|emptyText|helperText)\s*[=:]\s*(?:"([^"]*)"|'([^']*)')/g,
+        /\b(placeholder|title|aria-label|aria-description|alt|description|message|tooltip|caption|emptyText|helperText)\s*[=:]\s*(?:"([^"]*)"|'([^']*)')/g,
       )) {
         const s = m[2] ?? m[3] ?? "";
         if (isEnglishText(s)) hits.add(s);
+      }
+      // 3b. Ternary / fallback literals: cond ? 'Text' : ..., x || 'Text'
+      for (const m of line.matchAll(/(\?\s*|:\s*|\|\|\s*)(['"])([A-Z][a-z]+(?: [A-Za-z’'.,!?…]+)*)\2/g)) {
+        if (isEnglishText(m[3])) hits.add(m[3]);
       }
       // 4. Toast / alert / confirm literal messages
       for (const m of line.matchAll(/\b(toast\w*|alert|confirm)\(\s*(?:"([^"]*)"|'([^']*)'|`([^`$]*)`)/g)) {

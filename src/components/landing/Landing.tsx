@@ -30,6 +30,7 @@ import { useAppStore } from '@/store/app-store'
 import { Logo } from '@/components/logo'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth/client'
+import { t } from "@/lib/i18n";
 
 // ── Editor mockup (pure CSS, zero assets) ────────────────────
 
@@ -91,42 +92,42 @@ function EditorMockup() {
 const FEATURES = [
   {
     icon: Shapes,
-    title: 'Drag-and-drop editor',
+    title: t("landing.drag_and_drop_editor"),
     text: 'Shapes, lines, graphics, stickers and images — move, resize and rotate everything with buttery-smooth canvas rendering.',
   },
   {
     icon: Type,
-    title: 'Beautiful typography',
+    title: t("landing.beautiful_typography"),
     text: '369 hand-picked Google Fonts with on-demand loading, styles and pairings. Bold, italic, spacing, alignment and colors at your fingertips.',
   },
   {
     icon: Palette,
-    title: 'Templates for everything',
+    title: t("landing.templates_for_everything"),
     text: 'All 366 templates are free — Instagram posts, stories, pitch decks, posters, logos and thumbnails. Start from a template, make it yours.',
   },
   {
     icon: Layers,
-    title: 'Layers & smart guides',
-    text: 'Reorder layers, lock elements and snap things into perfect alignment with magenta smart guides.',
+    title: t("landing.layers_smart_guides"),
+    text: t("landing.reorder_layers_lock_elements_and"),
   },
   {
     icon: Undo2,
-    title: 'Undo, redo & autosave',
+    title: t("landing.undo_redo_autosave"),
     text: 'A full history stack with keyboard shortcuts, plus automatic saving so your work is never lost.',
   },
   {
     icon: Download,
-    title: 'Export anywhere',
+    title: t("landing.export_anywhere"),
     text: 'PNG, JPG, WebP, SVG, PDF, PPTX, even GIF and video — crisp up to 3× resolution. No watermarks, ever.',
   },
   {
     icon: Smartphone,
-    title: 'Works on every device',
+    title: t("landing.works_on_every_device"),
     text: 'The same editor adapts from desktop workstations to tablets and phones with touch-native interactions.',
   },
   {
     icon: Heart,
-    title: 'Free & open source',
+    title: t("landing.free_open_source"),
     text: 'MIT licensed, self-hostable, community-driven. No accounts, no paywalls, no locked premium elements.',
   },
 ]
@@ -137,7 +138,7 @@ const FEATURES = [
 const BIG_FEATURES = [
   {
     icon: Users,
-    title: 'Real-time collaboration',
+    title: t("landing.real_time_collaboration"),
     text: 'Invite anyone with a link and design together live — cursors, selections and edits sync instantly. No seat pricing, no viewer limits, no “upgrade to invite more editors”.',
     accent: 'from-[#02C0CC] to-[#0090AA]',
   },
@@ -149,19 +150,19 @@ const BIG_FEATURES = [
   },
   {
     icon: Server,
-    title: 'Self-host in one command',
+    title: t("landing.self_host_in_one_command"),
     text: 'Your designs live in your own Postgres. One docker compose command and the whole platform — editor, collab, templates — runs on your hardware, forever.',
     accent: 'from-[#FF5C8A] to-[#FF8A5C]',
   },
 ]
 
 const TEMPLATE_SHOWCASE = [
-  { label: 'Instagram post', from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: 'MEGA SALE' },
-  { label: 'Story', from: '#B8E986', to: '#7ED957', icon: Instagram, title: 'NEW DROP' },
-  { label: 'Presentation', from: '#FFFFFF', to: '#E8F6F7', icon: Presentation, title: 'Nimbus', dark: true },
-  { label: 'Poster', from: '#FFD166', to: '#FFC93C', icon: Printer, title: 'LIVE MUSIC', dark: true },
-  { label: 'Thumbnail', from: '#0D1117', to: '#161B22', icon: Video, title: 'TOP 10 AI' },
-  { label: 'Logo', from: '#FFFFFF', to: '#F4F5F7', icon: BadgeCheck, title: 'NOVA', dark: true },
+  { label: t("landing.instagram_post"), from: '#FF5C8A', to: '#FFB84C', icon: Instagram, title: 'MEGA SALE' },
+  { label: t("landing.story"), from: '#B8E986', to: '#7ED957', icon: Instagram, title: 'NEW DROP' },
+  { label: t("landing.presentation"), from: '#FFFFFF', to: '#E8F6F7', icon: Presentation, title: t("landing.nimbus"), dark: true },
+  { label: t("landing.poster"), from: '#FFD166', to: '#FFC93C', icon: Printer, title: 'LIVE MUSIC', dark: true },
+  { label: t("landing.thumbnail"), from: '#0D1117', to: '#161B22', icon: Video, title: 'TOP 10 AI' },
+  { label: t("landing.logo"), from: '#FFFFFF', to: '#F4F5F7', icon: BadgeCheck, title: 'NOVA', dark: true },
 ]
 
 /** v0.26: short FAQ answering the questions new visitors actually ask. */
@@ -218,15 +219,15 @@ export function Landing() {
       {/* ── Nav ── */}
       <header className="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-lg">
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between">
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Canvix home">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label={t("landing.canvix_home")}>
             <Logo size={30} />
           </button>
           <div className="hidden md:flex items-center gap-1 text-sm font-medium text-muted-foreground">
-            <a href="#features" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Features</a>
-            <a href="#collab" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Collaborate</a>
-            <a href="#templates" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Templates</a>
+            <a href="#features" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.features")}</a>
+            <a href="#collab" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.collaborate")}</a>
+            <a href="#templates" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.templates")}</a>
             <a href="#faq" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">FAQ</a>
-            <a href="#opensource" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">Open source</a>
+            <a href="#opensource" className="px-3 py-2 rounded-lg hover:bg-black/5 hover:text-foreground transition">{t("landing.open_source")}</a>
           </div>
           <div className="flex items-center gap-2">
             <a href="https://github.com/mir-ashiq/canvix" target="_blank" rel="noreferrer">
@@ -240,7 +241,7 @@ export function Landing() {
               </span>
             )}
             <Button size="sm" className="btn-brand-gradient rounded-full px-4" onClick={goDashboard}>
-              {user ? 'Back to your designs' : 'Start designing'}
+              {user ? t("landing.back_to_your_designs") : t("landing.start_designing")}
             </Button>
           </div>
         </nav>
@@ -258,12 +259,12 @@ export function Landing() {
               <Sparkles size={14} /> Free forever · No account needed · MIT licensed · Self-hostable
             </div>
             <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] animate-fade-up delay-100">
-              Design anything.
+              {t("landing.design_anything")}
               <br />
-              <span className="text-brand-gradient">Free for everyone.</span>
+              <span className="text-brand-gradient">{t("landing.free_for_everyone")}</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground animate-fade-up delay-200">
-              Canvix is the open-source design tool for social posts, presentations, posters, logos and
+              {t("landing.canvix_is_the_open_source")}
               more — with real-time collaboration and AI that works for you, not against you.
               Drag, drop, export — right in your browser, on any device.
             </p>
@@ -279,9 +280,9 @@ export function Landing() {
             </div>
             {/* hero proof line */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground animate-fade-up delay-300">
-              {['No credit card, ever', 'No watermarks, ever', 'Export in 8 formats', 'Runs on your server too'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5">
-                  <Check size={13} className="text-[#12A594]" /> {t}
+              {['No credit card, ever', 'No watermarks, ever', 'Export in 8 formats', 'Runs on your server too'].map((item) => (
+                <span key={item} className="inline-flex items-center gap-1.5">
+                  <Check size={13} className="text-[#12A594]" /> {item}
                 </span>
               ))}
             </div>
@@ -314,7 +315,7 @@ export function Landing() {
           <div className="text-center">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
               What the paid tools charge for,{' '}
-              <span className="text-brand-gradient">Canvix gives away</span>
+              <span className="text-brand-gradient">{t("landing.canvix_gives_away")}</span>
             </h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
               The features that cost the most elsewhere — collaboration seats, AI credits, team
@@ -341,7 +342,7 @@ export function Landing() {
         <section id="features" className="bg-[#FAFAFC] border-y border-black/5">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28">
             <h2 className="text-center text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Everything you need to <span className="text-brand-gradient">create</span>
+              Everything you need to <span className="text-brand-gradient">{t("landing.create")}</span>
             </h2>
             <p className="mt-4 text-center text-muted-foreground max-w-2xl mx-auto">
               A serious editor, not a toy. Canvix packs the features people actually use from
@@ -369,32 +370,32 @@ export function Landing() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="text-center">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Start from a <span className="text-brand-gradient">template</span>
+                Start from a <span className="text-brand-gradient">{t("landing.template")}</span>
               </h2>
               <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
                 Sized and styled for every platform. Open one, tweak everything — every template is
-                free, forever.
+                {t("landing.free_forever")}
               </p>
             </div>
             <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-              {TEMPLATE_SHOWCASE.map((t) => (
+              {TEMPLATE_SHOWCASE.map((item) => (
                 <button
-                  key={t.label}
+                  key={item.label}
                   onClick={goDashboard}
                   className="group text-left"
-                  aria-label={`Open ${t.label} templates`}
+                  aria-label={`Open ${item.label} templates`}
                 >
                   <div
                     className="aspect-[4/5] rounded-xl overflow-hidden shadow-sm group-hover:shadow-xl group-hover:-translate-y-1 transition-all flex flex-col items-center justify-center gap-3 border border-black/5"
-                    style={{ background: `linear-gradient(140deg, ${t.from}, ${t.to})` }}
+                    style={{ background: `linear-gradient(140deg, ${item.from}, ${item.to})` }}
                   >
-                    <t.icon size={22} className={t.dark ? 'text-[#1F2226]' : 'text-white'} />
-                    <div className={`text-sm font-extrabold tracking-wide ${t.dark ? 'text-[#1F2226]' : 'text-white'}`}>
-                      {t.title}
+                    <item.icon size={22} className={item.dark ? 'text-[#1F2226]' : 'text-white'} />
+                    <div className={`text-sm font-extrabold tracking-wide ${item.dark ? 'text-[#1F2226]' : 'text-white'}`}>
+                      {item.title}
                     </div>
                   </div>
                   <div className="mt-2 text-sm font-medium text-center group-hover:text-[#7D2AE8] transition-colors">
-                    {t.label}
+                    {item.label}
                   </div>
                 </button>
               ))}
@@ -411,7 +412,7 @@ export function Landing() {
         <section id="faq" className="bg-[#FAFAFC] border-y border-black/5 py-20 sm:py-28">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
             <h2 className="text-center text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Questions, <span className="text-brand-gradient">answered</span>
+              Questions, <span className="text-brand-gradient">{t("landing.answered")}</span>
             </h2>
             <div className="mt-10 space-y-3">
               {FAQ.map((f, i) => (
@@ -429,7 +430,7 @@ export function Landing() {
                 <Star size={14} /> Built in the open
               </div>
               <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                The design tool that <span className="text-brand-gradient">belongs to you</span>
+                The design tool that <span className="text-brand-gradient">{t("landing.belongs_to_you")}</span>
               </h2>
               <p className="mt-5 text-muted-foreground leading-relaxed">
                 Commercial design tools lock your creativity behind subscriptions. Canvix is
@@ -448,7 +449,7 @@ export function Landing() {
                   className="rounded-full px-8 h-12 w-full sm:w-auto"
                   onClick={goDashboard}
                 >
-                  Try it now
+                  {t("landing.try_it_now")}
                 </Button>
               </div>
             </div>
@@ -458,14 +459,14 @@ export function Landing() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF5C8A]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FFD166]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#34C77B]" />
-                <span className="ml-2 text-xs font-medium text-muted-foreground">terminal — canvix</span>
+                <span className="ml-2 text-xs font-medium text-muted-foreground">{t("landing.terminal_canvix")}</span>
               </div>
               <div className="font-mono text-xs sm:text-sm leading-relaxed bg-[#17181D] p-5 overflow-x-auto">
                 <div className="text-white/40"># clone &amp; run your own Canva alternative</div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">git clone https://github.com/mir-ashiq/canvix</span></div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">cd canvix &amp;&amp; bun install</span></div>
                 <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">bun run db:push &amp;&amp; bun run db:seed</span></div>
-                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">bun run dev</span></div>
+                <div><span className="text-[#FF5C8A]">$</span> <span className="text-white/90">{t("landing.bun_run_dev")}</span></div>
                 <div className="mt-3 text-[#34C77B]">✓ ready on http://localhost:3000</div>
               </div>
             </div>
@@ -477,7 +478,7 @@ export function Landing() {
           <div className="absolute inset-0 bg-brand-gradient-soft" aria-hidden="true" />
           <div className="relative mx-auto max-w-3xl px-4 sm:px-6 py-20 sm:py-24 text-center">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Your next design is <span className="text-brand-gradient">one click away</span>
+              Your next design is <span className="text-brand-gradient">{t("landing.one_click_away")}</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
               No signup, no credit card, no watermark. Open the editor and start creating right now.
@@ -503,7 +504,7 @@ export function Landing() {
               <Github size={15} /> GitHub
             </a>
             <a href="https://github.com/mir-ashiq/canvix#-ai--development-disclosure" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">AI Disclosure</a>
-            <a href="#features" className="hover:text-foreground transition-colors">Features</a>
+            <a href="#features" className="hover:text-foreground transition-colors">{t("landing.features")}</a>
             <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
           </div>
         </div>
